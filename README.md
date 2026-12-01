@@ -1,7 +1,6 @@
-# Chemistry Lab – Automated Review Website (Pilot)
+# Electromagnetism Lab – Automated Review Website
 
-This pilot uses one GitHub repository per lab and one folder per experiment.
-
+This repository contains the Electromagnetism Virtual Lab review website. It uses one GitHub repository for the lab and one folder per experiment. Developers contribute experiments through individual branches and pull requests.
 ## Structure
 - `index.html`, `style.css`, `script.js`: reusable lab review website.
 - `config.json`: lab metadata and experiment registry.
