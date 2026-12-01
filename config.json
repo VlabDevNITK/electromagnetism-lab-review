@@ -1,10 +1,9 @@
-
 {
   "lab": {
     "id": "electromagnetism",
     "title": "Electromagnetism Lab",
     "subtitle": "Virtual Labs – Experiment Development and Review",
-    "description": "Development, testing and review of experiments for the Electromagnetism Lab."
+    "description": "Explore and review experiments in Electromagnetism."
   },
   "experiments": []
 }
