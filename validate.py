@@ -22,8 +22,8 @@ if not isinstance(config.get("lab"), dict) or not config["lab"].get("id") or not
     errors.append("config.json must contain lab.id and lab.title.")
 
 experiments = config.get("experiments")
-if not isinstance(experiments, list) or not experiments:
-    errors.append("config.json must contain a non-empty experiments array.")
+if not isinstance(experiments, list):
+    errors.append("- config.json must contain an experiments array.")
 else:
     seen = set()
     for exp in experiments:
