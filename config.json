@@ -23,13 +23,16 @@
       "id": "demonstration-of-three-phase-ac-generation",
       "title": "Demonstration of Three-phase AC Generation",
       "path": "./experiments/demonstration-of-three-phase-ac-generation",
-      "enabled": true
+      "enabled": true,
+        "contentMode": "simulation-only"
     },
     {
       "id": "determination-of-ballistic-constant-using-hibberts-magnetic-standard",
       "title": "Determination of Ballistic Constant with Hibbert's Magnetic Standard",
       "path": "./experiments/determination-of-ballistic-constant-using-hibberts-magnetic-standard",
-      "enabled": true
+      "enabled": true,
+        "contentMode": "simulation-only"
+
     },
     {
       "id": "mirror-galvanometer-determination-of-figure-of-merit",
@@ -59,7 +62,8 @@
       "id": "verification-of-faradays-and-lenzs-law",
       "title": "Verification of Faraday's and Lenz's Law",
       "path": "./experiments/verification-of-faradays-and-lenzs-law",
-      "enabled": true
+      "enabled": true,
+        "contentMode": "simulation-only"
     }
   ]
 }
