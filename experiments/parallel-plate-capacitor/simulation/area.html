@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Parallel Plate Capacitor</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/objects/Reflector.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+    </head>
+    <body>
+        <div class="popup" id="popup"></div>
+        <div class="container">
+            <div class="title">
+                <img src="./images/logo_nitk.png" class="logo" alt="NITK">
+                <h1>Parallel Plate Capacitor</h1>
+            </div>
+            <div class="main">
+                <div class="simulation">
+                    <h3 class="section-title">
+                        <span>Simulation</span>
+                        <div id="siimulation">
+                            <button id="changeExperimentBtn" class="menu-icon" type="button" title="Change Experiment" onclick="window.location.href='index.html'"> ↓ </button>
+                            <button id="menuBtn" class="menu-icon" type="button" title="Procedure">
+                                <div class="menu-line"></div>
+                                <div class="menu-line"></div>
+                                <div class="menu-line"></div>
+                            </button>
+                        </div>
+                    </h3>
+                    <div class="task-section--simulation">
+                        <div class="simulation-scroll">
+                            <div class="section-canvas" id="simulationCanvasContainer">
+                                <canvas id="simscreen"></canvas>
+                                <div class="canvas-overlay"> Drag to rotate • Scroll to zoom • Drag the movable plate to move it to and fro </div>
+                                <div id="digitalMeterDisplay">
+                                    <div id="capi"> CAPACITANCE </div>
+                                    <div id="digitalCapacitance">0.00 pF</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="top-right">
+                        <div class="variables area-variables" style="height: 284px;">
+                            <h3 class="section-title"> Variables </h3>
+                            <div class="task-section--variables" style="padding: 2rem 0.5rem;">
+                                <div class="variable-block">
+                                    <div class="variable-row">
+                                        <label class="var-name" for="rValueBox"> Overlapping Area A </label>
+                                        <div class="var-input-group">
+                                            <input type="number" id="rValueBox" min="10" max="100" step="10" value="20">
+                                            <span class="unit">cm²</span>
+                                        </div>
+                                    </div>
+                                    <div class="slider-row">
+                                        <input type="range" id="rSlider" min="10" max="100" step="10" value="20">
+                                    </div>
+                                </div>
+                                <div class="variable-block">
+                                    <div class="variable-row">
+                                        <label class="var-name" for="XValueBox"> Capacitance C</label>
+                                        <div class="var-input-group">
+                                            <input type="number" id="XValueBox" value="0.00" disabled>
+                                            <span class="unit">pF</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="controls" style="height: 284px;">
+                            <h3 class="section-title">Controls</h3>
+                            <div class="desktop-controls">
+                                <button class="ctrl-btn" id="setupBtn" type="button">Start Experiment </button>
+                                <button class="ctrl-btn" id="observeBtn" type="button" disabled>Record Reading</button>
+                                <button class="ctrl-btn" id="calculateBtn" type="button" disabled>Plot C vs A Graph</button>
+                                <button class="ctrl-btn" id="resetBtn" type="button">Reset </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table" style="height: 387px;">
+                        <h3 class="section-title">Result &amp; Calculations - C vs A</h3>
+                        <div class="reading-table-section" id="areaReadingScroll">
+                            <div id="resultPlaceholder">Select an experiment from the simulation to display the observation table and results.</div>
+                            <div id="areaResult" style="display:block;">
+                                <h3 style="padding:10px 12px;"> OBSERVATION TABLE - CAPACITANCE AND AREA</h3>
+                                <table id="readingTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Trial No.</th>
+                                            <th>Overlapping Area<br>A (cm²)</th>
+                                            <th>Separation<br>d (mm)</th>
+                                            <th>Capacitance<br>C (pF)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tableBody">
+                                        <tr>
+                                            <td>1</td>
+                                            <td></td>
+                                            <td>1.00</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td></td>
+                                            <td>1.00</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td></td>
+                                            <td>1.00</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td></td>
+                                            <td>1.00</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td></td>
+                                            <td>1.00</td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <h3 style="padding:16px 12px 10px;">C vs A GRAPH</h3>
+                                <div id="areaGraphContainer" style="width:100%;min-height:260px;position:relative;border:1px solid #ddd;border-radius:6px;background:#fafafa;display:flex;align-items:center;justify-content:center;text-align:center;color:#777;padding:10px;box-sizing:border-box;">
+                                    <div id="graphPlaceholder" style="padding:15px;color:#777;font-size:13px;">Graph of capacitance C versus overlapping area A will appear here.</div>
+                                    <canvas id="graphCanvas" width="460" height="260" style="display:none;max-width:100%;height:auto;cursor:crosshair;"></canvas>
+                                    <div id="graphTooltip"></div>
+                                </div>
+                                <div id="areaObservation" style="margin-top:14px;padding:12px;background:#e8f7f6;border-left:4px solid #089b93;border-radius:5px;line-height:1.7;font-size:13px;">Capacitance is directly proportional to area for constant separation.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="footer">
+                <p class="footer-copy">© Copyright @ SOLVE - NITK</p>
+            </footer>
+        </div>
+        <div id="procedureModal" class="modal-backdrop">
+            <div class="modal-box">
+                <button class="modal-close" id="closeModal" type="button">&times;</button>
+                <h3>Experiment Procedure</h3>
+                <ol>
+                    <li>Click <strong>Start Experiment</strong>.</li>
+                    <li>Set an overlapping area using the slider or move the movable plate.</li>
+                    <li>Observe the capacitance displayed on the meter.</li>
+                    <li>Click <strong>Record Reading</strong> to save the area and capacitance.</li>
+                    <li>Repeat for at least three different area values.</li>
+                    <li>Click <strong>Plot C vs A Graph</strong> and verify the linear relationship.</li>
+                </ol>
+                <!-- <div class="procedure-formula">
+                    <strong>Working Formula</strong><br/>
+                    <p class="text-box">C = ε<sub>0</sub>A / d</p>
+                    <p>For constant plate separation: <strong>C ∝ A</strong></p>
+                </div> -->
+            </div>
+        </div>
+        <div id="componentTooltip"></div>
+        <script src="js/area.js"></script>
+        <script>
+            "use strict";
+            const menuBtn =document.getElementById("menuBtn");
+            const procedureModal =document.getElementById("procedureModal");
+            const closeModal =document.getElementById("closeModal");
+            menuBtn.addEventListener("click",function() {procedureModal.classList.add("open");});
+            closeModal.addEventListener("click",function() {procedureModal.classList.remove("open");});
+            procedureModal.addEventListener("click",function(event) {
+                if(event.target === procedureModal) {
+                    procedureModal.classList.remove("open");
+                }
+            });
+            window.addEventListener("load",function() {
+                if(typeof initExperiment === "function") {
+                    initExperiment();
+                }
+            });
+        </script>
+    </body>
+</html>

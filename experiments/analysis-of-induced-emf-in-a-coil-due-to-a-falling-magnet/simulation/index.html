@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> Analysis of induced emf developed in a coil as magnet dropping through it</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+    </head>
+
+    <body>
+        <div class="popup" id="popup"></div>
+        <div class="container">
+
+            <div class="title">
+                <img src="./images/logo_nitk.png" alt="logo" class="logo">
+                <h1> Analysis of induced emf developed in a coil as<br> magnet dropping through it </h1>
+            </div>
+
+            <div class="main">
+                <div class="simulation-main">
+                    <div class="simulation">
+                        <h3 class="section-title">
+                            <span>Simulation</span>
+                            <button class="menu-icon" id="menuBtn">
+                                <div class="menu-line"></div>
+                                <div class="menu-line"></div>
+                                <div class="menu-line"></div>
+                            </button>
+                        </h3>
+                    
+                        <div class="task-section--simulation">
+                            <div class="section-canvas">
+                                <canvas id="simscreen"></canvas>
+                                <div class="canvas-overlay">
+                                    Drag to rotate • Scroll to zoom
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+               
+                    <div class="var-controls">
+                        
+                        <div class="variables">
+                            <h3 class="section-title">Variables</h3>
+                            <div class="task-section--variables">
+                                <div class="variable-row">
+                                    <label class="var-name">Drop Height</label>
+                                    <div class="var-input-group">
+                                        <input type="number" id="heightInput" min="0" max="150" value="75" >
+                                        <span class="unit">cm</span>
+                                    </div>
+                                </div>
+
+                                <div class="slider-row">
+                                    <input type="range" id="heightSlider" min="0"  max="150"  value="75">
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="controls">
+                            <h3 class="section-title"> Controls </h3>
+                            <div class="desktop-controls">
+                                <button class="ctrl-btn" id="placeSetupBtn">Place Setup</button>
+                                <button class="ctrl-btn" id="dropBtn" disabled>Drop Magnet</button>
+                                <button class="ctrl-btn" id="reverseBtn" disabled>Reverse Magnet</button>
+                                <button class="ctrl-btn" id="resetBtn">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="table">
+                    <h3 class="section-title">Results</h3>
+                    <div class="results-section">
+                        <div class="task-section--results">
+                            <p>
+                                <strong>Height :</strong>
+                                <span id="rHeight">-</span>
+                            </p>
+                            <p>
+                                <strong>Velocity :</strong>
+                                <span id="rVelocity">0 m/s</span>
+                            </p>
+                            <p>
+                                <strong>Entry EMF :</strong>
+                                <span id="rEntryEMF">0</span>
+                            </p>
+                            <p>
+                                <strong>Exit EMF :</strong>
+                                <span id="rExitEMF">0</span>
+                            </p>
+                            <p>
+                                <strong>Peak Deflection :</strong>
+                                <span id="rDeflection">0</span>
+                            </p>
+                            <p>
+                                <strong>Pole :</strong>
+                                <span id="rPole">North First</span>
+                            </p>
+                            <p id="observation">
+                                Waiting for experiment...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <footer class="footer">
+                <p class="footer-copy">© Copyright @ SOLVE - NITK </p>
+            </footer>
+        </div>
+        <div id="procedureModal" class="modal-backdrop">
+            <div class="modal-box">
+                <button class="modal-close" id="closeModal"> &times;  </button>
+                <h3>Experiment Procedure</h3>
+            
+                <ol>
+                    <li>Click <strong>Place Setup</strong> to arrange the coil, galvanometer, guide tube and magnet.</li>
+                    <li>Adjust the <strong>Drop Height</strong> using the slider.</li>
+                    <li> Ensure the magnet is positioned directly above the guide tube and aligned with the centre of the coil.</li>
+                    <li>Click <strong>Drop Magnet</strong> to release the magnet. </li>
+                    <li>Observe the galvanometer deflection as the magnet enters the coil.</li>
+                    <li>Observe the peak galvanometer deflection and the corresponding EMF readings as the magnet enters and leaves the coil.</li>
+                    <li>Observe the opposite deflection as the magnet leaves the coil. </li>
+                    <li>Record the Entry EMF, Exit EMF and Peak Deflection.</li>
+                    <li>Click <strong>Reverse Magnet</strong> so that the opposite pole enters the coil first.</li>
+                    <li>Repeat the experiment for different drop heights and compare the observations.</li>
+                    <li>Conclude that the induced EMF depends on the rate of change of magnetic flux and follows Lenz's Law.</li>
+                </ol>
+            </div>
+        </div>
+        <script src="js/script.js"></script>
+
+</body>
+</html>

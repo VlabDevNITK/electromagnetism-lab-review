@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Demonstration of Eddy Currents</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+        <link rel="stylesheet" href="css/style.css">
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+    </head>
+
+    <body>
+        <div class="popup" id="popup"></div>
+        <div class="container">
+            <div class="title">
+                <img src="./images/logo_nitk.png" alt="logo" class="logo"/>
+                <h1>Demonstration of Eddy Currents</h1>
+            </div>
+            
+            <div class="main">
+                <div class="simulation-main">
+                    <div class="simulation">
+                        <h3 class="section-title">
+                            <span>Simulation</span>
+                            <button class="menu-icon" id="menuBtn">
+                                <div class="menu-line"></div>
+                                <div class="menu-line"></div>
+                                <div class="menu-line"></div>
+                            </button>
+                        </h3>
+                        <div class="task-section--simulation">
+                            <div class="section-canvas">
+                                <canvas id="simscreen"></canvas>
+                                <div class="canvas-overlay">
+                                    Drag to rotate • Scroll to zoom
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="var-controls">
+                        <div class="variables">
+                            <h3 class="section-title">Variables</h3>
+                            <div class="task-section--variables">
+                                <div class="variable-row">
+                                    <label>Choose a type of Tube:</label>
+                                    <select id="tubeSelect" class="value-box">
+                                        <option value="">Select</option>
+                                        <option value="copper">Copper</option>
+                                        <option value="pvc">PVC</option>
+                                    </select>
+                                </div>
+
+                                <div class="variable-row">
+                                    <label>Magnet Strength :</label>
+                                    <input type="number" id="strengthNumber" class="value-box" min="50" max="150" value="100" >
+                                </div>
+
+                                <div class="slider-row">
+                                    <input type="range" id="strengthSlider" min="50" max="150" value="100" >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="controls">
+                            <h3 class="section-title">Controls</h3>
+                            <div class="desktop-controls">
+                                <button class="ctrl-btn" id="placeTubeBtn" disabled>Place Tube </button>
+                                <button class="ctrl-btn" id="placeMagnetVarBtn" disabled > Place Magnet</button>
+                                <button class="ctrl-btn" id="dropBtn" disabled> Drop Magnet</button>
+                                <button class="ctrl-btn" id="resetBtn"> Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table">
+                    <h3 class="section-title">Results</h3>
+                    <div class="results-section">
+                        <div class="task-section--results">
+                            <p>
+                                <strong>Magnet :</strong>
+                                <span id="rMagnet">-</span>
+                            </p>
+                            <p>
+                                <strong>Tube :</strong>
+                                <span id="rTube">-</span>
+                            </p>
+                            <p>
+                                <strong>Strength :</strong>
+                                <span id="rStrength">0</span>
+                            </p>
+                            <p>
+                                <strong>EMF :</strong>
+                                <span id="rEmf">0</span>
+                            </p>
+                            <p>
+                                <strong>Current :</strong>
+                                <span id="rCurrent">0</span>
+                            </p>
+                            <p>
+                                <strong>Braking :</strong>
+                                <span id="rBrake">0</span>
+                            </p>
+                            <p>
+                                <strong>Fall Time :</strong>
+                                <span id="rTime">0 s</span>
+                            </p>
+                            <p id="observation">
+                                Waiting for experiment...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <footer class="footer">
+                <p class="footer-copy">
+                    © Copyright @ SOLVE - NITK
+                </p>
+            </footer>
+        </div>
+
+        <div id="procedureModal" class="modal-backdrop">
+            <div class="modal-box">
+                <button class="modal-close" id="closeModal">
+                    &times;
+                </button>
+                <h3>Experiment Procedure</h3>
+                <ol>
+                    <li>
+                        Select the tube type (Copper or PVC) from the dropdown menu and click <strong>Place Tube</strong> to display the selected tube.
+                    </li>
+                    <li>
+                        Adjust the magnet strength using the number field or slider (50–150) and click <strong>Place Magnet</strong> to position the magnet above the tube.
+                    </li>
+                    <li>
+                        Click <strong>Drop Magnet</strong> to release the magnet.
+                    </li>
+                    <li>
+                        Observe the motion of the magnet as it passes through the tube. For Copper, the magnetic field lines and eddy-current loops appear automatically during the drop.
+                    </li>
+                    <li>
+                        After the magnet reaches the bottom, note the displayed values of simulated EMF, simulated current, electromagnetic braking, fall time, and observation.
+                    </li>
+                    <li>
+                        Click <strong>Reset</strong>, select the other tube material, and repeat the experiment.
+                    </li>
+                    <li>
+                        Change the magnet strength and repeat the experiment to compare the results.
+                    </li>
+                </ol>
+            </div>
+        </div>
+        
+        <script src="js/script.js"></script>
+    </body>
+</html>

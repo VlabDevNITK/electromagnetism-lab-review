@@ -1,3 +1,4 @@
+
 {
   "lab": {
     "id": "electromagnetism",
@@ -5,5 +6,60 @@
     "subtitle": "Virtual Labs – Experiment Review",
     "description": "Experiment development and review workspace for the Electromagnetism Lab."
   },
-  "experiments": []
+  "experiments": [
+    {
+      "id": "analysis-of-induced-emf-in-a-coil-due-to-a-falling-magnet",
+      "title": "Analysis of Induced EMF Developed in a Coil as a Magnet Drops Through It",
+      "path": "./experiments/analysis-of-induced-emf-in-a-coil-due-to-a-falling-magnet",
+      "enabled": true
+    },
+    {
+      "id": "demonstration-of-eddy-currents",
+      "title": "Demonstration of Eddy Currents",
+      "path": "./experiments/demonstration-of-eddy-currents",
+      "enabled": true
+    },
+    {
+      "id": "demonstration-of-three-phase-ac-generation",
+      "title": "Demonstration of Three-phase AC Generation",
+      "path": "./experiments/demonstration-of-three-phase-ac-generation",
+      "enabled": true
+    },
+    {
+      "id": "determination-of-ballistic-constant-using-hibberts-magnetic-standard",
+      "title": "Determination of Ballistic Constant with Hibbert's Magnetic Standard",
+      "path": "./experiments/determination-of-ballistic-constant-using-hibberts-magnetic-standard",
+      "enabled": true
+    },
+    {
+      "id": "mirror-galvanometer-determination-of-figure-of-merit",
+      "title": "Mirror Galvanometer – Determination of the Figure of Merit",
+      "path": "./experiments/mirror-galvanometer-determination-of-figure-of-merit",
+      "enabled": true
+    },
+    {
+      "id": "mutual-inductance-and-coefficient-of-coupling-using-andersons-bridge",
+      "title": "Mutual Inductance and Coefficient of Coupling Using Anderson's Bridge",
+      "path": "./experiments/mutual-inductance-and-coefficient-of-coupling-using-andersons-bridge",
+      "enabled": true
+    },
+    {
+      "id": "parallel-plate-capacitor",
+      "title": "Parallel Plate Capacitor – Verification of the Relationship Between Capacitance and Plate Area and Determination of Dielectric Constant",
+      "path": "./experiments/parallel-plate-capacitor",
+      "enabled": true
+    },
+    {
+      "id": "thomsons-em-experiment-determination-of-specific-charge-of-electron",
+      "title": "Thomson's e/m Experiment – Determination of the Specific Charge of the Electron",
+      "path": "./experiments/thomsons-em-experiment-determination-of-specific-charge-of-electron",
+      "enabled": true
+    },
+    {
+      "id": "verification-of-faradays-and-lenzs-law",
+      "title": "Verification of Faraday's and Lenz's Law",
+      "path": "./experiments/verification-of-faradays-and-lenzs-law",
+      "enabled": true
+    }
+  ]
 }

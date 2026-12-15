@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Thomson’s e/m experiment - Determination of the specific charge of the electron </title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/objects/Reflector.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+    </head>
+    <body>
+        <div class="popup" id="popup"></div>
+        <div class="container">
+            <div class="title">
+                <img src="./images/logo_nitk.png" class="logo">
+                <h1> Thomson’s e/m experiment -<br>Determination of the specific charge of the electron  </h1>
+            </div>
+            <div class="main">
+                <div class="simulation">
+                    <h3 class="section-title">
+                        <span>Simulation</span>
+                        <button id="menuBtn" class="menu-icon" type="button">
+                            <div class="menu-line"></div>
+                            <div class="menu-line"></div>
+                            <div class="menu-line"></div>
+                        </button>
+                    </h3>
+                    <div class="task-section--simulation">
+                        <div class="section-canvas">
+                            <canvas id="simscreen"></canvas>
+                            <div class="canvas-overlay"> Drag to rotate • Scroll to zoom  </div>
+                        </div>
+                    </div>
+                    <div id="beamMagnifier">
+                        <button id="closeMagnifier" class="close-btn" type="button">  × </button>
+                        <canvas id="magnifierCanvas" width="240" height="120"></canvas>
+                        <div id="readingText">
+                            <div id="cmReading"> CM : 0.00 </div>
+                            <div id="inchReading"> IN : 0.000 </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="top-right">
+                        <div class="variables">
+                            <h3 class="section-title"> Variables</h3>
+                            <div class="task-section--variables">
+                                <div class="variable-block">
+                                    <div class="variable-row">
+                                        <label class="var-name"for="voltageValue"> Accelerating Voltage </label>
+                                        <div class="var-input-group">
+                                            <input
+                                                type="number"
+                                                id="voltageValue"
+                                                min="100"
+                                                max="200"
+                                                step="10"
+                                                value="100">
+                                            <span class="unit"> V </span>
+                                        </div>
+                                    </div>
+                                    <div class="slider-row">
+                                        <input
+                                            type="range"
+                                            id="voltageSlider"
+                                            min="100"
+                                            max="200"
+                                            step="10"
+                                            value="100">
+                                    </div>
+                                </div>
+                                <div class="variable-block">
+                                    <div class="variable-row">
+                                        <label class="var-name" for="currentValue"> Coil Current </label>
+                                        <div class="var-input-group">
+                                            <input
+                                                type="number"
+                                                id="currentValue"
+                                                min="0"
+                                                max="3"
+                                                step="0.1"
+                                                value="0">
+                                            <span class="unit"> A </span>
+                                        </div>
+                                    </div>
+                                    <div class="slider-row">
+                                        <input
+                                            type="range"
+                                            id="currentSlider"
+                                            min="0"
+                                            max="3"
+                                            step="0.1"
+                                            value="0">
+                                    </div>
+                                </div>
+                                <div class="variable-block">
+                                    <div class="variable-row">
+                                        <label class="var-name" for="angleValue"> Beam Angle </label>
+                                        <div class="var-input-group">
+                                            <input
+                                                type="number"
+                                                id="angleValue"
+                                                min="-45"
+                                                max="45"
+                                                step="1"
+                                                value="0">
+                                            <span class="unit"> ° </span>
+                                        </div>
+                                    </div>
+                                    <div class="slider-row">
+                                        <input
+                                            type="range"
+                                            id="angleSlider"
+                                            min="-45"
+                                            max="45"
+                                            step="1"
+                                            value="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="controls">
+                            <h3 class="section-title"> Controls </h3>
+                            <div class="desktop-controls">
+                                <button id="powerOnBtn" class="ctrl-btn" type="button"> Power ON </button>
+                                <button id="startBeamBtn" class="ctrl-btn" type="button"> Start Beam </button>
+                                <button id="applyFieldBtn" class="ctrl-btn" type="button"> Apply Magnetic Field</button>
+                                <button id="measureBtn" class="ctrl-btn" type="button"> Measure Diameter</button>
+                                <button id="calculateBtn" class="ctrl-btn" type="button"> Calculate e/m </button>
+                                <button id="resetBtn" class="ctrl-btn" type="button"> Reset </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table">
+                        <h3 class="section-title"> Result & Calculations </h3>
+                        <div class="reading-table-section">
+                            <table id="readingTable">
+                                <thead>
+                                    <tr>
+                                        <th> Accelerating<br> Voltage (Volt) </th>
+                                        <th> Current to the<br> Helmholtz coils<br>(amp)</th>
+                                        <th> Diameter of the<br> Beam path (m)</th>
+                                        <th><span style="font-style:italic;"> V </span>
+                                            <br>
+                                            <span style=" border-top:1px solid #000; display:inline-block; padding-top:2px;"> I²d² </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableBody">
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="4" style="text-align:center;"> Mean value of
+                                            <span style="font-style:italic;"> V</span>
+                                            <span style=" display:inline-block; padding-top:2px;"> /I²d² </span>
+                                            =
+                                            <span id="meanVID2"></span>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        <div class="result-section">
+                            <p> The specific charge of the electron is calculated using </p>
+                            <p><strong> e/m =
+                                <span>4V </span>
+                                    /
+                                    (B²d²)
+                                </strong>
+                            </p>
+                            <p> Mean value of
+                                <strong>  V / I²d² </strong>
+                                =
+                                <span id="resultValue" class="calculation-line"></span>
+                                <!-- <span id="resultValue">  __________ </span> -->
+                            </p>
+                            <p> Therefore,
+                                <strong> e/m =
+                                    <span id="emValue">
+                                        <span class="calculation-line"></span> C/kg
+                                    </span>
+                                    <!-- <span id="emValue">  __________ C/kg </span> -->
+                                </strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="footer">
+                <p class="footer-copy"> © Copyright @ SOLVE - NITK </p>
+            </footer>
+        </div>
+        <div id="procedureModal" class="modal-backdrop">
+            <div class="modal-box">
+                <button class="modal-close" id="closeModal" >  &times;  </button>
+                <h3>Experiment Procedure</h3>
+                <ol> 
+                    <li> Switch ON the apparatus using the  <strong>Power ON</strong> option to activate the filament/heater and initiate electron emission.</li>
+                    <li> Gradually increase the accelerating voltage and adjust it to about  <strong>100–200 V</strong> until a straight electron beam is observed. </li>
+                    <li> Apply the magnetic field by enabling the <strong>Helmholtz coils</strong>  in the simulation. </li>
+                    <li> Increase the current through the coils slowly and observe the bending of the electron beam. </li>
+                    <li> Adjust the beam orientation using the <strong>Beam Angle</strong> control until the electron beam forms a complete circular path. </li>
+                    <li> Measure the diameter of the circular path using the on-screen measuring scale.  </li>
+                    <li>Record the accelerating voltage<strong>V</strong>,coil current <strong>I</strong>,and beam diameter<strong>d</strong> in the observation table.</li>
+                    <li>Vary the accelerating voltage in small steps and repeat the measurements.</li>
+                    <li>Click<strong>Calculate e/m</strong> to determine the specific charge of the electron.</li></ol>
+                <h2><u> Formula Used:</u></h2>
+                <p><strong> e/m = 4V / (B²d²) </strong></p>
+                <p><strong> B = 8μ₀nI / (√125 a) </strong></p>
+            </div>
+        </div>
+        <div id="componentTooltip"></div>
+        <script src="js/script.js"></script>
+    </body>
+</html>

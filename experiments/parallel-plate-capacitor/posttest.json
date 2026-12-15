@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "The graph between capacitance (C) and overlapping area (A) is:",
+      "answers": {
+        "A.": "Hyperbola",
+        "B.": "Straight line passing through origin",
+        "C.": "Parabola",
+        "D.": "Horizontal line"
+      },
+      "explanations": {
+        "A.": "Hyperbola occurs when C ∝ (1/A)",
+        "B.": "Since C ∝ A, capacitance increases linearly with area.",
+        "C.": "No squared relation",
+        "D.": "Capacitance is not constant"
+      },
+      "correctAnswer": "B",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "If a dielectric is inserted, the capacitance becomes 4 times. The dielectric constant is:",
+      "answers": {
+        "A.": "2",
+        "B.": "3",
+        "C.": "4",
+        "D.": "1"
+      },
+      "explanations": {
+        "A.": "Do not match given ratio ",
+        "B.": "Do not match given ratio ",
+        "C.": "K = (C'/C) = 4",
+        "D.": "Would mean no dielectric effect"
+      },
+      "correctAnswer": "C",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "If the separation between plates is doubled, capacitance becomes:",
+      "answers": {
+        "A.": "Double",
+        "B.": "Half",
+        "C.": "Same",
+        "D.": "Zero"
+      },
+      "explanations": {
+        "A.": "Opposite relation",
+        "B.": "Since C ∝ (1/d) , doubling d halves capacitance.",
+        "C.": "Distance affects capacitance",
+        "D.": "Not physically possible"
+      },
+      "correctAnswer": "B",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "The dielectric material increases capacitance because it:",
+      "answers": {
+        "A.": "Increases plate area",
+        "B.": "Decreases plate separation",
+        "C.": "Reduces effective electric field",
+        "D.": "Increases voltage"
+      },
+      "explanations": {
+        "A.": "The dielectric does not change the plate area.",
+        "B.": "The dielectric does not reduce the distance between the plates.",
+        "C.": "Dielectric reduces the internal electric field, allowing more charge storage.",
+        "D.": "The dielectric does not directly increase the applied voltage."
+      },
+      "correctAnswer": "C",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": " If air is replaced by a dielectric, which quantity remains unchanged?",
+      "answers": {
+        "A.": "Capacitance",
+        "B.": "Charge",
+        "C.": "Dielectric constant",
+        "D.": "Plate area"
+      },
+      "explanations": {
+        "A.": "Capacitance increases",
+        "B.": "Charge changes if connected to supply",
+        "C.": "Dielectric constant depends on material",
+        "D.": "Physical dimensions do not change."
+      },
+      "correctAnswer": "D",
+      "difficulty": "advanced"
+    }
+  ]
+}

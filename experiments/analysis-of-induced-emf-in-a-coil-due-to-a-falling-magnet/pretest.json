@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "What causes an emf to be induced in a coil?",
+      "answers": {
+        "A.": "Presence of magnetic field ",
+        "B.": "Change in magnetic flux",
+        "C.": "Presence of current",
+        "D.": "presence of electric field"
+      },
+      "explanations": {
+        "A.": "A constant magnetic field alone does not induce emf.",
+        "B.": "An emf is induced only when there is a change in magnetic flux through the coil.",
+        "C.": "Current is a result, not the cause.",
+        "D.": "Electric field does not automatically induce emf."
+      },
+      "correctAnswer": "B",
+      "difficulty": "beginner"
+    },
+    {
+      "question": " Magnetic flux through a coil depends on:",
+      "answers": {
+        "A.": "Only magnetic field",
+        "B.": "Only area",
+        "C.": "Only angle",
+        "D.": "All of the above"
+      },
+      "explanations": {
+        "A.": "Each alone is incomplete.",
+        "B.": "Each alone is incomplete.",
+        "C.": "Each alone is incomplete.",
+        "D.": "From ф = BA Cos θ, flux depends on B, A, and θ."
+      },
+      "correctAnswer": "D",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "According to Faraday’s Law, induced emf is proportional to:",
+      "answers": {
+        "A.": "Magnetic field strength",
+        "B.": "Area of coil",
+        "C.": "Rate of change of magnetic flux",
+        "D.": "Resistance of coil"
+      },
+      "explanations": {
+        "A.": "They affect flux but not directly emf unless changing.",
+        "B.": "They affect flux but not directly emf unless changing.",
+        "C.": "emf ∝ rate of change of flux.",
+        "D.": "Resistance affects current, not emf."
+      },
+      "correctAnswer": "C",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What does the negative sign in Faraday’s Law indicate?",
+      "answers": {
+        "A.": "Loss of energy",
+        "B.": "Direction of induced emf",
+        "C.": "Zero emf",
+        "D.": "Increase in flux"
+      },
+      "explanations": {
+        "A.": "Not directly about energy loss.",
+        "B.": "It represents Lenz’s Law , emf opposes the change causing it.",
+        "C.": "emf is not zero.",
+        "D.": "Not related to flux increase. "
+      },
+      "correctAnswer": "B",
+      "difficulty": "advanced"
+    },
+    {
+      "question": " When a magnet falls through a coil, why is emf induced?",
+      "answers": {
+        "A.": "Because the magnet is heavy",
+        "B.": "Because flux through the coil changes with time",
+        "C.": "Because the coil moves",
+        "D.": "Because resistance changes"
+      },
+      "explanations": {
+        "A.": "Mass is irrelevant.",
+        "B.": "Moving magnet causes a changing magnetic field which  changes the magnetic flux and induces emf.",
+        "C.": "Coil is stationary.",
+        "D.": "Resistance doesn’t cause emf."
+      },
+      "correctAnswer": "B",
+      "difficulty": "intermediate"
+    }
+  ]
+}

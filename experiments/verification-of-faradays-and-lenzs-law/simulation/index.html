@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-px-prov-f01="2c38">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="px-prov-f00" content="0f16" />
+  <meta name="description"
+    content="Interactive verification of Faraday's and Lenz's laws of electromagnetic induction." />
+  <title>Faraday's and Lenz's Law | SOLVE Virtual Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="images/nitk.webp" />
+  
+  <!-- KaTeX Library for LaTeX Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+
+<!-- Layout Styles & Component Styles -->
+
+  <script type="importmap">
+    { "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="js/app.js"></script>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/controls.css" />
+  <link rel="stylesheet" href="css/workspace.css" />
+  <link rel="stylesheet" href="css/navigation.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/apparatus.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/graphs.css" />
+  <link rel="stylesheet" href="css/viewport.css" />
+</head>
+
+<body class="dashboard-active">
+  <header class="title-div-container">
+    <div class="title-div">
+      <div class="logo-div"><img src="images/nitk.webp" alt="NITK logo" class="logo" /></div>
+      <h1>Verification of Faraday's &amp; Lenz's Law</h1>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Left Navigation Sidebar -->
+    <nav class="sidebar" aria-label="Experiment sections">
+      <ul class="tool-menu">
+        <li class="tool-list"><button class="tool-link icon-diagram workspace-link" data-workspace="diagram"
+            aria-label="Diagram"></button><span>Diagram</span></li>
+        <li class="tool-list"><button class="tool-link icon-formula workspace-link" data-workspace="formula"
+            aria-label="Formula"></button><span>Formula</span></li>
+        <li class="tool-list"><button class="tool-link icon-simulation workspace-link" data-workspace="simulation"
+            aria-label="Simulation"></button><span>Simulation</span></li>
+        <li class="tool-list"><button class="tool-link icon-observation workspace-link" data-workspace="observation"
+            aria-label="Observation"></button><span>Observation</span></li>
+        <li class="tool-list"><button id="railGraphButton" class="rail-button icon-graph workspace-link" data-workspace="graphs"
+            aria-label="Show graphs"></button><span>Graph</span></li>
+        <li class="tool-list"><button class="tool-link icon-calculation workspace-link" data-workspace="calculation"
+            aria-label="Calculation"></button><span>Calculation</span></li>
+        <li class="tool-list"><button class="tool-link icon-results workspace-link" data-workspace="results"
+            aria-label="Results"></button><span>Results</span></li>
+      </ul>
+    </nav>
+
+    <main class="main">
+      <!-- Dashboard Card Grid (first screen) -->
+      <div id="dashboardView"></div>
+
+      <div class="main-section">
+        <section id="simulation" class="main__task-div simulation-card">
+          <div class="task-heading"><h2 id="workspaceTitle" class="task-title">Simulation</h2><div class="heading-actions">
+            <button id="helpButton" class="heading-button help-button" aria-label="Open simulation help">?</button>
+            <button id="fullscreenButton" class="heading-button" aria-label="View website fullscreen" title="Fullscreen">⛶</button>
+            <button id="dashboardCloseBtn" aria-label="Back to Dashboard" title="Back to Dashboard"><span class="close-icon">✕</span> Close</button>
+          </div></div>
+          
+          <div class="simulation-toolbar">
+            <div class="status-chip">
+              <span class="status-dot" id="statusDot"></span>
+              <span id="experimentStatus">Ready to release</span>
+            </div>
+          </div>
+
+          <div class="lab-stage">
+            <div id="workspaceViewport" class="workspace-viewport">
+              <div id="simulationWindow" class="apparatus-wrap">
+                <!-- Viewport Fullscreen Button -->
+                <button id="viewportFullscreenButton" class="viewport-fullscreen-btn" aria-label="Toggle viewport full mode" title="Full Viewport Mode">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 2 2h3"/>
+                  </svg>
+                </button>
+
+                <div id="threeViewport" class="three-viewport" role="img" aria-label="Interactive three-dimensional electromagnetic induction apparatus. Drag apparatus parts to interact; drag empty space to orbit."></div>
+                <div class="meter-panel" aria-label="Legacy voltmeter reading" hidden>
+                  <p class="meter-label">Digital Voltmeter</p>
+                  <output id="voltmeter" class="voltmeter">+0.000 V</output>
+                  <div class="polarity-row"><span id="positiveLead" class="lead-label">+</span><span id="polarityText">No
+                      induced EMF</span><span id="negativeLead" class="lead-label">−</span></div>
+                  <div class="legend"><span><i class="legend-line flux"></i>Flux</span><span><i
+                        class="legend-line current"></i>Induced current</span></div>
+                </div>
+                <p id="dragHint" class="drag-hint">Manual mode: drag the magnet frame. Drag empty space to orbit the view.</p>
+              </div>
+            </div>
+
+            <!-- Right Experiment Controls Side Panel -->
+            <aside class="experiment-sidepanel" aria-label="Experiment controls">
+              
+              <!-- CARD 1: CONTROLS -->
+              <details id="controlsCard" class="side-details" open>
+                <summary><span>Controls</span></summary>
+                <div class="card-body">
+                  <!-- Execution Action Buttons -->
+                  <div class="control-actions-grid">
+                    <button id="releaseButton" class="control-button primary">Release</button>
+                    <button id="pauseButton" class="control-button">Pause</button>
+                    <button id="resetButton" class="control-button">Reset</button>
+                    <button id="reversePolesButton" class="control-button preset-button" data-preset="reverse" type="button">Reverse Poles</button>
+                  </div>
+
+                  <!-- Motion Mode Selection -->
+                  <div class="control-group">
+                    <span class="group-label">Mode</span>
+                    <div class="mode-button-group" role="group" aria-label="Motion mode">
+                      <button class="mode-button is-active" data-mode="oscillate" type="button">Oscillate</button>
+                      <button class="mode-button" data-mode="manual" type="button">Manual</button>
+                    </div>
+                  </div>
+
+                  <!-- Overlay Visibility Toggles -->
+                  <div class="control-group">
+                    <span class="group-label">Show</span>
+                    <div class="display-controls" aria-label="Simulation overlays">
+                      <label><input id="magneticFieldToggle" type="checkbox" checked /> Magnetic fields</label>
+                      <label><input id="inducedCurrentToggle" type="checkbox" checked /> Induced current</label>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <!-- CARD 2: VARIABLES -->
+              <details id="variablesCard" class="side-details">
+                <summary><span>Variables</span></summary>
+                <div class="card-body">
+                  <div class="variables-sections">
+                    
+                    <!-- Initial Angle -->
+                    <div class="var-div">
+                      <label for="angleControl" class="var-label">Initial Angle</label>
+                      <div class="var-controls-row">
+                        <input type="range" id="angleControl" min="-25" max="25" value="22" step="1">
+                        <div class="input-unit-wrap">
+                          <div class="custom-stepper">
+                            <input type="number" id="angleNumberInput" class="var-number-input" min="-25" max="25" value="22" step="1">
+                            <div class="stepper-arrow-box">
+                              <button type="button" class="step-btn step-up" aria-label="Increase">▲</button>
+                              <button type="button" class="step-btn step-down" aria-label="Decrease">▼</button>
+                            </div>
+                          </div>
+                          <span class="var-unit">(°)</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Coil Turns -->
+                    <div class="var-div">
+                      <label for="turnsControl" class="var-label">Coil Turns</label>
+                      <div class="var-controls-row">
+                        <input type="range" id="turnsControl" min="10" max="1000" value="250" step="10">
+                        <div class="input-unit-wrap">
+                          <div class="custom-stepper">
+                            <input type="number" id="turnsNumberInput" class="var-number-input" min="10" max="1000" value="250" step="10">
+                            <div class="stepper-arrow-box">
+                              <button type="button" class="step-btn step-up" aria-label="Increase">▲</button>
+                              <button type="button" class="step-btn step-down" aria-label="Decrease">▼</button>
+                            </div>
+                          </div>
+                          <span class="var-unit">(n)</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Magnet Strength -->
+                    <div class="var-div">
+                      <label for="strengthControl" class="var-label">Magnet Strength</label>
+                      <div class="var-controls-row">
+                        <input type="range" id="strengthControl" min="0.1" max="2.0" value="1.0" step="0.1">
+                        <div class="input-unit-wrap">
+                          <div class="custom-stepper">
+                            <input type="number" id="strengthNumberInput" class="var-number-input" min="0.1" max="2.0" value="1.0" step="0.1">
+                            <div class="stepper-arrow-box">
+                              <button type="button" class="step-btn step-up" aria-label="Increase">▲</button>
+                              <button type="button" class="step-btn step-down" aria-label="Decrease">▼</button>
+                            </div>
+                          </div>
+                          <span class="var-unit">(T)</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Damping Factor -->
+                    <div class="var-div">
+                      <label for="dampingControl" class="var-label">Damping Factor</label>
+                      <div class="var-controls-row">
+                        <input type="range" id="dampingControl" min="0.0" max="1.0" value="0.08" step="0.01">
+                        <div class="input-unit-wrap">
+                          <div class="custom-stepper">
+                            <input type="number" id="dampingNumberInput" class="var-number-input" min="0.0" max="1.0" value="0.08" step="0.01">
+                            <div class="stepper-arrow-box">
+                              <button type="button" class="step-btn step-up" aria-label="Increase">▲</button>
+                              <button type="button" class="step-btn step-down" aria-label="Decrease">▼</button>
+                            </div>
+                          </div>
+                          <span class="var-unit">(s⁻¹)</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Simulation Speed -->
+                    <div class="var-div">
+                      <label for="speedControl" class="var-label">Simulation Speed</label>
+                      <div class="var-controls-row">
+                        <input type="range" id="speedControl" min="0.1" max="3.0" value="1.0" step="0.1">
+                        <div class="input-unit-wrap">
+                          <div class="custom-stepper">
+                            <input type="number" id="speedNumberInput" class="var-number-input" min="0.1" max="3.0" value="1.0" step="0.1">
+                            <div class="stepper-arrow-box">
+                              <button type="button" class="step-btn step-up" aria-label="Increase">▲</button>
+                              <button type="button" class="step-btn step-down" aria-label="Decrease">▼</button>
+                            </div>
+                          </div>
+                          <span class="var-unit">(x)</span>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </details>
+
+            </aside>
+          </div>
+          <p class="apparatus-caption">The finite bar-magnet field sets the coil flux. The display uses Faraday's law,
+            ε = −N dΦ/dt, and shows the Lenz-law direction of the induced current.</p>
+        </section>
+
+        <section id="diagram" class="main__task-div reference-card">
+          <h2 class="task-title">Diagram</h2><div class="diagram-figure"><img src="images/Fig 1.webp" usemap="#circuit-labels"
+            alt="Electromagnetic induction apparatus diagram" /><map name="circuit-labels">
+              <area shape="rect" coords="650,130,785,315" href="#diagram" alt="Diode" title="D — Diode" />
+              <area shape="rect" coords="925,135,1115,310" href="#diagram" alt="Switch" title="SW — Switch" />
+              <area shape="rect" coords="790,440,985,705" href="#diagram" alt="Capacitor" title="Capacitor — Stores electrical charge" />
+              <area shape="rect" coords="1180,440,1445,700" href="#diagram" alt="Voltmeter" title="V — Voltmeter" />
+              <area shape="rect" coords="530,755,770,940" href="#diagram" alt="Milliammeter" title="mA — Milliammeter" />
+            </map></div>
+          <p class="diagram-caption">Fig. 1: Circuit diagram for the determination of voltage induced in the coil due to the magnet passing through it.</p>
+        </section>
+
+        <section id="calculation" class="main__task-div reference-card">
+          <h2 class="task-title">Calculation</h2>
+          <div class="reference-content">
+            <p>Measure the peak EMF for each trial and compare it with the magnet's angular velocity.</p>
+            <p><strong>Observation:</strong> peak EMF increases as the magnet passes the equilibrium position faster.
+            </p>
+            <p><strong>Energy:</strong> electrical energy produced in the coil is dissipated as heat, reducing the
+              mechanical amplitude.</p>
+          </div>
+        </section>
+
+        <section id="formula" class="main__task-div reference-card">
+          <h2 class="task-title">Formula</h2>
+          <div class="formula-workspace">
+            <div class="formula-selector-card">
+              <label for="formulaSelect">Select Formula:</label>
+              <select id="formulaSelect" class="formula-dropdown">
+                <option value="faraday">Faraday's Law of Electromagnetic Induction</option>
+                <option value="lenz">Lenz's Law &amp; Induced Direction</option>
+                <option value="flux">Magnetic Flux (Φ)</option>
+                <option value="motional">Motional EMF (Conductor moving in B-field)</option>
+                <option value="rotating">EMF in a Rotating Coil</option>
+                <option value="current">Induced Current &amp; Charge</option>
+                <option value="inductance">Self-Induced EMF (Inductance)</option>
+              </select>
+            </div>
+
+            <div class="formula-detail-card">
+              <div class="formula-usage-box">
+                <span class="box-label">Usage &amp; Application</span>
+                <p id="formulaUsage" class="formula-usage-text"></p>
+              </div>
+
+              <div class="formula-display-grid">
+                <div class="formula-latex-box">
+                  <span class="box-label">Formula</span>
+                  <div id="formulaLatex" class="latex-render"></div>
+                </div>
+
+                <div class="formula-variables-box">
+                  <span class="box-label">Variables &amp; Constants</span>
+                  <ul id="formulaVariables" class="variables-list"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="graphs" class="main__task-div graphs-card">
+          <h2 class="task-title">Live Graphs</h2>
+          <div class="graph-grid">
+            <figure>
+              <figcaption>Induced EMF vs Time <span class="graph-unit">(V)</span></figcaption><canvas id="emfGraph"
+                aria-label="Induced EMF versus time graph"></canvas>
+            </figure>
+            <figure>
+              <figcaption>Angular Displacement vs Time <span class="graph-unit">(°)</span></figcaption><canvas
+                id="angleGraph" aria-label="Angular displacement versus time graph"></canvas>
+            </figure>
+          </div>
+        </section>
+
+        <section id="observation" class="main__task-div reference-card observation-card">
+          <h2 class="task-title">Observation</h2>
+          <div class="reference-content">
+            <div class="observation-box"><span class="observation-heading">Observation</span>
+              <p id="observationText">Ready. Select Release to start the gravity-driven oscillation.</p>
+            </div>
+            <div class="emf-table-wrap">
+              <p class="table-heading">Alternating EMF readings</p>
+              <table class="emf-table">
+                <thead>
+                  <tr>
+                    <th>Peak</th>
+                    <th>Time</th>
+                    <th>Position</th>
+                    <th>Speed</th>
+                    <th>EMF</th>
+                  </tr>
+                </thead>
+                <tbody id="emfReadings">
+                  <tr>
+                    <td colspan="3">Release the frame to record readings.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="results" class="main__task-div reference-card results-card">
+          <h2 class="task-title">Results</h2>
+          <div class="reference-content">
+            <div class="readout-grid">
+              <p>Angle <strong id="angleValue">22.0°</strong></p>
+              <p id="velocityLabel">Velocity <strong id="velocityValue">0.000 rad/s</strong></p>
+              <p>Flux <strong id="fluxValue">0.000 mWb</strong></p>
+              <p>EMF <strong id="emfValue">+0.000 V</strong></p>
+              <p>Field at coil <strong id="fieldValue">0.0 mT</strong></p>
+              <p>Induced current <strong id="currentValue">0.000 mA</strong></p>
+              <p>Oscillations <strong id="countValue">0</strong></p>
+              <p>Motion <strong id="motionValue">Stationary</strong></p>
+            </div>
+            
+            <div class="heat-readout">
+              <span>Electrical energy dissipated</span>
+              <strong id="heatValue">0.000 mJ</strong>
+              <i class="heat-bar"><b id="heatFill"></b></i>
+            </div>
+          </div>
+        </section>
+
+        <footer class="main__task-div footer">
+          <p>Copyright © SOLVE The Virtual Lab @ NITK Surathkal</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <!-- EXPANDED OPERATING GUIDE & FAQ MODAL WINDOW -->
+  <div id="helpOverlay" class="help-overlay faq-modal-overlay" hidden aria-hidden="true">
+    <div id="helpPopover" class="help-popover faq-modal-container" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      
+      <!-- Modal Header -->
+      <header class="faq-modal-header">
+        <div class="header-text">
+          <h2 id="helpTitle" class="faq-modal-title">Faraday’s & Lenz’s Law Virtual Lab — Procedure & Operating Guide</h2>
+          <p class="faq-modal-subtitle">Select a topic from the left sidebar to view detailed operating procedures</p>
+        </div>
+        <button id="closeHelpButton" class="control-button faq-close-btn" aria-label="Close guide">&times;</button>
+      </header>
+
+      <!-- Modal Body Grid Layout -->
+      <div class="faq-modal-body">
+        
+        <!-- Left Sidebar: Question Selection List -->
+        <nav class="faq-question-sidebar" aria-label="Guide Questions">
+          <ul id="faqQuestionList" class="faq-question-list">
+            <li class="faq-q-item is-active" data-question="voltmeter">
+              <span class="q-number">1</span>
+              <span class="q-title">How to Use Voltmeter</span>
+            </li>
+            <li class="faq-q-item" data-question="simulation">
+              <span class="q-number">2</span>
+              <span class="q-title">How Simulation section works</span>
+            </li>
+            <li class="faq-q-item" data-question="graph">
+              <span class="q-number">3</span>
+              <span class="q-title">How Graph section works</span>
+            </li>
+            <li class="faq-q-item" data-question="observation">
+              <span class="q-number">4</span>
+              <span class="q-title">How Observation data is collected</span>
+            </li>
+            <li class="faq-q-item" data-question="results">
+              <span class="q-number">5</span>
+              <span class="q-title">How Results are calculated</span>
+            </li>
+            <li class="faq-q-item" data-question="calculation">
+              <span class="q-number">6</span>
+              <span class="q-title">How Calculation section works</span>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Right Viewport: Dynamic Step-by-Step Procedure Display -->
+        <main class="faq-procedure-viewport">
+          <article id="faqProcedureContent" class="faq-procedure-card">
+            <!-- Dynamic step-by-step procedures injected via JS -->
+          </article>
+        </main>
+
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

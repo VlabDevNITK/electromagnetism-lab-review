@@ -1,0 +1,399 @@
+/* components/apparatus.css — laboratory styles */:root {
+  --px-prov-f05: "2923";
+}
+
+/* ---- Task Heading ---- */
+.task-heading {
+  position: relative;
+  display: flex;
+  flex-direction: row !important;
+  align-items: stretch;
+  justify-content: space-between;
+  flex: 0 0 4.2rem;
+  min-height: 4.2rem;
+  height: 4.2rem;
+  flex-wrap: nowrap;
+  background-image: linear-gradient(to bottom, var(--clr-side-background2), var(--clr-side-background3));
+}
+
+.task-title {
+  padding: .3rem 1.6rem;
+  color: white;
+  background-image: linear-gradient(to bottom, var(--clr-side-background2), var(--clr-side-background3));
+  font-size: 1.8rem;
+  letter-spacing: .15rem;
+}
+
+.task-heading .task-title {
+  flex: 1;
+  min-width: 0;
+  background: none;
+}
+
+.heading-actions {
+  display: flex;
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  align-items: center;
+  gap: .45rem;
+  padding: .3rem 1rem;
+  transform: translateY(-50%);
+}
+
+.heading-button {
+  display: grid;
+  place-items: center;
+  min-width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid #ffffff90;
+  border-radius: .4rem;
+  background: #ffffff1c;
+  color: white;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.heading-button:not(.dashboard-close-btn) {
+  width: 2.7rem;
+}
+
+.heading-button:hover { background: #ffffff38; }
+.help-button { font-family: Georgia, serif; font-size: 1.55rem; border-radius: 50%; }
+
+/* ---- Apparatus Wrap & Viewport ---- */
+.apparatus-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.three-viewport {
+  width: 100%;
+  height: 44rem;
+  min-height: 44rem;
+  overflow: hidden;
+  background: #f4f4f0;
+}
+
+.three-viewport canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  cursor: grab;
+  touch-action: none;
+}
+
+.three-viewport canvas:active {
+  cursor: grabbing;
+}
+
+/* ---- Simulation Toolbar ---- */
+
+.status-dot {
+  width: .9rem;
+  height: .9rem;
+  border-radius: 50%;
+  background: #929292;
+}
+
+.status-dot.running {
+  background: #089b93;
+  box-shadow: 0 0 0 .3rem #089b9333;
+}
+
+.status-dot.paused {
+  background: #c48329;
+}
+
+.control-button {
+  padding: .5rem 1rem;
+  border: 1px solid #168983;
+  border-radius: .4rem;
+  background: white;
+  color: #0a756e;
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background .18s, color .18s, transform .18s;
+}
+
+.control-button:hover {
+  transform: translateY(-1px);
+  background: #e7f6f5;
+}
+
+.control-button.primary {
+  background: #089b93;
+  color: #fff;
+}
+
+.control-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---- Lab Stage ---- */
+.lab-stage {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 44rem;
+  background: #ffffff;
+  position: relative;
+}
+
+.lab-stage canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* In-canvas apparatus controls overlay styling */
+#hms-stage #hms-hud,
+#ballistic-galvanometer-stage #ballistic-galvanometer-ui-panel,
+#tapping-switch-stage #tapping-switch-control-panel,
+#resistance-box-stage #resistance-ui {
+  position: absolute !important;
+  z-index: 10;
+}
+
+.side-details {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Header Gradient Matching Main Title Header */
+.side-details summary {
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #ffffff;
+  background-image: linear-gradient(
+    to bottom,
+    var(--clr-side-background2),
+    var(--clr-side-background3)
+  );
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+
+.side-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* ---- Action Buttons Grid (Fixes Border Collisions & Overlap) ---- */
+
+/* ---- Variable Control Rows & Alignment ---- */
+
+.var-div {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.35rem !important;
+}
+
+/* Wrapper linking custom stepper box & unit label */
+
+/* Custom Stepper Box (Uniform Width Across Rows) */
+
+/* Number input inside stepper box */
+
+/* Stepper Up/Down Button Container */
+
+/* Stepper Arrows */
+
+/* Unit Label (Fixed Width Ensures Vertical Alignment Across All Rows) */
+
+/* ==========================================================================
+   Apparatus Sidebar Panels Unified Styling
+   ========================================================================== */
+
+/* 1. Prevent panel stretching & enable vertical scrolling */
+.experiment-sidepanel {
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+/* 2. Fix layout: stack header on top of the body across full width */
+.apparatus-panel,
+#hms-hud {
+  display: flex;
+  flex-direction: column; /* Switches layout from horizontal row to top-down column */
+  width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.side-panel-header {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-image: linear-gradient(
+    to bottom,
+    var(--clr-side-background2, #0e6b65),
+    var(--clr-side-background3, #084c47)
+  );
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.side-panel-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.var-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.var-header-row label {
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: #334155;
+}
+
+.control-btn {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 0.45rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: none;
+  margin-top: 0.5rem;
+}
+
+.control-btn.primary {
+  background: #089b93;
+  color: #ffffff;
+}
+
+.control-btn.primary:hover {
+  background: #067a74;
+}
+
+.control-btn.secondary {
+  background: #e2e8f0;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+
+.control-btn.secondary:hover {
+  background: #cbd5e1;
+}
+
+.btn-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.btn-grid-4 button,
+.btn-grid-3 button {
+  padding: 0.55rem 0.4rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.4rem;
+  background: #f8fafc;
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-grid-4 button:hover,
+.btn-grid-3 button:hover {
+  background: #e2e8f0;
+}
+
+.btn-grid-4 button.active {
+  background: #089b93;
+  color: #ffffff;
+  border-color: #089b93;
+}
+
+.btn-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+/* ==========================================================================
+   Resistance Box Stepper Alignment & Placement Fix
+   ========================================================================== */
+
+.ui-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+/* Flex container forces input and unit symbol onto the same horizontal line */
+.ui-row .input-with-unit,
+.ui-row .input-unit-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Number input styling with native functional stepper arrows restored */
+.ui-row input[type="number"] {
+  width: 70px !important;
+  height: 30px !important;
+  padding: 2px 4px !important;
+  border-radius: 6px !important;
+  border: 1px solid #008080 !important;
+  font-weight: bold !important;
+  color: #005f5f !important;
+  text-align: right !important;
+  background-color: #e6f2f2 !important;
+
+  /* Restores functional browser up/down steppers & fixes VS Code warning */
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+  -moz-appearance: number-input !important;
+}
+
+/* Inline unit placement outside the box */
+.ui-row .unit-label,
+.ui-row .var-unit {
+  font-weight: 700 !important;
+  color: #008080 !important;
+  font-size: 14px !important;
+  white-space: nowrap !important;
+}
+
+.keys-detail-box {
+  font-size: 11px;
+  color: #222;
+  background: #f0f4f8;
+  border: 1px solid #ccc;
+  padding: 6px;
+  border-radius: 4px;
+  margin-top: 4px;
+  font-family: monospace;
+}

@@ -1,0 +1,124 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "Eddy currents are:",
+      "answers": {
+        "A.": "Currents flowing only in wires",
+        "B.": "Circulating currents induced in bulk conductors",
+        "C.": "Static electric charges",
+        "D.": "Currents due to battery"
+      },
+      "explanations": {
+        "A.": "Eddy currents are not limited to wires.",
+        "B.": "Eddy currents are closed-loop currents induced inside conductors due to changing magnetic flux.",
+        "C.": "Static charges do not flow.",
+        "D.": "They are not caused by a battery."
+      },
+      "correctAnswer": "B",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Eddy currents are produced due to:",
+      "answers": {
+        "A.": "Constant magnetic field",
+        "B.": "Changing magnetic flux",
+        "C.": "High temperature",
+        "D.": "Mechanical pressure"
+      },
+      "explanations": {
+        "A.": "No change → no induced current",
+        "B.": "A change in magnetic flux induces emf, leading to eddy currents.",
+        "C.": "Temperature is not the cause",
+        "D.": "Pressure does not induce current"
+      },
+      "correctAnswer": "B",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "The principle involved in eddy current formation is:",
+      "answers": {
+        "A.": "Ohm's Law",
+        "B.": "Newton's Law",
+        "C.": "Faraday's Law of Electromagnetic Induction",
+        "D.": "Hooke's Law"
+      },
+      "explanations": {
+        "A.": "Relates V, I, R",
+        "B.": "Motion laws",
+        "C.": "Eddy currents arise due to electromagnetic induction.",
+        "D.": "Elasticity"
+      },
+      "correctAnswer": "C",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "According to Lenz's Law, eddy currents:",
+      "answers": {
+        "A.": "Increase motion of magnet",
+        "B.": "Oppose the cause producing them",
+        "C.": "Have no direction",
+        "D.": "Flow randomly"
+      },
+      "explanations": {
+        "A.": "They resist motion, not increase it",
+        "B.": "Induced currents always oppose the change in magnetic flux.",
+        "C.": "They have definite direction",
+        "D.": "Not random"
+      },
+      "correctAnswer": "B",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why does the magnet fall slowly in a conducting tube?",
+      "answers": {
+        "A.": "Due to gravity",
+        "B.": "Due to air resistance",
+        "C.": "Due to eddy current opposition",
+        "D.": "Due to friction with walls"
+      },
+      "explanations": {
+        "A.": "Gravity acts in both cases.",
+        "B.": "Air resistance is very small",
+        "C.": "Eddy currents create a magnetic field opposing motion, slowing the magnet.",
+        "D.": "Magnet does not touch the walls"
+      },
+      "correctAnswer": "C",
+      "difficulty": "advanced"
+    },
+    {
+      "question": "In a non-conducting tube, the magnet falls:",
+      "answers": {
+        "A.": "Slowly",
+        "B.": "With constant retardation",
+        "C.": "Does not fall",
+        "D.": "Freely under gravity"
+      },
+      "explanations": {
+        "A.": "No slowing effect ",
+        "B.": " No retardation",
+        "C.": "Incorrect",
+        "D.": "No eddy currents → no opposing force → free fall. "
+      },
+      "correctAnswer": "D",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which material produces stronger eddy currents?",
+      "answers": {
+        "A.": "Plastic",
+        "B.": "Wood",
+        "C.": "Copper",
+        "D.": "Rubber"
+      },
+      "explanations": {
+        "A.": "Poor conductors → negligible currents",
+        "B.": "Poor conductors → negligible currents",
+        "C.": "Copper is a good conductor → larger induced currents.",
+        "D.": "Poor conductors → negligible currents"
+      },
+      "correctAnswer": "C",
+      "difficulty": "intermediate"
+    }
+  ]
+}

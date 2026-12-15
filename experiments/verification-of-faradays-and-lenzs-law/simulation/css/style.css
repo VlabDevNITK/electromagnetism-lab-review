@@ -1,0 +1,137 @@
+/* style.css — laboratory styles *//* ==========================================================================
+   Faraday & Lenz Law - Main CSS Entry
+   ========================================================================== */
+
+/* ---- Base Configurations ---- */
+
+/* ---- Component Styles ---- */
+
+/* ---- Utilities & Overlays ---- */
+
+:root {
+  --px-prov-f04: "4719";
+}
+
+/* ==========================================================================
+   Interactive UI Overlays & Control Buttons
+   ========================================================================== */
+
+/* Viewport Fullscreen Toggle Button */
+.viewport-fullscreen-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #168983;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease-in-out;
+}
+
+.viewport-fullscreen-btn:hover {
+  background: #168983;
+  color: #ffffff;
+  border-color: #168983;
+  transform: scale(1.06);
+}
+
+.viewport-fullscreen-btn:active {
+  transform: scale(0.95);
+}
+
+/* Fullscreen State Button Overrides */
+.apparatus-wrap:fullscreen .viewport-fullscreen-btn {
+  top: 16px;
+  right: 16px;
+  background: rgba(15, 23, 42, 0.75);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.apparatus-wrap:fullscreen .viewport-fullscreen-btn:hover {
+  background: #168983;
+}
+
+/* ==========================================================================
+   Results Container - Observations Side Panel
+   ========================================================================== */
+
+/* Outer Card Container */
+.experiment-sidepanel .side-details#observations {
+  background-color: #bae6fd; /* Light blue container background */
+  border: 1px solid #7dd3fc;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* Banner Box for Summary */
+
+/* Internal content card styling */
+.side-details#observations .readout-grid,
+.side-details#observations .heat-readout {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   Enhanced Control Layout - Label + Number Input + Slider
+   ========================================================================== */
+
+.var-div {
+  display: grid;
+  grid-template-columns: 1fr auto; /* Label on left, number box on right */
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  color: #444;
+  font-size: 1.4rem;
+  padding: 0.3rem 0;
+}
+
+/* Label spans first column */
+.var-div label {
+  grid-column: 1 / 2;
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: #1e293b;
+}
+
+/* Number input in the second column */
+.var-number-input {
+  grid-column: 2 / 3;
+  width: 5.5rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid #a9cecc;
+  border-radius: 0.35rem;
+  background: #ffffff;
+  color: #087d76;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-align: right;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.var-number-input:focus {
+  border-color: #089b93;
+  box-shadow: 0 0 0 2px rgba(8, 155, 147, 0.2);
+}
+
+/* Range input spans full width underneath both columns */
+.var-div input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: #089b93;
+  margin-top: 0.1rem;
+}

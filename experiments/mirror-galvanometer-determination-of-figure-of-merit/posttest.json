@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "What is the figure of merit of a galvanometer?",
+      "answers": {
+        "A.": "Current required for full-scale deflection",
+        "B.": "Current required for unit deflection",
+        "C.": "Voltage required for  unit deflection",
+        "D.": "Resistance of galvanometer"
+      },
+      "explanations": {
+        "A.": "It refers to maximum range .",
+        "B.": "Figure of merit (k) = current required to produce unit deflection (1 mm)  which  tells how sensitive the galvanometer is.",
+        "C.": "Voltage is not directly used to define k.",
+        "D.": "Resistance is a different property."
+      },
+      "correctAnswer": "B",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "A mirror galvanometer works based on:",
+      "answers": {
+        "A.": "Heating effect of current",
+        "B.": "Magnetic effect of current",
+        "C.": "Chemical effect",
+        "D.": "Gravitational force"
+      },
+      "explanations": {
+        "A.": "Heating effect is not involved in deflection.",
+        "B.": "Current produces a magnetic field which  interacts with the coil and causes deflection.",
+        "C.": "No chemical reactions occur here .",
+        "D.": "Gravity does not cause  any deflection here."
+      },
+      "correctAnswer": "B",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Why is a mirror used in the galvanometer?",
+      "answers": {
+        "A.": "To increase current",
+        "B.": "To reduce resistance",
+        "C.": "To amplify small deflections",
+        "D.": "To cool the system"
+      },
+      "explanations": {
+        "A.": "Mirror has no effect on current.",
+        "B.": "Mirror has no effect on resistance .",
+        "C.": "The mirror reflects light onto a scale so that even the  small angular movement becomes a large visible displacement.",
+        "D.": "Cooling is not its function."
+      },
+      "correctAnswer": "C",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "The sensitivity of a galvanometer increases when:",
+      "answers": {
+        "A.": "Figure of merit increases",
+        "B.": "Figure of merit decreases",
+        "C.": "Resistance increases ",
+        "D.": "Voltage decreases"
+      },
+      "explanations": {
+        "A.": "Larger k means less sensitivity.",
+        "B.": "Smaller k implies  less current needed  hence the instrument becomes more sensitive.",
+        "C.": "Sensitivity is not determined by resistance alone.",
+        "D.": "Voltage is not the deciding factor here. "
+      },
+      "correctAnswer": "B",
+      "difficulty": "advanced"
+    },
+    {
+      "question": " What is the purpose of the commutator?",
+      "answers": {
+        "A.": "To measure resistance ",
+        "B.": "To reverse current direction",
+        "C.": "To increase voltage ",
+        "D.": "To stabilize current "
+      },
+      "explanations": {
+        "A.": "It doesn’t measure resistance.",
+        "B.": "commutator helps reverse current.",
+        "C.": "It cannot increase voltage.",
+        "D.": "It doesn’t stabilize the current."
+      },
+      "correctAnswer": "B",
+      "difficulty": "intermediate"
+    }
+  ]
+}

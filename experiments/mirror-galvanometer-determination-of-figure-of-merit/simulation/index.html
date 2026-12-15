@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Mirror Galvanometer - Determination of the figure of merit</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="css/style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/objects/Reflector.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+    </head> 
+    <body>
+        <div class="popup" id="popup"></div>
+        <div class="container">
+            <div class="title">
+                <img src="./images/logo_nitk.png" class="logo">
+                <h1> Mirror Galvanometer <br/> Determination of the Figure of Merit  </h1>
+            </div>
+            <div class="main">
+                <div class="simulation">
+                    <h3 class="section-title">
+                        <span>Simulation</span>
+                        <button id="menuBtn" class="menu-icon">
+                            <div class="menu-line"></div>
+                            <div class="menu-line"></div>
+                            <div class="menu-line"></div>
+                        </button>
+                    </h3>
+                    <div class="task-section--simulation">
+                        <div class="simulation-scroll">
+                            <div class="section-canvas">
+                                <canvas id="simscreen"></canvas>
+                                <div class="canvas-overlay"> Drag to rotate • Scroll to zoom </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="component-panel">
+                        <button class="place-btn" id="placeBatteryBtn"> Place Battery </button>
+                        <button class="place-btn" id="placeRBoxBtn">  Place Resistance Boxes </button>
+                        <button class="place-btn" id="placeGalvoBtn"> Place Mirror Galvanometer </button>
+                        <button class="place-btn" id="placePlugKeyBtn"> Place Plug Key </button>
+                        <button class="place-btn" id="placeLampBtn"> Place Lamp &amp; Scale </button>
+                    </div>
+                    <div id="beamMagnifier" >
+                        <button id="closeMagnifier" class="close-btn"> × </button>
+                        <canvas id="magnifierCanvas" width="240"  height="120"> </canvas>
+                        <div id="readingText">
+                            <div id="cmReading">   CM : 0.00 </div>
+                            <div id="inchReading"> IN : 0.000 </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="top-right">
+                        <div class="variables">
+                            <h3 class="section-title">  Variables </h3>
+                            <div class="task-section--variables">
+                                <div class="variable-block">
+                                    <div class="variable-row">
+                                        <label class="var-name">Resistance r</label>
+                                        <div class="var-input-group">
+                                            <input
+                                                type="number"
+                                                id="rValueBox"
+                                                min="0"
+                                                max="1000"
+                                                step="50"
+                                                value="0">
+                                            <span class="unit">Ω</span>
+                                        </div>
+                                    </div>
+                                    <div class="slider-row">
+                                        <input
+                                            type="range"
+                                            id="rSlider"
+                                            min="0"
+                                            max="1000"
+                                            step="50"
+                                            value="0">
+                                    </div>
+                                </div>
+                                <div class="variable-block">
+                                    <div class="variable-row">
+                                        <label class="var-name">Resistance R</label>
+                                        <div class="var-input-group">
+                                            <input
+                                                type="number"
+                                                id="RValueBox"
+                                                min="0"
+                                                max="1000"
+                                                step="50"
+                                                value="0">
+
+                                            <span class="unit">Ω</span>
+                                        </div>
+                                    </div>
+                                    <div class="slider-row">
+                                        <input
+                                            type="range"
+                                            id="RSlider"
+                                            min="0"
+                                            max="1000"
+                                            step="50"
+                                            value="0">
+                                    </div>
+                                </div>
+                                <div class="variable-block">
+                                    <div class="variable-row">
+                                        <label class="var-name">Resistance X</label>
+                                        <div class="var-input-group">
+                                            <input
+                                                type="number"
+                                                id="XValueBox"
+                                                min="0"
+                                                max="750"
+                                                step="50"
+                                                value="0">
+
+                                            <span class="unit">Ω</span>
+                                        </div>
+                                    </div>
+                                    <div class="slider-row">
+                                        <input
+                                            type="range"
+                                            id="xSlider"
+                                            min="0"
+                                            max="750"
+                                            step="50"
+                                            value="0">
+                                    </div>
+                                </div>
+                                <div class="variable-row">
+                                    <label class="var-name">Accumulator</label>
+                                    <div class="var-input-group">
+                                        <input
+                                            type="number"
+                                            value="2"
+                                            readonly>
+                                        <span class="unit">V</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="controls"> 
+                            <h3 class="section-title"> Controls </h3>
+                            <div class="desktop-controls"> 
+                                <button id="setupBtn" class="ctrl-btn"> Check Connection </button>
+                                <button id="observeBtn" class="ctrl-btn"  disabled> Observe Deflection </button>
+                                <button id="insertXBtn" class="ctrl-btn" disabled> Insert X </button>
+                                <button id="reverseBtn" class="ctrl-btn" disabled> Reverse Current </button>
+                                <button id="calculateBtn" class="ctrl-btn"  disabled>  Calculate  </button>
+                                <button id="resetBtn" class="ctrl-btn"> Reset </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table"> 
+                        <h3 class="section-title"> Calculations </h3>
+                        <div class="reading-table-section">
+                            <table id="readingTable">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2"> Trial No.</th>
+                                        <th rowspan="2"> Resistance <br> R (Ω) </th>
+                                        <th rowspan="2"> Resistance <br> r (Ω) </th>
+                                        <th colspan="3"> Deflection of the spot d <br> (when X = 0) </th>
+                                        <th colspan="3"> Resistance X for d/2 </th>
+                                        <th rowspan="2"> Figure of Merit </th>
+                                    </tr>
+                                    <tr>
+                                        <th>Left</th>
+                                        <th>Right</th>
+                                        <th>Mean</th>
+                                        <th>Left</th>
+                                        <th>Right</th>
+                                        <th>Mean</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableBody"></tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="8"></td>
+                                        <td id="meanD"> Mean D = </td>
+                                        <td id="tableMeanFigure">  Mean Figure =  </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="footer">
+                <p class="footer-copy">
+                    © Copyright @ SOLVE - NITK
+                </p>
+            </footer>
+        </div>
+        <div id="procedureModal" class="modal-backdrop">
+            <div class="modal-box">    
+                <button class="modal-close" id="closeModal">
+                    &times;
+                </button>
+                <h3>Experiment Procedure</h3>
+                <ol>
+                    <li>
+                        Click the apparatus buttons to place the Battery, Plug Key, Resistance Boxes (R, r and X), Mirror Galvanometer, Lamp and Scale on the laboratory table.
+                    </li>
+                    <li>
+                        Connect the terminals as shown below.
+                        <div id="connectionPanel">
+                            <div id="connectionStatus">
+                                <div>Battery (+) → Plug Key Left</div>
+                                <div>Battery (−) → Plug Key Right</div>
+                                <div>Plug Key Top → Resistance Box R Left</div>
+                                <div>Plug Key Bottom → Resistance Box r Left</div>
+                                <div>Resistance Box R Right → Resistance Box r Right</div>
+                                <div>Resistance Box r Right → Resistance Box X Right</div>
+                                <div>Resistance Box r Left → Galvanometer Left</div>
+                                <div>Resistance Box X Left → Galvanometer Right</div>
+                            </div>
+                        </div>
+                    </li>
+                    <li>Click <strong>Check Connection</strong> to verify that all wireconnections are correct.</li>
+                    <li>Select suitable values of <strong>r</strong> and
+                        <strong>R</strong> such that<strong>(R + r)</strong> lies between
+                        <strong>500 Ω and 1000 Ω</strong>.
+                    </li>
+                    <li>Click <strong>Observe Deflection</strong> to obtain the initialgalvanometer deflection.</li>
+                    <li> Adjust the value of <strong>X</strong> until the deflection becomes approximately half of the initial deflection.
+                    </li>
+                    <li>Click <strong>Insert X</strong> to insert the selectedresistance into the circuit.</li>
+                    <li>Click <strong>Reverse Current</strong> to obtain the deflection in the opposite direction. </li>
+                    <li>Click <strong>Calculate</strong> to determine the mean deflection, galvanometer resistance and the figure of merit.
+                    </li>
+                    <li>Repeat the experiment for different values of <strong>r</strong> and <strong>R</strong> while keeping<strong>(R + r)</strong> nearly constant.
+                    </li>
+                    <li>The galvanometer resistance is obtained by the <strong> half-deflection method</strong>, where
+                        <strong>G = X</strong> at half deflection. 
+                    </li>
+                </ol>
+            </div>
+        </div>
+        <div id="beamHint" class="beamHint"> Click on the beam end (red spot)<br> to get the magnified image.</div>
+        <div id="componentTooltip"></div>
+        <script src="js/script.js"></script>
+    </body>
+</html>
