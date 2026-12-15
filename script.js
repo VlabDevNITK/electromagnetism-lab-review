@@ -87,6 +87,22 @@ function setActiveCard(experimentId) {
   });
 }
 
+function availableFiles(experiment) {
+  // Existing experiments remain complete by default.
+  if (experiment.contentMode === "simulation-only") return ["simulation/index.html"];
+  return SECTION_FILES.map((section) => section[1]);
+}
+
+function updateTabsForExperiment(experiment) {
+  const allowed = new Set(availableFiles(experiment));
+  document.querySelectorAll(".tab[data-file]").forEach((tab) => {
+    // Set both hidden and display so existing stylesheet rules cannot reveal it.
+    const visible = allowed.has(tab.dataset.file);
+    tab.hidden = !visible;
+    tab.style.display = visible ? "" : "none";
+  });
+}
+
 function setActiveTab(file) {
   document.querySelectorAll(".tab").forEach((tab) => {
     const active = tab.dataset.file === file;
@@ -103,7 +119,8 @@ async function selectExperiment(experimentId, updateUrl = false) {
   activeExperiment = experiment;
   setActiveCard(experiment.id);
   $(".preview-title").textContent = experiment.title;
-  activeFile = "aim.md";
+  updateTabsForExperiment(experiment);
+  activeFile = availableFiles(experiment)[0] || "aim.md";
   setActiveTab(activeFile);
   if (updateUrl) {
     const url = new URL(window.location.href);
@@ -212,6 +229,13 @@ async function loadQuiz(url, token) {
 function loadSimulation(url) {
   const wrapper = document.createElement("div");
   wrapper.className = "simulation-wrapper";
+  if (activeExperiment.contentMode === "simulation-only") {
+    const notice = document.createElement("div");
+    notice.className = "content-status";
+    notice.textContent = "Simulation available for review. Supporting experiment content has not yet been provided.";
+    notice.style.cssText = "padding:12px 16px;margin:0 0 12px;border:1px solid #e5b85c;border-radius:8px;background:#fff8e6;color:#704d00;";
+    wrapper.appendChild(notice);
+  }
   const frame = document.createElement("iframe");
   frame.src = url.href;
   frame.className = "simulation-frame";
