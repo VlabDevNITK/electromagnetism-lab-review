@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "When the magnet is at the center of the coil, the induced emf is:",
+      "answers": {
+        "a": "Maximum",
+        "b": "Minimum",
+        "c": "Constant",
+        "d": "Infinite"
+      },
+      "explanations": {
+        "a": "Maximum emf occurs when the rate of change of flux is highest, just before and just after the center.",
+        "b": "At the center, the flux through the coil is maximum and momentarily not changing. Since dΦ/dt is zero, the emf is zero even though the magnet is moving fastest.",
+        "c": "The emf is not constant during oscillation.",
+        "d": "The emf cannot become infinite."
+      },
+      "correctAnswer": "b",
+      "difficulty": "advanced"
+    },
+    {
+      "question": "The induced emf is maximum when the magnet is:",
+      "answers": {
+        "a": "At extreme positions",
+        "b": "Entering or leaving the coil while moving fast",
+        "c": "At rest",
+        "d": "Far outside the coil"
+      },
+      "explanations": {
+        "a": "At the extremes, the velocity is zero and the emf is zero.",
+        "b": "While the magnet enters or leaves the coil at high speed, the flux changes at the greatest rate and therefore the emf is maximum.",
+        "c": "No emf is induced at rest.",
+        "d": "The flux change is insufficient far outside the coil."
+      },
+      "correctAnswer": "b",
+      "difficulty": "advanced"
+    },
+    {
+      "question": "Why does the induced emf change direction during oscillation?",
+      "answers": {
+        "a": "Magnetic field disappears",
+        "b": "Coil resistance changes",
+        "c": "Direction of motion of magnet reverses",
+        "d": "Voltage supply changes"
+      },
+      "explanations": {
+        "a": "The field is still present.",
+        "b": "Resistance does not cause a change of direction.",
+        "c": "Reversal of motion reverses the change in magnetic flux; as a result, the direction of the induced emf also reverses.",
+        "d": "No external voltage is involved."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "If the number of turns in the coil is increased, the induced emf will:",
+      "answers": {
+        "a": "Decrease",
+        "b": "Increase",
+        "c": "Remain same",
+        "d": "Become zero"
+      },
+      "explanations": {
+        "a": "This is the opposite relation.",
+        "b": "From Faraday's Law, emf ∝ N. Hence a larger number of turns gives a larger emf.",
+        "c": "The emf clearly depends on the number of turns.",
+        "d": "The emf does not become zero by increasing the number of turns."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which observation confirms Lenz's Law in this experiment?",
+      "answers": {
+        "a": "Increase in emf magnitude",
+        "b": "Reversal of emf direction",
+        "c": "Constant oscillation",
+        "d": "No induced current"
+      },
+      "explanations": {
+        "a": "Magnitude alone does not show opposition.",
+        "b": "The reversal of emf shows that it opposes the change in flux, confirming Lenz's Law.",
+        "c": "The oscillations are not constant.",
+        "d": "Current is clearly induced."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    }
+  ]
+}

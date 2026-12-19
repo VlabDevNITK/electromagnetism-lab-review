@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "If the resistance in the circuit is increased, the galvanometer throw will:",
+      "answers": {
+        "a": "Increase",
+        "b": "Decrease",
+        "c": "Remain same",
+        "d": "Become infinite"
+      },
+      "explanations": {
+        "a": "The throw decreases, not increases.",
+        "b": "From q = Nφ/(R + G), increasing the resistance decreases the charge flow and hence reduces the galvanometer throw.",
+        "c": "The throw depends on resistance.",
+        "d": "The throw cannot become infinite."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why is the first throw of the ballistic galvanometer important in this experiment?",
+      "answers": {
+        "a": "It gives steady current",
+        "b": "It measures resistance directly",
+        "c": "It increases magnetic flux",
+        "d": "It is proportional to the quantity of charge passed"
+      },
+      "explanations": {
+        "a": "A ballistic galvanometer is not meant for steady current.",
+        "b": "Resistance is not measured directly.",
+        "c": "The throw does not increase flux.",
+        "d": "The first throw is directly proportional to the quantity of charge flowing through the galvanometer."
+      },
+      "correctAnswer": "d",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Why are successive deflections noted while determining the ballistic constant?",
+      "answers": {
+        "a": "To increase current",
+        "b": "To calculate the corrected throw",
+        "c": "To reduce magnetic field",
+        "d": "To increase resistance"
+      },
+      "explanations": {
+        "a": "Current is not increased.",
+        "b": "Successive deflections are used to determine the corrected throw by accounting for damping effects.",
+        "c": "The magnetic field is unaffected.",
+        "d": "Resistance does not change."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What happens when the brass cylinder is released through the magnetic field?",
+      "answers": {
+        "a": "Resistance becomes zero",
+        "b": "The galvanometer becomes insensitive",
+        "c": "Current stops completely",
+        "d": "Magnetic flux linked with the coil changes"
+      },
+      "explanations": {
+        "a": "Resistance does not become zero.",
+        "b": "Sensitivity does not change.",
+        "c": "An induced current is produced.",
+        "d": "The falling cylinder cuts magnetic flux lines, producing a change in magnetic flux and inducing an emf."
+      },
+      "correctAnswer": "d",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "The ballistic constant of the galvanometer helps in determining:",
+      "answers": {
+        "a": "Quantity of charge passing through the galvanometer",
+        "b": "Only resistance",
+        "c": "Only voltage",
+        "d": "Temperature change"
+      },
+      "explanations": {
+        "a": "The ballistic constant relates the galvanometer throw to the quantity of charge passing through it.",
+        "b": "It is not limited to resistance.",
+        "c": "Voltage is not directly measured.",
+        "d": "Temperature is unrelated."
+      },
+      "correctAnswer": "a",
+      "difficulty": "advanced"
+    }
+  ]
+}

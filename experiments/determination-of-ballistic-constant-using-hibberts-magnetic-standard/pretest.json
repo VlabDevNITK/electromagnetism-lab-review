@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "What is the purpose of using Hibbert's Magnetic Standard in this experiment?",
+      "answers": {
+        "a": "To measure resistance",
+        "b": "To produce a known change in magnetic flux",
+        "c": "To increase current",
+        "d": "To reduce galvanometer sensitivity"
+      },
+      "explanations": {
+        "a": "It is not used for resistance measurement.",
+        "b": "Hibbert's Magnetic Standard provides a definite and known magnetic flux change for determining the ballistic constant.",
+        "c": "It does not increase current directly.",
+        "d": "It does not reduce sensitivity."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "A ballistic galvanometer is mainly used to measure:",
+      "answers": {
+        "a": "Steady current",
+        "b": "Voltage",
+        "c": "Quantity of charge",
+        "d": "Resistance"
+      },
+      "explanations": {
+        "a": "Ordinary galvanometers are used for steady current.",
+        "b": "It does not directly measure voltage.",
+        "c": "A ballistic galvanometer measures the quantity of charge passing through it during a short interval.",
+        "d": "Resistance is not measured by it."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Why is the brass cylinder released suddenly in the experiment?",
+      "answers": {
+        "a": "To increase resistance",
+        "b": "To produce a rapid change in magnetic flux",
+        "c": "To stop current flow",
+        "d": "To reduce magnetic field strength"
+      },
+      "explanations": {
+        "a": "Resistance is unaffected.",
+        "b": "Sudden motion of the cylinder changes the magnetic flux rapidly and induces an emf.",
+        "c": "Current is induced, not stopped.",
+        "d": "Magnetic field strength does not reduce."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What does the first throw (kick) of the ballistic galvanometer indicate?",
+      "answers": {
+        "a": "Temperature change",
+        "b": "Quantity of charge passing through the galvanometer",
+        "c": "Resistance of the coil",
+        "d": "Voltage of the battery"
+      },
+      "explanations": {
+        "a": "Temperature is unrelated.",
+        "b": "The first throw is proportional to the charge flowing through the galvanometer.",
+        "c": "Coil resistance is not measured directly.",
+        "d": "Battery voltage is not indicated by the kick."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why are successive deflections observed in the experiment?",
+      "answers": {
+        "a": "To calculate the corrected throw",
+        "b": "To increase emf",
+        "c": "To reduce current",
+        "d": "To increase resistance"
+      },
+      "explanations": {
+        "a": "Successive deflections are used to determine the corrected throw by accounting for damping.",
+        "b": "Deflections do not increase emf.",
+        "c": "They are not used to reduce current.",
+        "d": "Resistance is unaffected."
+      },
+      "correctAnswer": "a",
+      "difficulty": "advanced"
+    }
+  ]
+}

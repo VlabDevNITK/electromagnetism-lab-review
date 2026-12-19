@@ -1,0 +1,653 @@
+/* layout.css — AC generator styles *//* ==========================================================================
+   layout.css — page architecture (desktop first)
+   header -> [nav rail | main( dashboard | workspace card ) + footer]
+   Tablet / mobile overrides live in responsive.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Header
+   -------------------------------------------------------------------------- */
+.app-header {
+  width: 100%;
+  padding: 0.5rem;
+  background: var(--clr-page);
+}
+
+.app-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  min-height: 8rem;
+  padding: 0.5rem 2rem;
+  border-radius: 1rem;
+  background-image: linear-gradient(to bottom, var(--clr-header-top), var(--clr-header-bottom));
+}
+
+.logo-div {
+  display: grid;
+  flex: 0 0 8rem;
+  place-content: center;
+  width: 8rem;
+  min-height: 5.4rem;
+}
+
+.logo {
+  width: 100%;
+  max-height: 5.4rem;
+  padding: 0.2rem;
+  object-fit: contain;
+}
+
+.app-header h1 {
+  flex: 1;
+  color: #fff;
+  font-size: clamp(2rem, 3vw, 3.2rem);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* --------------------------------------------------------------------------
+   2. Container: nav rail + main
+   -------------------------------------------------------------------------- */
+.app-container {
+  display: flex;
+  flex: 1;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: calc(100vh - 13rem);
+  padding: 0 0.5rem 0.5rem;
+  background: var(--clr-page);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Navigation rail (sticky on desktop; bottom tab bar on mobile)
+   -------------------------------------------------------------------------- */
+.sidebar {
+  position: sticky;
+  top: 0.5rem;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  height: calc(100vh - 14rem);
+  min-height: 40rem;
+  padding: 1rem 0.8rem;
+  background: #fffcfc;
+  border-radius: 0.9rem;
+  box-shadow: 0 1rem 1rem rgba(177, 176, 176, 0.65);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sidebar::-webkit-scrollbar { width: 0.8rem; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(8, 155, 147, 0.35); border-radius: 999px; }
+
+.tool-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  list-style: none;
+}
+
+.tool-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.tool-list span {
+  font-size: 1.05rem;
+}
+
+/* Icon button. The icon URL comes from the inline custom property --icon
+   (set by workspace.js from config.sections[].icon). */
+.nav-btn {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 3.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--clr-primary);
+}
+
+.nav-btn::before {
+  content: "";
+  display: block;
+  width: 3.8rem;
+  height: 3.8rem;
+  background: var(--icon) center / contain no-repeat;
+  transition: transform 0.18s ease-in-out, filter 0.18s ease-in-out;
+}
+
+.nav-btn:hover::before { transform: translateY(-1px) scale(1.04); }
+
+.nav-btn.is-active::before {
+  filter: drop-shadow(0 0 0.35rem var(--clr-primary));
+  transform: scale(1.06);
+}
+
+/* --------------------------------------------------------------------------
+   4. Workspace card
+   -------------------------------------------------------------------------- */
+.workspace-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Title bar */
+.task-heading {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  background-image: linear-gradient(to bottom, var(--clr-header-top), var(--clr-header-bottom));
+}
+
+.task-title {
+  flex: 1;
+  align-self: center;
+  padding: 0.3rem 1.6rem;
+  color: #fff;
+  font-size: 1.8rem;
+  letter-spacing: 0.15rem;
+}
+
+.heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 1rem;
+}
+
+.heading-button {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid #ffffff90;
+  border-radius: var(--radius-sm);
+  background: #ffffff1c;
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.heading-button:hover { background: #ffffff38; }
+.help-button { border-radius: 50%; font-family: Georgia, serif; font-size: 1.55rem; }
+
+/* Red "Close" button: only visible when a section (not the dashboard) is open */
+.close-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.2rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--clr-danger);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.close-button:hover { background: var(--clr-danger-dark); transform: scale(1.04); }
+.close-button:active { transform: scale(0.97); }
+.close-icon { font-size: 1.4rem; line-height: 1; }
+
+/* Status bar under the title (interactive sections only) */
+.simulation-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 1.2rem;
+  border-bottom: 1px solid #d9e5e5;
+}
+
+.workspace-card[data-interactive="false"] .simulation-toolbar { display: none; }
+
+.status-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #4b4d4d;
+  font-size: 1.4rem;
+}
+
+.status-dot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: var(--clr-idle);
+}
+
+.status-dot.running { background: var(--clr-running); box-shadow: 0 0 0 0.3rem #089b9333; }
+.status-dot.paused { background: var(--clr-paused); }
+
+/* --------------------------------------------------------------------------
+   5. Stage = viewport (left) + side panel (right)
+   -------------------------------------------------------------------------- */
+.lab-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--panel-w);
+  flex: 1;
+  min-height: 0;
+  height: var(--stage-h);
+  background: var(--clr-surface);
+}
+
+/* No side panel for this section -> viewport takes the full width */
+.workspace-card[data-side="off"] .lab-stage { grid-template-columns: minmax(0, 1fr); }
+.workspace-card[data-side="off"] .side-panel { display: none; }
+
+.workspace-viewport {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--clr-surface);
+}
+
+.workspace-viewport.diagram-viewport { overflow: hidden; }
+
+html.diagram-open,
+body.diagram-open { overflow: hidden; }
+
+/* One panel per section; JS un-hides the active one.
+   Text panels grow to fill the viewport (and scroll if their content is taller). */
+.panel { flex: 1 0 auto; min-width: 0; }
+
+/* Panels that must be exactly the viewport height (3D scene, graphs) */
+.panel--fill { flex: 1 1 0; min-height: 0; }
+
+/* --- Simulation window --- */
+.sim-window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.sim-viewport {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #f4f4f0;
+}
+
+.sim-viewport canvas {
+  display: block;
+  width: 100% !important;   /* three.js sets inline pixel sizes; CSS owns the layout */
+  height: 100% !important;
+  cursor: grab;
+  touch-action: none;
+}
+
+.sim-viewport canvas:active { cursor: grabbing; }
+
+/* Viewport-only fullscreen button (top-right of the scene) */
+.viewport-fullscreen-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--clr-border-strong);
+  border-radius: 8px;
+  color: #168983;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease-in-out;
+}
+
+.viewport-fullscreen-btn:hover { background: #168983; color: #fff; border-color: #168983; transform: scale(1.06); }
+.viewport-fullscreen-btn:active { transform: scale(0.95); }
+
+.sim-window:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  background: #f8fafc;
+}
+
+.sim-window:fullscreen .viewport-fullscreen-btn {
+  top: 16px;
+  right: 16px;
+  background: rgba(15, 23, 42, 0.75);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* --- Side panel --- */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+  padding: 1rem;
+  border-left: 1px solid #d2e1e0;
+  background: var(--clr-surface);
+  overflow-y: auto;
+}
+
+.side-controls,
+.side-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Interactive sections show controls; the others show the info card. */
+.workspace-card[data-interactive="true"] .side-info { display: none; }
+.workspace-card[data-interactive="false"] .side-controls { display: none; }
+
+/* --------------------------------------------------------------------------
+   6. Footer
+   -------------------------------------------------------------------------- */
+.footer {
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 0.6rem;
+  color: #fff;
+  text-align: center;
+  font-size: 1.1rem;
+  border-radius: 0.5rem;
+  background-image: linear-gradient(to bottom, var(--clr-header-bottom), var(--clr-header-top));
+}
+
+/* --------------------------------------------------------------------------
+   7. Dashboard mode (first screen): hide rail + workspace, show the card grid
+   -------------------------------------------------------------------------- */
+body.dashboard-active .sidebar,
+body.dashboard-active .workspace-card { display: none; }
+
+body:not(.dashboard-active) .dashboard-view { display: none; }
+
+body:not(.dashboard-active) .close-button { display: inline-flex; }
+body.dashboard-active .close-button { display: none; }
+
+.simulation-toolbar-controls { display:flex; align-items:center; justify-content:flex-end; flex:1; flex-wrap:wrap; gap:.7rem; }
+.simulation-toolbar-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.simulation-toolbar-actions .control-button { padding:.4rem .7rem; font-size:1.1rem; }
+.toolbar-phase-config { display:flex; align-items:center; gap:.45rem; padding-left:.7rem; border-left:1px solid #d9e5e5; }
+.toolbar-phase-config .group-label { white-space:nowrap; font-size:1rem; }
+.toolbar-select { min-width:8.4rem; padding:.38rem .55rem; border:1px solid var(--clr-border-strong); border-radius:var(--radius-sm); background:#f8fafc; color:#334155; font-family:inherit; font-size:1.05rem; font-weight:700; cursor:pointer; }
+.toolbar-direct-connect { display:flex; align-items:center; gap:.5rem; padding-left:.7rem; border-left:1px solid #d9e5e5; color:#334155; font-size:1.1rem; font-weight:700; white-space:nowrap; cursor:pointer; }
+.toolbar-direct-connect small { color:#64748b; font-size:.95em; font-weight:600; }
+.toolbar-direct-connect input { width:1.45rem; height:1.45rem; accent-color:var(--clr-primary); cursor:pointer; }
+/* components.css — AC generator styles */
+/* ==========================================================================
+   components.css — reusable building blocks
+   1. Buttons              4. Reference panels (diagram / formula / calculation)
+   2. Side-panel cards     5. Observation + readings table
+   3. Variable controls    6. Results + graphs
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   1. Buttons
+   -------------------------------------------------------------------------- */
+.control-button {
+  padding: 0.5rem 1rem;
+  border: 1px solid #168983;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: #0a756e;
+  font-size: 1.2rem;
+  font-weight: 700;
+  transition: background 0.18s, color 0.18s, transform 0.18s;
+}
+.control-button:hover { transform: translateY(-1px); background: var(--clr-primary-soft); }
+.control-button:active { transform: scale(0.97); }
+.control-button.primary { background: var(--clr-primary); color: #fff; }
+.control-button.primary:hover { background: var(--clr-primary-dark); }
+.control-button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+/* --------------------------------------------------------------------------
+   2. Side-panel cards (accordion)
+   -------------------------------------------------------------------------- */
+.side-details {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--clr-border-strong);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+.side-details summary {
+  padding: 0.65rem 1rem;
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  background-image: linear-gradient(to bottom, var(--clr-header-top), var(--clr-header-bottom));
+}
+.side-details summary::-webkit-details-marker { display: none; }
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 1rem;
+}
+.control-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  width: 100%;
+}
+.control-actions-grid .control-button {
+  width: 100%;
+  padding: 0.6rem 0.2rem;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+/* An odd number of buttons: let the last one span the full row instead of leaving a gap */
+.control-actions-grid > .control-button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.control-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.group-label {
+  color: #475569;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+/* Info card shown next to non-interactive sections */
+/* --------------------------------------------------------------------------
+   3. Variable controls:  label / slider / [number + arrows] (unit)
+   -------------------------------------------------------------------------- */
+.var-div { display: flex; flex-direction: column; gap: 0.35rem; }
+.var-value-row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.var-label {
+  color: #334155;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: left;
+}
+.var-range { display: block; width: 100%; height: 18px; margin: 0; background: transparent; outline: none; cursor: pointer; }
+.var-range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 18px;               /* touch / hover hit area */
+  margin: 0;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+}
+/* Slider track */
+.var-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border: 1px solid #b8c1ca;
+  border-radius: 3px;
+  background: #d8dee4;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.var-range::-moz-range-track {
+  height: 5px;
+  border: 1px solid #b8c1ca;
+  border-radius: 3px;
+  background: #d8dee4;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+/* Slider thumb */
+.var-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;           /* centres the thumb on the 5px track */
+  border: 1px solid #7398b5;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #2c5a7d 0%, #2c5a7d 22%, #8fbedd 25%, #bfe1f6 65%, #a2ccf0 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 0.1s ease;
+}
+.var-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #7398b5;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #2c5a7d 0%, #2c5a7d 22%, #8fbedd 25%, #bfe1f6 65%, #a2ccf0 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 0.1s ease;
+}
+.var-range::-webkit-slider-thumb:hover,
+.var-range::-moz-range-thumb:hover { transform: scale(1.1); }
+.var-range:disabled { opacity: 0.5; cursor: not-allowed; }
+.input-unit-wrap { display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.5rem; }
+/* Number box with up/down arrows */
+.custom-stepper {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 8.2rem;
+  min-width: 8.2rem;
+  height: 2.5rem;
+  border: 1px solid #a6a6a6;
+  border-radius: 3px;
+  background: #fff;
+  overflow: hidden;
+}
+.custom-stepper:focus-within { border-color: var(--clr-primary); box-shadow: 0 0 0 2px rgba(8, 155, 147, 0.2); }
+.var-number-input {
+  flex: 1;
+  width: 100%;
+  padding: 0 0.3rem;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #0f172a;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.var-number-input::-webkit-inner-spin-button,
+.var-number-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.stepper-arrow-box {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 100%;
+  border-left: 1px solid #a6a6a6;
+  background: #f0f0f0;
+}
+.step-btn {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: #f0f0f0;
+  color: #444;
+  font-size: 0.65rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.step-btn:hover { background: #e0e0e0; color: #000; }
+.step-btn:active { background: #ccc; }
+.step-btn.step-up { border-bottom: 1px solid #d0d0d0; }
+/* Fixed width keeps the unit column aligned across all rows */
+.var-unit {
+  display: inline-block;
+  width: 3.6rem;
+  min-width: 3.6rem;
+  color: var(--clr-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+/* --------------------------------------------------------------------------
+   4. Reference panels
+   -------------------------------------------------------------------------- */
+/* Diagram: the panel is a flex column so the figure always fills the full viewport height */
+#panel-diagram { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; height: 100%; overflow: hidden; }
+/* Shared small-caps label */
+/* Formula */
+/* Calculation */
+.calc-step {
+  padding: 1rem 1.2rem;
+  background: #f8fafc;
+  border-left: 0.3rem solid #168983;
+  border-radius: 0.6rem;
+}
+.calc-step-title { margin-bottom: 0.4rem; color: #168983; font-size: 1.35rem; font-weight: 700; }
+/* --------------------------------------------------------------------------
+   5. Observation + readings table
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   6. Results + graphs
+   -------------------------------------------------------------------------- */
+/* Horizontal bar readout (e.g. energy dissipated) */
+/* Graphs: each canvas sits in a relatively-positioned wrapper so its pixel
+   size never feeds back into the flex layout. */
+.graph-canvas-wrap canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #d1dddd;
+  border-radius: 0.35rem;
+}
+.channel-details { overflow:hidden; border:1px solid #d5e2e1; border-radius:.55rem; background:#f8fbfb; }
+.channel-details summary { display:flex; align-items:center; gap:.6rem; padding:.55rem .75rem; color:#334155; font-size:1.2rem; font-weight:800; cursor:pointer; list-style:none; }
+.channel-details summary::-webkit-details-marker { display:none; }
+.channel-details summary::after { content:'+'; margin-left:auto; color:var(--clr-primary); }
+.channel-details[open] summary::after { content:'−'; }
+.channel-details-body { display:flex; flex-direction:column; gap:.8rem; padding:0 .75rem .8rem; }
+.channel-panel-title { display:flex; align-items:center; gap:.6rem; padding:.55rem .75rem; color:#334155; font-size:1.2rem; font-weight:800; }

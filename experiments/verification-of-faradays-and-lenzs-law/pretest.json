@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "What is magnetic flux (Φ)?",
+      "answers": {
+        "a": "Product of force and area",
+        "b": "Product of magnetic field and area",
+        "c": "Only magnetic field strength",
+        "d": "Electric field through a surface"
+      },
+      "explanations": {
+        "a": "Not related to magnetic flux.",
+        "b": "Magnetic flux is given by Φ = BA cosθ, so it depends on field, area and orientation.",
+        "c": "Area and angle matter too.",
+        "d": "This gives electric flux, not magnetic flux."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "According to Faraday's Law, an emf is induced when:",
+      "answers": {
+        "a": "Magnetic field is constant",
+        "b": "Magnetic flux changes",
+        "c": "Area is zero",
+        "d": "Coil is stationary"
+      },
+      "explanations": {
+        "a": "Constant flux gives no emf.",
+        "b": "Faraday's Law states that an emf is induced when there is a change in magnetic flux.",
+        "c": "Zero area gives no flux.",
+        "d": "Motion of the coil is not necessary, but the flux must change."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "The magnitude of induced emf depends on:",
+      "answers": {
+        "a": "Magnetic field only",
+        "b": "Area only",
+        "c": "Rate of change of magnetic flux",
+        "d": "Resistance of coil"
+      },
+      "explanations": {
+        "a": "Magnetic field alone is insufficient.",
+        "b": "Area alone is insufficient.",
+        "c": "From Faraday's Law, emf is directly proportional to the rate of change of flux.",
+        "d": "Resistance affects the current, not the induced emf directly."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What does the negative sign in Faraday's Law represent?",
+      "answers": {
+        "a": "Loss of energy",
+        "b": "Direction of current",
+        "c": "Lenz's Law",
+        "d": "Zero emf"
+      },
+      "explanations": {
+        "a": "It is not specifically about energy loss.",
+        "b": "Direction is related, but the principle is opposition.",
+        "c": "The negative sign shows that the induced emf opposes the change in flux (Lenz's Law).",
+        "d": "The emf is not zero."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why does the amplitude of oscillation decrease with time?",
+      "answers": {
+        "a": "Magnetic field increases",
+        "b": "Induced current opposes the motion of the magnet",
+        "c": "Coil becomes larger",
+        "d": "Flux becomes zero"
+      },
+      "explanations": {
+        "a": "An increase in magnetic field alone does not cause damping.",
+        "b": "According to Lenz's law, the induced current produces a magnetic field that opposes the motion of the oscillating magnet. This opposing effect gradually reduces the amplitude of oscillation.",
+        "c": "The size of the coil remains constant.",
+        "d": "Magnetic flux keeps changing during oscillation; it does not become zero."
+      },
+      "correctAnswer": "b",
+      "difficulty": "advanced"
+    }
+  ]
+}

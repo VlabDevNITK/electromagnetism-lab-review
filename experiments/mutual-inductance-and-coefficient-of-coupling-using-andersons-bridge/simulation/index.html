@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Anderson's Bridge - Mutual Inductance and Coefficient of Coupling</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+    </head>
+    <body>
+        <div class="popup" id="popup"></div>
+            <div class="container">
+                <div class="title">
+                    <img src="./images/logo_nitk.png" class="logo">
+                    <h1> Anderson's Bridge -<br> Mutual Inductance and Coefficient of Coupling</h1>
+                </div>
+            <div class="main">
+                <div class="simulation">
+                    <h3 class="section-title">
+                        <span>Simulation</span>
+                        <button id="menuBtn" class="menu-icon" type="button">
+                            <div class="menu-line"></div>
+                            <div class="menu-line"></div>
+                            <div class="menu-line"></div>
+                        </button>
+                    </h3>
+                <div class="task-section--simulation">
+                    <div class="section-canvas">
+                        <canvas id="simscreen"></canvas>
+                        <div class="canvas-overlay"> Drag to rotate • Scroll to zoom </div>
+                    </div>
+                </div>
+                <div id="beamMagnifier">
+                    <button id="closeMagnifier" class="close-btn" type="button"> × </button>
+                    <canvas id="magnifierCanvas" width="240" height="120"></canvas>
+                    <div id="readingText">
+                        <div id="cmReading"> Null detector : OFF </div>
+                        <div id="inchReading"> Mode : Aiding </div>
+                    </div>
+                </div>
+            </div>
+            <div class="right-panel">
+                <div class="top-right">
+                    <div class="variables">
+                        <h3 class="section-title"> Variables </h3>
+                        <div class="task-section--variables">
+                            <div class="variable-block">
+                                <div class="variable-row">
+                                    <label class="var-name" for="voltageValue"> R1 </label>
+                                    <div class="var-input-group">
+                                        <input type="number" id="voltageValue" min="10" max="200" step="10" value="50" >
+                                        <span class="unit"> Ω </span>
+                                    </div>
+                                </div>
+                                <div class="slider-row">
+                                    <input type="range" id="voltageSlider" min="10" max="200" step="10" value="50" >
+                                </div>
+                            </div>
+                            <div class="variable-block">
+                                <div class="variable-row">
+                                    <label class="var-name" for="currentValue"> R2 </label>
+                                    <div class="var-input-group">
+                                        <input type="number" id="currentValue" min="10" max="200" step="10" value="50">
+                                        <span class="unit"> Ω </span>
+                                    </div>
+                                </div>
+                                <div class="slider-row">
+                                    <input type="range" id="currentSlider" min="10" max="200" step="10" value="50">
+                                </div>
+                            </div>
+                            <div class="variable-block">
+                                <div class="variable-row">
+                                    <label class="var-name" for="angleValue">Resistance box R </label>
+                                    <div class="var-input-group">
+                                        <input  type="number" id="angleValue" min="0" max="1000" step="10" value="100" >
+                                        <span class="unit"> Ω </span>
+                                    </div>
+                                </div>
+                                <div class="slider-row">
+                                    <input type="range" id="angleSlider" min="0" max="1000" step="10" value="100">
+                                </div>
+                            </div> 
+                        </div>
+                    </div>
+                    <div class="controls"> 
+                        <h3 class="section-title"> Controls </h3>
+                        <div class="desktop-controls">
+                        <button id="powerOnBtn" class="ctrl-btn" type="button" > Power ON </button>
+                        <button id="startBeamBtn" class="ctrl-btn" type="button"> Set Aiding Coupling </button>
+                        <button id="applyFieldBtn"  class="ctrl-btn"  type="button" > Set Opposing Coupling </button>
+                        <button id="measureBtn" class="ctrl-btn" type="button" > Detect Null / Record</button>
+                        <button id="calculateBtn" class="ctrl-btn" type="button" > Calculate M &amp; k</button>
+                        <button id="resetBtn" class="ctrl-btn" type="button"> Reset </button>
+                    </div>
+                </div>
+            </div>
+            <div class="table">
+                <h3 class="section-title"> Result &amp; Calculations </h3>
+                <div class="reading-table-section">
+                    <table id="readingTable">
+                        <thead>
+                            <tr>
+                                <th> S.No </th>
+                                <th> R1<br>(Ω) </th>
+                                <th> R2<br>(Ω) </th>
+                                <th> R<br>(Ω) </th>
+                                <th> Effective<br>inductance (H) </th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td>1</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="5" style="text-align:center;">
+                                    <span id="meanVID2"> Aiding coupling </span>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="result-section" style="padding: 11px;">
+                    <p>
+                        <strong> L1 =
+                            <span id="l1Value">  0.1200 H </span>
+                        </strong>
+                    </p>
+                    <p>
+                        <strong> L2 =
+                            <span id="l2Value"> 0.0800 H </span>
+                        </strong>
+                    </p>
+                    <p>
+                        <strong>  L' (aiding) =
+                            <span id="resultValue">  __________ H </span>
+                        </strong>
+                    </p>
+                    <p>
+                        <strong>  L" (opposing) =
+                            <span id="emValue">  __________ H </span>
+                        </strong>
+                    </p>
+                    <p>
+                        <strong> M = (L' − L") / 4 =
+                            <span id="mutualValue">  __________ H </span>
+                        </strong>
+                    </p>
+                    <p>
+                        <strong> k = M / √(L1L2) =
+                            <span id="couplingValue"> __________ </span> 
+                        </strong>
+                    </p>
+                </div>
+            </div></div></div>
+            <footer class="footer">
+                <p class="footer-copy"> © Copyright @ SOLVE - NITK  </p>
+            </footer>
+        </div>
+        <div id="procedureModal" class="modal-backdrop">
+            <div class="modal-box">
+                <button class="modal-close" id="closeModal"> &times;</button>
+                <h3>Experiment Procedure</h3>
+                <ol>
+                    <li> Take two coils with known self-inductances <strong>L1</strong> and <strong>L2</strong>.</li>
+                    <li> Connect the coils in series in one arm of Anderson's bridge along with a resistance box. </li>
+                    <li> Apply an AC source and connect a null detector in the bridge.</li>
+                    <li> Place the coils close together, one over the other, to obtain aiding coupling.</li>
+                    <li> Adjust the resistance until a null point is obtained.</li>
+                    <li> Note the readings and determine the effective inductance <strong>L'</strong>.</li>
+                    <li> Reverse the connections of one coil to obtain opposing coupling.</li>
+                    <li> Again adjust the resistance to obtain a null point.</li>
+                    <li> Note the readings and determine the effective inductance <strong>L"</strong>. </li>
+                    <li> Calculate mutual inductance:  <strong>M = (L' − L") / 4</strong>. </li>
+                    <li> Calculate coefficient of coupling: <strong>k = M / √(L1L2)</strong>.  </li>
+                </ol>
+            </div>
+        </div>
+        <div id="componentTooltip"></div>
+        <script src="js/script.js"></script>
+    </body>
+</html>

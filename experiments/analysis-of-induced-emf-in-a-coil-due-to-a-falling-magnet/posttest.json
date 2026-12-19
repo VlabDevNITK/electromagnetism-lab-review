@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "When the magnet enters the coil, the galvanometer shows:",
+      "answers": {
+        "A.": "No deflection",
+        "B.": "Deflection in one direction",
+        "C.": "Continuous deflection in both directions",
+        "D.": "Infinite deflection"
+      },
+      "explanations": {
+        "A.": "Flux is changing",
+        "B.": "As the magnet enters, flux increases, so emf is induced in one direction.",
+        "C.": "Only one direction during entry.",
+        "D.": "Deflection is finite."
+      },
+      "correctAnswer": "B",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "When the magnet leaves the coil, the galvanometer shows:",
+      "answers": {
+        "A.": "Same direction deflection",
+        "B.": "Opposite direction deflection",
+        "C.": "No deflection",
+        "D.": "Constant deflection"
+      },
+      "explanations": {
+        "A.": "Direction must reverse .",
+        "B.": "Flux now decreases, so induced emf reverses direction.",
+        "C.": "Flux is still changing.",
+        "D.": "Deflection is not constant."
+      },
+      "correctAnswer": "B",
+      "difficulty": "beginner"
+    },
+    {
+      "question": " When the magnet is at the center of the coil, the deflection is:",
+      "answers": {
+        "A.": "Maximum",
+        "B.": "Minimum",
+        "C.": "Constant",
+        "D.": "Infinite"
+      },
+      "explanations": {
+        "A.": "Maximum occurs when motion is fastest.",
+        "B.": "At the center, the rate of change of flux is momentarily zero .",
+        "C.": "Deflection varies with time.",
+        "D.": "Impossible"
+      },
+      "correctAnswer": "B",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "If the magnet is dropped from a greater height, the deflection will:",
+      "answers": {
+        "A.": "Decrease",
+        "B.": "Increase",
+        "C.": "Remain same",
+        "D.": "Become zero"
+      },
+      "explanations": {
+        "A.": "Opposite trend.",
+        "B.": "Greater height leads to higher speed,which causes a  faster change of flux and hence produces a larger emf. ",
+        "C.": "emf depends on speed.",
+        "D.": "emf does not vanish."
+      },
+      "correctAnswer": "B",
+      "difficulty": "advanced"
+    },
+    {
+      "question": "What happens if the magnet is reversed ?",
+      "answers": {
+        "A.": "No deflection",
+        "B.": "Same deflection ",
+        "C.": "Direction of deflection reverses",
+        "D.": " Magnet stops "
+      },
+      "explanations": {
+        "A.": "Flux still changes.",
+        "B.": "Direction cannot remain the same",
+        "C.": "Reversing the poles reverses the direction of the  magnetic field and also emf direction reverses.",
+        "D.": "Motion is unaffected."
+      },
+      "correctAnswer": "C",
+      "difficulty": "intermediate"
+    }
+  ]
+}

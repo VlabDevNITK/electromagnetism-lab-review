@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "The capacitance of a parallel plate capacitor depends on:",
+      "answers": {
+        "A.": "Only the area of plates",
+        "B.": "Only the distance between plates",
+        "C.": "Area and distance between plates",
+        "D.": "Applied voltage"
+      },
+      "explanations": {
+        "A.": "Ignores distance",
+        "B.": "Ignores area",
+        "C.": "Capacitance is given by C=ɛ₀(A/d), so it depends on both area (A) and distance (d).",
+        "D.": "Capacitance is independent of voltage"
+      },
+      "correctAnswer": "C",
+      "difficulty": "beginner"
+    },
+    {
+      "question": " If the area of the plates is doubled, the capacitance will:",
+      "answers": {
+        "A.": "Remain the same",
+        "B.": "Become half",
+        "C.": "Double",
+        "D.": "Become zero"
+      },
+      "explanations": {
+        "A.": "Incorrect, area affects capacitance ",
+        "B.": "Opposite effect",
+        "C.": "Since C ∝ A , doubling area doubles capacitance.",
+        "D.": "Capacitance cannot become zero"
+      },
+      "correctAnswer": "C",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "When the separation between plates increases, capacitance:",
+      "answers": {
+        "A.": "Increases",
+        "B.": "Decreases",
+        "C.": "Remains constant",
+        "D.": "Becomes infinite"
+      },
+      "explanations": {
+        "A.": "Opposite relation",
+        "B.": "Since C ∝ 1/d increasing distance reduces capacitance.",
+        "C.": "Distance directly affects capacitance",
+        "D.": "Impossible physically"
+      },
+      "correctAnswer": "B",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "The dielectric constant (K) is given by:",
+      "answers": {
+        "A.": "K = (C / C')",
+        "B.": "K = C × C'",
+        "C.": "K = (C' / C)",
+        "D.": "K=C - C'"
+      },
+      "explanations": {
+        "A.": "Inverted ratio",
+        "B.": "No physical meaning",
+        "C.": "Dielectric constant is the ratio of capacitance with dielectric to without dielectric.",
+        "D.": "Not a defined relation "
+      },
+      "correctAnswer": "C",
+      "difficulty": "advanced"
+    },
+    {
+      "question": " The purpose of inserting a dielectric between plates is to:",
+      "answers": {
+        "A.": "Decrease capacitance",
+        "B.": "Increase capacitance",
+        "C.": "Remove electric field ",
+        "D.": "Increase resistance"
+      },
+      "explanations": {
+        "A.": "Opposite effect ",
+        "B.": "Dielectric reduces the electric field effect and allows more charge storage → capacitance increases.",
+        "C.": "Field is reduced, not removed",
+        "D.": "Not related to resistance"
+      },
+      "correctAnswer": "B",
+      "difficulty": "intermediate"
+    }
+  ]
+}

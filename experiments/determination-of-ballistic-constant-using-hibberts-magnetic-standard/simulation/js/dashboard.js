@@ -1,0 +1,413 @@
+import * as THREE from 'three';
+import { getLabEnvironmentClone, getMonitorTPreviewTexture } from './lab-scene.js';
+
+const DASHBOARD_SECTIONS = [
+  { id: 'diagram', title: 'Diagram', iconSrc: './images/diagram.svg', workspace: 'diagram' },
+  { id: 'formula', title: 'Formula', iconSrc: './images/formula.svg', workspace: 'formula' },
+  { id: 'simulation', title: 'Simulation', iconSrc: './images/simulation.svg', workspace: 'simulation' },
+  { id: 'observation', title: 'Observation', iconSrc: './images/observation.svg', workspace: 'observation' },
+  { id: 'calculation', title: 'Calculation', iconSrc: './images/calculation.svg', workspace: 'calculation' },
+  { id: 'results', title: 'Results', iconSrc: './images/results.svg', workspace: 'results' }
+];
+
+/**
+ * Initialise the dashboard for Project 2 (Hibbert's Standard & Ballistic Galvanometer).
+ */
+export function initDashboard({ onSelectSection, onReturnHome } = {}) {
+  const dashboardView = document.getElementById('dashboardView');
+  if (!dashboardView) {
+    console.warn('[Dashboard] #dashboardView container not found in HTML.');
+    return null;
+  }
+
+  // Inject dashboard cards
+  dashboardView.innerHTML = `
+    <div class="dashboard-cards-grid">
+      ${DASHBOARD_SECTIONS.map(sec => `
+        <div class="dash-preview-card" data-section="${sec.workspace}" tabindex="0" role="button" aria-label="Open ${sec.title}">
+          <div class="dash-preview-area">
+            <!-- Specific section background preview -->
+            <div class="dash-preview-content" id="dashPreview_${sec.id}">
+              ${getCardPreviewHTML(sec.id)}
+            </div>
+
+            <!-- Top-right corner section badge -->
+            <div class="dash-preview-badge" title="${sec.title}">
+              <img src="${sec.iconSrc}" alt="${sec.title} icon" class="dash-icon-img" draggable="false" />
+            </div>
+          </div>
+          <div class="dash-card-label">
+            <span>${sec.title}</span>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  // Render LaTeX on Formula card
+  renderFormulaCardLatex();
+
+  // Initialize interactive preview loops
+  initObservationFluctuation();
+  initSimulationMiniPreview();
+
+  // Card click -> open section
+  dashboardView.querySelectorAll('.dash-preview-card').forEach(card => {
+    const handler = () => {
+      const sectionId = card.dataset.section;
+      openSection(sectionId);
+    };
+    card.addEventListener('click', handler);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(); }
+    });
+  });
+
+  // Wire up all close buttons across the app
+  document.querySelectorAll('.dashboard-close-btn, #dashboardCloseBtn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showDashboard();
+    });
+  });
+
+  function showDashboard() {
+    if (!document.body.classList.contains('dashboard-active')) window.dispatchEvent(new Event('simulation:reset-view'));
+    document.body.classList.add('dashboard-active');
+
+    // Deactivate sidebar highlights
+    document.querySelectorAll('.workspace-link').forEach(l => l.classList.remove('is-active'));
+    
+    // Clear inline display styles so dashboard.css hiding works
+    document.querySelectorAll('.main__task-div').forEach(sec => {
+      sec.style.removeProperty('display');
+    });
+
+    if (typeof onReturnHome === 'function') onReturnHome();
+  }
+
+  function openSection(workspaceId) {
+    document.body.classList.remove('dashboard-active');
+
+    if (typeof window.showWorkspace === 'function') {
+      window.showWorkspace(workspaceId);
+    } else {
+      const targetSec = document.getElementById(workspaceId);
+      if (targetSec) {
+        document.querySelectorAll('.main__task-div').forEach(sec => {
+          if (sec.tagName !== 'FOOTER') sec.style.display = (sec.id === workspaceId ? 'flex' : 'none');
+        });
+      }
+    }
+
+    // Highlight correct sidebar item
+    document.querySelectorAll('.workspace-link').forEach(link => {
+      link.classList.toggle('is-active', link.dataset.workspace === workspaceId);
+    });
+
+    if (typeof onSelectSection === 'function') onSelectSection(workspaceId);
+  }
+
+  // Start in dashboard mode
+  showDashboard();
+
+  return { showDashboard, openSection };
+}
+
+// ============================================================
+// Preview HTML Templates
+// ============================================================
+
+function getCardPreviewHTML(sectionId) {
+  switch (sectionId) {
+    case 'diagram':
+      return `
+        <div class="dash-diagram-bg">
+          <img src="images/ballistic-galvanometer-circuit_diagram.webp" alt="Ballistic Galvanometer Circuit Preview" class="dash-diagram-img" />
+        </div>
+      `;
+
+    case 'formula':
+      return `
+        <div class="dash-formula-bg">
+          <div id="dashFormulaLatex" class="dash-formula-primary">
+            \\theta_0 = \\theta_1 \\left( \\frac{\\theta_1}{\\theta_3} \\right)^{\\frac{1}{4}}
+          </div>
+        </div>
+      `;
+
+    case 'simulation':
+      return `
+        <div class="dash-sim-bg">
+          <canvas id="dashSimMiniCanvas" class="dash-sim-canvas"></canvas>
+        </div>
+      `;
+
+    case 'observation':
+      return `
+        <div class="dash-obs-bg">
+          <div class="dash-obs-tag">
+            <span class="dash-obs-pulse"></span>
+            <span>Live Readings Table</span>
+          </div>
+          <table class="dash-obs-table">
+            <thead>
+              <tr>
+                <th>Trial</th>
+                <th>R (kΩ)</th>
+                <th>θ₁ (cm)</th>
+                <th>θ₃ (cm)</th>
+                <th>θ₀ (cm)</th>
+              </tr>
+            </thead>
+            <tbody id="dashObsTableBody">
+              <tr class="active-row">
+                <td>#1</td>
+                <td id="dashObsR">5.00</td>
+                <td id="dashObsT1">2.05</td>
+                <td id="dashObsT3">1.37</td>
+                <td id="dashObsT0">2.26</td>
+              </tr>
+              <tr>
+                <td>#2</td>
+                <td>10.00</td>
+                <td>1.07</td>
+                <td>0.72</td>
+                <td>1.19</td>
+              </tr>
+              <tr>
+                <td>#3</td>
+                <td>15.00</td>
+                <td>0.73</td>
+                <td>0.49</td>
+                <td>0.80</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+
+    case 'calculation':
+      return `
+        <div class="dash-calc-bg">
+          <div class="dash-calc-step">
+            <span class="dash-calc-step-title">Step 1: Delivered Charge (Q)</span>
+            <span class="dash-calc-step-formula">Q = (n · Φ) / (R + r_HMS + G)</span>
+            <span class="dash-calc-step-value" id="dashCalcCharge">= (100 × 0.200 mWb) / 5512 Ω = 3.628 µC</span>
+          </div>
+          <div class="dash-calc-step">
+            <span class="dash-calc-step-title">Step 2: Damping Corrected Throw (θ₀)</span>
+            <span class="dash-calc-step-formula">θ₀ = θ₁ · (θ₁ / θ₃)^(1/4)</span>
+            <span class="dash-calc-step-value" id="dashCalcThrow">= 2.05 × (2.05 / 1.37)^0.25 = 2.26 cm</span>
+          </div>
+          <div class="dash-calc-step">
+            <span class="dash-calc-step-title">Step 3: Ballistic Constant (K)</span>
+            <span class="dash-calc-step-formula">K = Q / θ₀</span>
+            <span class="dash-calc-step-value" id="dashCalcConstant">= 3.628 µC / 2.26 cm = 1.605 µC/cm</span>
+          </div>
+        </div>
+      `;
+
+    case 'results':
+      return `
+        <div class="dash-results-bg">
+          <div class="dash-result-pill">
+            <span class="dash-result-pill-label">Ballistic Constant K</span>
+            <span class="dash-result-pill-val" id="dashResK">1.605 µC/cm</span>
+          </div>
+          <div class="dash-result-pill">
+            <span class="dash-result-pill-label">Corrected Throw θ₀</span>
+            <span class="dash-result-pill-val" id="dashResThrow">2.26 cm</span>
+          </div>
+          <div class="dash-result-pill">
+            <span class="dash-result-pill-label">Delivered Charge Q</span>
+            <span class="dash-result-pill-val" id="dashResQ">3.63 µC</span>
+          </div>
+          <div class="dash-result-pill">
+            <span class="dash-result-pill-label">Galv Resistance G</span>
+            <span class="dash-result-pill-val">500 Ω</span>
+          </div>
+        </div>
+      `;
+
+    default:
+      return '';
+  }
+}
+
+// ============================================================
+// Interactive Loops & Renderers
+// ============================================================
+
+/**
+ * Render Formula Card using KaTeX or plain text fallback
+ */
+function renderFormulaCardLatex() {
+  const latexEl = document.getElementById('dashFormulaLatex');
+  if (!latexEl) return;
+
+  if (window.katex) {
+    try {
+      katex.render('\\theta_0 = \\theta_1 \\left( \\frac{\\theta_1}{\\theta_3} \\right)^{\\frac{1}{4}}', latexEl, {
+        displayMode: true,
+        throwOnError: false
+      });
+    } catch (e) {
+      latexEl.innerHTML = '<em>&theta;<sub>0</sub> = &theta;<sub>1</sub> (&theta;<sub>1</sub> / &theta;<sub>3</sub>)<sup>1/4</sup></em>';
+    }
+  } else {
+    setTimeout(renderFormulaCardLatex, 300);
+  }
+}
+
+/**
+ * Observation Card: Dynamic fluctuating ballistic readings
+ */
+let obsTimer = null;
+function initObservationFluctuation() {
+  if (obsTimer) clearInterval(obsTimer);
+
+  const t1El = document.getElementById('dashObsT1');
+  const t3El = document.getElementById('dashObsT3');
+  const t0El = document.getElementById('dashObsT0');
+  const calcChargeEl = document.getElementById('dashCalcCharge');
+  const calcThrowEl = document.getElementById('dashCalcThrow');
+  const calcConstEl = document.getElementById('dashCalcConstant');
+  const resKEl = document.getElementById('dashResK');
+  const resThrowEl = document.getElementById('dashResThrow');
+  const resQEl = document.getElementById('dashResQ');
+
+  let step = 0;
+  obsTimer = setInterval(() => {
+    if (!document.body.classList.contains('dashboard-active')) return;
+
+    step += 0.35;
+    // Realistic subtle variations around nominal calibration
+    const delta = Math.sin(step) * 0.02;
+    const t1 = (2.047 + delta).toFixed(2);
+    const t3 = (1.374 + delta * 0.67).toFixed(2);
+    const t0 = (parseFloat(t1) * Math.pow(parseFloat(t1) / parseFloat(t3), 0.25)).toFixed(2);
+    const qVal = '3.628'; // n·Φ / (R + r_HMS + G) is fixed at a given resistance
+    const kVal = (parseFloat(qVal) / parseFloat(t0)).toFixed(3);
+
+    if (t1El) t1El.textContent = t1;
+    if (t3El) t3El.textContent = t3;
+    if (t0El) t0El.textContent = t0;
+
+    // Update Calculation card
+    if (calcChargeEl) calcChargeEl.textContent = `= (100 × 0.200 mWb) / 5512 Ω = ${qVal} µC`;
+    if (calcThrowEl) calcThrowEl.textContent = `= ${t1} × (${t1} / ${t3})^0.25 = ${t0} cm`;
+    if (calcConstEl) calcConstEl.textContent = `= ${qVal} µC / ${t0} cm = ${kVal} µC/cm`;
+
+    // Update Results card
+    if (resKEl) resKEl.textContent = `${kVal} µC/cm`;
+    if (resThrowEl) resThrowEl.textContent = `${t0} cm`;
+    if (resQEl) resQEl.textContent = `${qVal} µC`;
+  }, 1400);
+}
+
+/**
+ * Simulation Mini-Preview: rotating empty laboratory environment.
+ */
+let simAnimId = null;
+let miniThreeInstance = null;
+
+function initSimulationMiniPreview() {
+  const canvas = document.getElementById('dashSimMiniCanvas');
+  if (!canvas) return;
+
+  if (miniThreeInstance) {
+    try {
+      miniThreeInstance.renderer.dispose();
+    } catch (e) { /* ignore */ }
+    miniThreeInstance = null;
+  }
+  if (simAnimId) {
+    cancelAnimationFrame(simAnimId);
+    simAnimId = null;
+  }
+
+  const labEnvironment = getLabEnvironmentClone();
+  if (!labEnvironment) {
+    window.addEventListener('lab:ready', initSimulationMiniPreview, { once: true });
+    return;
+  }
+
+  const scene = new THREE.Scene();
+  scene.background = labEnvironment.background || new THREE.Color(0xd9e5e8);
+
+  const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100);
+  const cameraTarget = new THREE.Vector3(0, 2.6, -2.5);
+  const cameraRadius = 7;
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas: canvas,
+    antialias: true,
+    alpha: false
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+
+  const labGroup = new THREE.Group();
+  scene.add(labGroup);
+  labEnvironment.children.forEach(child => labGroup.add(child));
+
+  const monitorTTexture = getMonitorTPreviewTexture();
+  if (monitorTTexture) {
+    labGroup.traverse(object => {
+      if (object.parent?.userData?.labRole !== 'monitor-t') return;
+      if (!object.material || !object.material.map) return;
+      object.material = object.material.clone();
+      object.material.map = monitorTTexture;
+      object.material.needsUpdate = true;
+    });
+  }
+
+  miniThreeInstance = { scene, camera, renderer, labGroup };
+
+  function resizeMiniScene() {
+    const parent = canvas.parentElement;
+    if (!parent) return;
+    const rect = parent.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      camera.aspect = rect.width / rect.height;
+      camera.updateProjectionMatrix();
+      const size = renderer.getSize(new THREE.Vector2());
+      if (size.x !== rect.width || size.y !== rect.height) renderer.setSize(rect.width, rect.height, false);
+    }
+  }
+
+  resizeMiniScene();
+
+  let rotAngle = 0;
+  function animateMiniSim() {
+    if (!document.body.classList.contains('dashboard-active')) {
+      simAnimId = requestAnimationFrame(animateMiniSim);
+      return;
+    }
+
+    resizeMiniScene();
+
+    rotAngle += 0.008;
+    const orbitAngle = rotAngle % (Math.PI * 2);
+    camera.position.set(
+      Math.sin(orbitAngle) * cameraRadius,
+      3.2,
+      Math.cos(orbitAngle) * cameraRadius
+    );
+    camera.lookAt(cameraTarget);
+
+    renderer.render(scene, camera);
+    simAnimId = requestAnimationFrame(animateMiniSim);
+  }
+
+  if (simAnimId) cancelAnimationFrame(simAnimId);
+  simAnimId = requestAnimationFrame(animateMiniSim);
+}
+
+// Auto-initialize dashboard when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => initDashboard());
+} else {
+  initDashboard();
+}

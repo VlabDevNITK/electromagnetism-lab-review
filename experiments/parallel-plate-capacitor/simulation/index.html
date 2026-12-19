@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Parallel Plate Capacitor</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/objects/Reflector.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+    </head>
+    <body>
+        <div class="popup" id="popup"></div>
+        <div class="container">
+            <div class="title">
+                <img src="./images/logo_nitk.png" class="logo" alt="NITK">
+                <h1>Parallel Plate Capacitor</h1>
+            </div>
+            <div class="main">
+                <div class="simulation">
+                    <h3 class="section-title">
+                        <span>Simulation</span>
+                        <div style="display:flex;align-items:center;gap:6px;">
+                            <button id="changeExperimentBtn" class="menu-icon" type="button" title="Change Experiment" style="display:none;align-items:center;justify-content:center;font-size:22px;font-weight:700;line-height:1;color:#fff;padding:2px 5px;"> ↓ </button>
+                            <button id="menuBtn" class="menu-icon" type="button" title="Procedure">
+                                <div class="menu-line"></div>
+                                <div class="menu-line"></div>
+                                <div class="menu-line"></div>
+                            </button>
+                        </div>
+                    </h3>
+                    <div class="task-section--simulation">
+                        <div class="simulation-scroll">
+                            <div class="section-canvas" id="simulationCanvasContainer">
+                                <canvas id="simscreen"></canvas>
+                                <div class="canvas-overlay"> Drag to rotate • Scroll to zoom </div>
+                                <div id="experimentSelectionBox" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:650px;max-width:90%;background: #066b65;border:2px solid #089b93;border-radius:14px;padding:30px 34px;box-shadow:0 12px 35px rgba(0,0,0,.35);z-index:100; ">
+                                    <button id="closeSelectionBtn" type="button" aria-label="Close experiment selection" style="position:absolute;top:10px;right:14px;width:32px;height:32px;border:none;background:#0c01018a;color:#da0c0c;font-size:26px;font-weight:600;line-height:1;cursor:pointer;">&times;</button>
+                                    <div style=" text-align:center;margin-bottom:22px;padding-right:20px;">
+                                        <div style="color:#ffffff;font-size:23px;font-weight:700;margin-bottom:7px;">Parallel plate capacitor.</div>
+                                        <div style="color:#fff;font-size:14px;font-weight:500;">Select the experiment to perform </div>
+                                    </div>
+                                    <label for="experimentAreaRadio" style="display:flex;align-items:flex-start;gap:12px;padding:16px;margin-bottom:12px;border:1px solid #d5d5d5;border-radius:9px;background:#fafafa;cursor:pointer;">
+                                        <input type="radio" id="experimentAreaRadio" name="experimentChoice" value="area" style="width:18px;height:18px;margin-top:3px;cursor:pointer;flex-shrink:0;">
+                                        <span style="font-size:15px;line-height:1.6;color:#222;">
+                                            <strong>a]</strong>Verify the relationship between capacitance and the area of the plates
+                                        </span>
+                                    </label>
+                                    <label for="experimentDielectricRadio" style="display:flex;align-items:flex-start;gap:12px;padding:16px;margin-bottom:18px;border:1px solid #d5d5d5;border-radius:9px;background:#fafafa;cursor:pointer;">
+                                        <input type="radio" id="experimentDielectricRadio" name="experimentChoice" value="dielectric" style="width:18px;height:18px;margin-top:3px;cursor:pointer;flex-shrink:0;">
+                                        <span style="font-size:15px;line-height:1.6;color:#222;">
+                                            <strong>b]</strong> Determination of dielectric constant of thin dielectric sheet
+                                        </span>
+                                    </label>
+                                    <div style="text-align:center;color:#fff;font-size:12px;">Select one option to begin the simulation. </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="top-right">
+                        <div class="variables">
+                            <h3 class="section-title">Variables </h3>
+                            <div class="task-section--variables" style="display:flex;flex-direction:column;gap:1.5rem;width:100%;height:auto;padding: 21px 4px; ">
+                                <div style="text-align:center;color:#777;font-size:14px;line-height:1.7;width:100%; "> Select an experiment from the simulation to display its variables.</div>
+                            </div>
+                        </div>
+                        <div class="controls" >
+                            <h3 class="section-title"> Controls </h3>
+                            <div class="desktop-controls" style="height:422px;">
+                                <div style=" text-align:center;color:#777;font-size:14px;line-height:1.7;width:100%;padding:0 8px;">Select an experiment from the simulation to display its controls.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table">
+                        <h3 class="section-title">Result &amp; Calculations</h3>
+                        <div class="results-section" style="height:289px;">
+                            <div style="text-align:center;color:#777;font-size:14px;line-height:1.7;width:100%;">Select an experiment from the simulation to display the observation table and results.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="footer">
+                <p class="footer-copy">© Copyright @ SOLVE - NITK</p>
+            </footer>
+        </div>
+        <div id="procedureModal" class="modal-backdrop">
+            <div class="modal-box">
+                <button class="modal-close" id="closeModal" type="button">&times;</button>
+                <h3>Experiment Procedure</h3>
+                <ol>
+                    <li>Select the required experiment from the simulation selection box.</li>
+                    <li>The selected experiment will open its own simulation page.</li>
+                </ol>
+            </div>
+        </div>
+        <div id="componentTooltip"></div>
+        <script>
+            "use strict";
+            const selectionBox = document.getElementById("experimentSelectionBox");
+            const closeSelectionBtn = document.getElementById("closeSelectionBtn");
+            const changeExperimentBtn = document.getElementById("changeExperimentBtn");
+            const areaRadio = document.getElementById("experimentAreaRadio");
+            const dielectricRadio = document.getElementById("experimentDielectricRadio");
+            const menuBtn = document.getElementById("menuBtn");
+            const procedureModal = document.getElementById("procedureModal");
+            const closeModal = document.getElementById("closeModal");
+            function openSelection() {
+                selectionBox.style.display = "block";
+                changeExperimentBtn.style.display = "none";
+            }
+            function closeSelection() {
+                selectionBox.style.display = "none";
+                changeExperimentBtn.style.display = "flex";
+            }
+            function loadSelectedExperiment(type) {
+                if (type === "area") {
+                    window.location.href = "area.html";
+                    return;
+                }
+                if (type === "dielectric") {
+                    window.location.href = "dielectric.html";
+                }
+            }
+            areaRadio.addEventListener("change", function () {
+                if (this.checked) {
+                    loadSelectedExperiment("area");
+                }
+            });
+            dielectricRadio.addEventListener("change", function () {
+                if (this.checked) {
+                    loadSelectedExperiment("dielectric");
+                }
+            });
+            closeSelectionBtn.addEventListener("click", function () {
+                closeSelection();
+            });
+            changeExperimentBtn.addEventListener("click", function () {
+                openSelection();
+            });
+            menuBtn.addEventListener("click", function () {
+                procedureModal.classList.add("show");
+            });
+            closeModal.addEventListener("click", function () {
+                procedureModal.classList.remove("show");
+            });
+            procedureModal.addEventListener("click", function (event) {
+                if (event.target === procedureModal) {
+                    procedureModal.classList.remove("show");
+                }
+            });
+        </script>
+    </body>
+</html>

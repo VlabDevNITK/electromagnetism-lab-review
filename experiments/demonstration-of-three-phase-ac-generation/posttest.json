@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "Why is the magnet rotated about an axis perpendicular to its dipole axis?",
+      "answers": {
+        "a": "To increase resistance",
+        "b": "To ensure continuous change in magnetic flux",
+        "c": "To reduce voltage",
+        "d": "To stop induction"
+      },
+      "explanations": {
+        "a": "Resistance is not affected by magnet rotation.",
+        "b": "Rotation perpendicular to the dipole axis ensures that the magnetic field orientation changes continuously, producing a changing flux and hence an induced EMF.",
+        "c": "Voltage is actually generated, not reduced.",
+        "d": "It enables induction; it does not stop it."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why are the three coils placed symmetrically at 120° around the magnet?",
+      "answers": {
+        "a": "To increase magnetic field strength",
+        "b": "To obtain equal frequency",
+        "c": "To produce a phase difference of 120°",
+        "d": "To reduce current"
+      },
+      "explanations": {
+        "a": "Field strength depends on the magnet, not on coil placement.",
+        "b": "Frequency depends on rotation speed.",
+        "c": "Equal angular spacing ensures that the induced voltages are phase-shifted by 120°, forming a three-phase system.",
+        "d": "Current is not reduced by the spacing."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is observed on the CRO when the magnet rotates steadily?",
+      "answers": {
+        "a": "Straight lines",
+        "b": "Random signals",
+        "c": "Three sinusoidal waveforms",
+        "d": "Constant voltage"
+      },
+      "explanations": {
+        "a": "Straight lines indicate no variation.",
+        "b": "The signals are periodic, not random.",
+        "c": "Each coil produces an alternating sinusoidal voltage, so three sine waves are displayed.",
+        "d": "The voltage is alternating, not constant."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What happens if the rotation speed of the magnet is increased?",
+      "answers": {
+        "a": "Amplitude increases only",
+        "b": "Frequency increases",
+        "c": "Phase difference changes",
+        "d": "Voltage becomes zero"
+      },
+      "explanations": {
+        "a": "The amplitude does increase (Vm = NBAω), but it is not the only change; the frequency increases as well.",
+        "b": "Frequency of the induced EMF is directly related to the angular speed, so increasing the speed increases the frequency.",
+        "c": "The phase difference remains 120°.",
+        "d": "The voltage does not become zero."
+      },
+      "correctAnswer": "b",
+      "difficulty": "advanced"
+    },
+    {
+      "question": "How can the phase difference between the three voltages be verified using the CRO?",
+      "answers": {
+        "a": "By measuring resistance",
+        "b": "By comparing peaks and zero crossings",
+        "c": "By changing the voltage scale",
+        "d": "By switching off the circuit"
+      },
+      "explanations": {
+        "a": "Resistance is unrelated.",
+        "b": "Phase difference is determined by the time shift between corresponding points of the waveforms.",
+        "c": "Scaling only improves visibility.",
+        "d": "No observation is possible if the circuit is switched off."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    }
+  ]
+}

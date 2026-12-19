@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "What is the phase difference between the voltages in a three-phase system?",
+      "answers": {
+        "a": "60°",
+        "b": "90°",
+        "c": "120°",
+        "d": "180°"
+      },
+      "explanations": {
+        "a": "60° does not produce a proper three-phase system.",
+        "b": "90° corresponds to a two-phase system.",
+        "c": "In a three-phase system, the three voltages are equally spaced by 120° to ensure smooth and continuous power.",
+        "d": "180° represents the opposite phase, not three-phase."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the main principle behind the working of the three-phase generator?",
+      "answers": {
+        "a": "Ohm's Law",
+        "b": "Faraday's Law of Electromagnetic Induction",
+        "c": "Kirchhoff's Law",
+        "d": "Joule's Law"
+      },
+      "explanations": {
+        "a": "Ohm's Law relates voltage, current and resistance.",
+        "b": "The generator works because a changing magnetic flux induces an emf, as stated by Faraday's Law.",
+        "c": "Kirchhoff's Law is used for circuit analysis.",
+        "d": "Joule's Law deals with heat produced in a conductor."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Magnetic flux through a coil is given by:",
+      "answers": {
+        "a": "Φ = BA sinθ",
+        "b": "Φ = BA cosθ",
+        "c": "Φ = (B/A) cosθ",
+        "d": "Φ = B²A"
+      },
+      "explanations": {
+        "a": "Uses sine instead of cosine.",
+        "b": "Flux depends on the component of the magnetic field perpendicular to the plane of the coil, hence Φ = BA cosθ.",
+        "c": "Dimensionally incorrect.",
+        "d": "Has no physical meaning as magnetic flux."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "The induced emf in a coil is given by:",
+      "answers": {
+        "a": "ε = Φ/t",
+        "b": "ε = dΦ/dt",
+        "c": "ε = -dΦ/dt",
+        "d": "ε = Φ²"
+      },
+      "explanations": {
+        "a": "Not the correct expression.",
+        "b": "The negative sign is missing.",
+        "c": "According to Faraday's Law, emf = -dΦ/dt, where the negative sign indicates opposition to the change.",
+        "d": "Not a valid relation."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "The voltage generated in each coil can be represented as:",
+      "answers": {
+        "a": "V = constant",
+        "b": "V = Vm sin(ωt)",
+        "c": "V = IR",
+        "d": "V = Φ/t"
+      },
+      "explanations": {
+        "a": "The voltage is alternating, not constant.",
+        "b": "The induced voltage is sinusoidal, given by V = Vm sin(ωt).",
+        "c": "This is Ohm's law.",
+        "d": "Not a valid voltage expression."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    }
+  ]
+}

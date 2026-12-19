@@ -1,0 +1,1 @@
+## Analysis of induced emf developed in a coil as magnet dropping through it 
