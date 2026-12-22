@@ -4,86 +4,86 @@
     {
       "question": "Mutual inductance (M) is calculated using:",
       "answers": {
-        "A.": "M = (L'+L'')/2",
-        "B.": "M = (L' - L'')/4",
-        "C.": "M = L' ⨯ L''",
-        "D.": "M = (L₁'+L₂')/2"
+        "a": "M = (L'+L'')/2",
+        "b": "M = (L' - L'')/4",
+        "c": "M = L' ⨯ L''",
+        "d": "M = (L₁'+L₂')/2"
       },
       "explanations": {
-        "A.": "No physical meaning",
-        "B.": "From aiding and opposing conditions: L'=L₁+L₂+2M and L''=L₁+L₂-2M => Subtracting gives  M = (L' - L'')/4 ",
-        "C.": "Dimensionally incorrect",
-        "D.": "Ignores mutual inductance"
+        "a": "No physical meaning",
+        "b": "From aiding and opposing conditions: L'=L₁+L₂+2M and L''=L₁+L₂-2M => Subtracting gives  M = (L' - L'')/4 ",
+        "c": "Dimensionally incorrect",
+        "d": "Ignores mutual inductance"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "advanced"
     },
     {
       "question": "If the coefficient of coupling K=1, it indicates:",
       "answers": {
-        "A.": "No coupling",
-        "B.": "Partial coupling",
-        "C.": "Perfect coupling",
-        "D.": "Negative coupling"
+        "a": "No coupling",
+        "b": "Partial coupling",
+        "c": "Perfect coupling",
+        "d": "Negative coupling"
       },
       "explanations": {
-        "A.": "k = 0 means no coupling",
-        "B.": "Happens when 0 < k < 1",
-        "C.": "k = 1 means all magnetic flux from one coil links the other.",
-        "D.": "Not valid in this context "
+        "a": "k = 0 means no coupling",
+        "b": "Happens when 0 < k < 1",
+        "c": "k = 1 means all magnetic flux from one coil links the other.",
+        "d": "Not valid in this context "
       },
-      "correctAnswer": "C",
+      "correctAnswer": "c",
       "difficulty": "beginner"
     },
     {
       "question": "When opposing coupling is produced, the effective inductance:",
       "answers": {
-        "A.": "Increases",
-        "B.": "Decreases",
-        "C.": "Become zero",
-        "D.": "Remains unchanged"
+        "a": "Increases",
+        "b": "Decreases",
+        "c": "Become zero",
+        "d": "Remains unchanged"
       },
       "explanations": {
-        "A.": "Happens in aiding coupling",
-        "B.": "Opposing flux reduces total inductance: L''=L₁+L₂-2M",
-        "C.": "Only in extreme theoretical case",
-        "D.": "Incorrect, it changes"
+        "a": "Happens in aiding coupling",
+        "b": "Opposing flux reduces total inductance: L''=L₁+L₂-2M",
+        "c": "Only in extreme theoretical case",
+        "d": "Incorrect, it changes"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "intermediate"
     },
     {
       "question": "What is the main advantage of Anderson’s bridge?",
       "answers": {
-        "A.": "Measures resistance only",
-        "B.": "High accuracy in measuring inductance",
-        "C.": "Works only for DC",
-        "D.": "Does not require balancing"
+        "a": "Measures resistance only",
+        "b": "High accuracy in measuring inductance",
+        "c": "Works only for DC",
+        "d": "Does not require balancing"
       },
       "explanations": {
-        "A.": "Not limited to resistance",
-        "B.": "Anderson’s bridge is highly precise for inductance measurement.",
-        "C.": "It uses AC, not DC ",
-        "D.": "Balance condition is essential"
+        "a": "Not limited to resistance",
+        "b": "Anderson’s bridge is highly precise for inductance measurement.",
+        "c": "It uses AC, not DC ",
+        "d": "Balance condition is essential"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "intermediate"
     },
     {
       "question": "If distance between coils is increased, mutual inductance will:",
       "answers": {
-        "A.": "Increase",
-        "B.": "Decrease",
-        "C.": "Remain constant",
-        "D.": "Become zero immediately"
+        "a": "Increase",
+        "b": "Decrease",
+        "c": "Remain constant",
+        "d": "Become zero immediately"
       },
       "explanations": {
-        "A.": "Opposite of actual behavior",
-        "B.": "Greater distance → less flux linkage → lower mutual inductance.",
-        "C.": "Incorrect, distance affects M",
-        "D.": "It decreases gradually, not instantly zero"
+        "a": "Opposite of actual behavior",
+        "b": "Greater distance → less flux linkage → lower mutual inductance.",
+        "c": "Incorrect, distance affects M",
+        "d": "It decreases gradually, not instantly zero"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "beginner"
     }
   ]

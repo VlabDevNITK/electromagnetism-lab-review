@@ -4,86 +4,86 @@
     {
       "question": " If a slit is cut along the length of the conducting tube, the magnet will:",
       "answers": {
-        "A.": "Fall more slowly",
-        "B.": "Fall faster than before",
-        "C.": "Not fall at all",
-        "D.": "Fall with same speed"
+        "a": "Fall more slowly",
+        "b": "Fall faster than before",
+        "c": "Not fall at all",
+        "d": "Fall with same speed"
       },
       "explanations": {
-        "A.": "Requires stronger eddy currents (not happening) ",
-        "B.": "The slit breaks the closed path of eddy currents, reducing their strength → less opposition → magnet falls faster.",
-        "C.": "Impossible",
-        "D.": "Speed definitely changes"
+        "a": "Requires stronger eddy currents (not happening) ",
+        "b": "The slit breaks the closed path of eddy currents, reducing their strength → less opposition → magnet falls faster.",
+        "c": "Impossible",
+        "d": "Speed definitely changes"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "intermediate"
     },
     {
       "question": "If the resistance of the conducting tube increases, the eddy currents will:",
       "answers": {
-        "A.": "Increase",
-        "B.": "Decrease",
-        "C.": "Remain constant",
-        "D.": "Become zero immediately"
+        "a": "Increase",
+        "b": "Decrease",
+        "c": "Remain constant",
+        "d": "Become zero immediately"
       },
       "explanations": {
-        "A.": "Opposite effect ",
-        "B.": "From I = ε/R, higher resistance → lower current  → weaker eddy currents.",
-        "C.": "Depends on resistance, so not constant",
-        "D.": "Not instantly zero"
+        "a": "Opposite effect ",
+        "b": "From I = ε/R, higher resistance → lower current  → weaker eddy currents.",
+        "c": "Depends on resistance, so not constant",
+        "d": "Not instantly zero"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "intermediate"
     },
     {
       "question": "If a stronger magnet is used, the retardation will:",
       "answers": {
-        "A.": "Decrease",
-        "B.": "Remain same",
-        "C.": "Increase",
-        "D.": "Become zero"
+        "a": "Decrease",
+        "b": "Remain same",
+        "c": "Increase",
+        "d": "Become zero"
       },
       "explanations": {
-        "A.": "Opposite",
-        "B.": "Depends on magnet strength",
-        "C.": "Stronger magnet → greater flux change → larger induced emf → stronger eddy currents → more opposition.",
-        "D.": "Not possible"
+        "a": "Opposite",
+        "b": "Depends on magnet strength",
+        "c": "Stronger magnet → greater flux change → larger induced emf → stronger eddy currents → more opposition.",
+        "d": "Not possible"
       },
-      "correctAnswer": "C",
+      "correctAnswer": "c",
       "difficulty": "advanced"
     },
     {
       "question": "The energy lost by the falling magnet is mainly converted into:",
       "answers": {
-        "A.": "Mechanical energy",
-        "B.": "Light energy",
-        "C.": "Heat energy in the conductor",
-        "D.": "Sound energy"
+        "a": "Mechanical energy",
+        "b": "Light energy",
+        "c": "Heat energy in the conductor",
+        "d": "Sound energy"
       },
       "explanations": {
-        "A.": "Energy is not conserved as motion here",
-        "B.": "No light emission",
-        "C.": "Eddy currents cause Joule heating in the conductor.",
-        "D.": "Sound is negligible"
+        "a": "Energy is not conserved as motion here",
+        "b": "No light emission",
+        "c": "Eddy currents cause Joule heating in the conductor.",
+        "d": "Sound is negligible"
       },
-      "correctAnswer": "C",
+      "correctAnswer": "c",
       "difficulty": "beginner"
     },
     {
       "question": "If the tube is made thicker (same material), the magnet will:",
       "answers": {
-        "A.": "Fall faster",
-        "B.": "Fall slower",
-        "C.": "Remain unaffected",
-        "D.": "Stop completely"
+        "a": "Fall faster",
+        "b": "Fall slower",
+        "c": "Remain unaffected",
+        "d": "Stop completely"
       },
       "explanations": {
-        "A.": "Opposite effect",
-        "B.": "Thicker conductor → more area for eddy currents → stronger opposing force → slower motion.",
-        "C.": " Thickness affects current",
-        "D.": "It will not completely stop"
+        "a": "Opposite effect",
+        "b": "Thicker conductor → more area for eddy currents → stronger opposing force → slower motion.",
+        "c": " Thickness affects current",
+        "d": "It will not completely stop"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "advanced"
     }
   ]

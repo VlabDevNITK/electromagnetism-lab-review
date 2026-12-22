@@ -4,86 +4,86 @@
     {
       "question": "The capacitance of a parallel plate capacitor depends on:",
       "answers": {
-        "A.": "Only the area of plates",
-        "B.": "Only the distance between plates",
-        "C.": "Area and distance between plates",
-        "D.": "Applied voltage"
+        "a": "Only the area of plates",
+        "b": "Only the distance between plates",
+        "c": "Area and distance between plates",
+        "d": "Applied voltage"
       },
       "explanations": {
-        "A.": "Ignores distance",
-        "B.": "Ignores area",
-        "C.": "Capacitance is given by C=ɛ₀(A/d), so it depends on both area (A) and distance (d).",
-        "D.": "Capacitance is independent of voltage"
+        "a": "Ignores distance",
+        "b": "Ignores area",
+        "c": "Capacitance is given by C=ɛ₀(A/d), so it depends on both area (A) and distance (d).",
+        "d": "Capacitance is independent of voltage"
       },
-      "correctAnswer": "C",
+      "correctAnswer": "c",
       "difficulty": "beginner"
     },
     {
       "question": " If the area of the plates is doubled, the capacitance will:",
       "answers": {
-        "A.": "Remain the same",
-        "B.": "Become half",
-        "C.": "Double",
-        "D.": "Become zero"
+        "a": "Remain the same",
+        "b": "Become half",
+        "c": "Double",
+        "d": "Become zero"
       },
       "explanations": {
-        "A.": "Incorrect, area affects capacitance ",
-        "B.": "Opposite effect",
-        "C.": "Since C ∝ A , doubling area doubles capacitance.",
-        "D.": "Capacitance cannot become zero"
+        "a": "Incorrect, area affects capacitance ",
+        "b": "Opposite effect",
+        "c": "Since C ∝ A , doubling area doubles capacitance.",
+        "d": "Capacitance cannot become zero"
       },
-      "correctAnswer": "C",
+      "correctAnswer": "c",
       "difficulty": "beginner"
     },
     {
       "question": "When the separation between plates increases, capacitance:",
       "answers": {
-        "A.": "Increases",
-        "B.": "Decreases",
-        "C.": "Remains constant",
-        "D.": "Becomes infinite"
+        "a": "Increases",
+        "b": "Decreases",
+        "c": "Remains constant",
+        "d": "Becomes infinite"
       },
       "explanations": {
-        "A.": "Opposite relation",
-        "B.": "Since C ∝ 1/d increasing distance reduces capacitance.",
-        "C.": "Distance directly affects capacitance",
-        "D.": "Impossible physically"
+        "a": "Opposite relation",
+        "b": "Since C ∝ 1/d increasing distance reduces capacitance.",
+        "c": "Distance directly affects capacitance",
+        "d": "Impossible physically"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "intermediate"
     },
     {
       "question": "The dielectric constant (K) is given by:",
       "answers": {
-        "A.": "K = (C / C')",
-        "B.": "K = C × C'",
-        "C.": "K = (C' / C)",
-        "D.": "K=C - C'"
+        "a": "K = (C / C')",
+        "b": "K = C × C'",
+        "c": "K = (C' / C)",
+        "d": "K=C - C'"
       },
       "explanations": {
-        "A.": "Inverted ratio",
-        "B.": "No physical meaning",
-        "C.": "Dielectric constant is the ratio of capacitance with dielectric to without dielectric.",
-        "D.": "Not a defined relation "
+        "a": "Inverted ratio",
+        "b": "No physical meaning",
+        "c": "Dielectric constant is the ratio of capacitance with dielectric to without dielectric",
+        "d": "Not a defined relation "
       },
-      "correctAnswer": "C",
+      "correctAnswer": "c",
       "difficulty": "advanced"
     },
     {
       "question": " The purpose of inserting a dielectric between plates is to:",
       "answers": {
-        "A.": "Decrease capacitance",
-        "B.": "Increase capacitance",
-        "C.": "Remove electric field ",
-        "D.": "Increase resistance"
+        "a": "Decrease capacitance",
+        "b": "Increase capacitance",
+        "c": "Remove electric field ",
+        "d": "Increase resistance"
       },
       "explanations": {
-        "A.": "Opposite effect ",
-        "B.": "Dielectric reduces the electric field effect and allows more charge storage → capacitance increases.",
-        "C.": "Field is reduced, not removed",
-        "D.": "Not related to resistance"
+        "a": "Opposite effect ",
+        "b": "Dielectric reduces the electric field effect and allows more charge storage → capacitance increases.",
+        "c": "Field is reduced, not removed",
+        "d": "Not related to resistance"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "intermediate"
     }
   ]

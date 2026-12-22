@@ -4,86 +4,86 @@
     {
       "question": "If the accelerating voltage (V) is increased, the radius of the electron path will:",
       "answers": {
-        "A.": "Decrease",
-        "B.": "Increase",
-        "C.": "Remain same",
-        "D.": "Become zero"
+        "a": "Decrease",
+        "b": "Increase",
+        "c": "Remain same",
+        "d": "Become zero"
       },
       "explanations": {
-        "A.": "Opposite relation.",
-        "B.": "From r ∝ √V, increasing voltage increases electron speed which leads to  larger radius.",
-        "C.": "Radius depends on V.",
-        "D.": "Motion does not stop."
+        "a": "Opposite relation.",
+        "b": "From r ∝ √V, increasing voltage increases electron speed which leads to  larger radius.",
+        "c": "Radius depends on V.",
+        "d": "Motion does not stop."
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "intermediate"
     },
     {
       "question": " If the magnetic field strength is increased, the radius will:",
       "answers": {
-        "A.": "Increase",
-        "B.": "Decrease",
-        "C.": "Remain same",
-        "D.": "Become infinite"
+        "a": "Increase",
+        "b": "Decrease",
+        "c": "Remain same",
+        "d": "Become infinite"
       },
       "explanations": {
-        "A.": "Opposite effect.",
-        "B.": "From  r ∝ 1/B stronger magnetic field which leads to  tighter circular path.",
-        "C.": "Radius clearly depends on B.",
-        "D.": "no bending."
+        "a": "Opposite effect.",
+        "b": "From  r ∝ 1/B stronger magnetic field which leads to  tighter circular path.",
+        "c": "Radius clearly depends on b",
+        "d": "no bending."
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "beginner"
     },
     {
       "question": "If the diameter of the circular path is measured incorrectly, it will affect:",
       "answers": {
-        "A.": "Only voltage",
-        "B.": "Only magnetic field",
-        "C.": "Calculation of e/m",
-        "D.": "Electron charge"
+        "a": "Only voltage",
+        "b": "Only magnetic field",
+        "c": "Calculation of e/m",
+        "d": "Electron charge"
       },
       "explanations": {
-        "A.": "It is  measured independently.",
-        "B.": "It is  measured independently",
-        "C.": "Since e/m ∝ 1/d² , error in diameter directly affects the final result.",
-        "D.": "Charge is constant; only calculation is affected."
+        "a": "It is  measured independently.",
+        "b": "It is  measured independently",
+        "c": "Since e/m ∝ 1/d² , error in diameter directly affects the final result.",
+        "d": "Charge is constant; only calculation is affected"
       },
-      "correctAnswer": "C",
+      "correctAnswer": "c",
       "difficulty": "advanced"
     },
     {
       "question": "Why is a uniform magnetic field necessary in this experiment?",
       "answers": {
-        "A.": "To increase current",
-        "B.": "To ensure circular motion",
-        "C.": "To reduce voltage",
-        "D.": "To increase resistance"
+        "a": "To increase current",
+        "b": "To ensure circular motion",
+        "c": "To reduce voltage",
+        "d": "To increase resistance"
       },
       "explanations": {
-        "A.": "Not related to field uniformity",
-        "B.": "The Uniform magnetic field ensures constant centripetal force which keeps the path circular.",
-        "C.": "Not related to field uniformity",
-        "D.": "Not related to field uniformity."
+        "a": "Not related to field uniformity",
+        "b": "The Uniform magnetic field ensures constant centripetal force which keeps the path circular.",
+        "c": "Not related to field uniformity",
+        "d": "Not related to field uniformity."
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "intermediate"
     },
     {
       "question": "What would happen if the magnetic field is not uniform?",
       "answers": {
-        "A.": "Electron moves in a straight line",
-        "B.": "Electron moves in a spiral or irregular path",
-        "C.": "No motion occurs",
-        "D.": "Velocity becomes zero"
+        "a": "Electron moves in a straight line",
+        "b": "Electron moves in a spiral or irregular path",
+        "c": "No motion occurs",
+        "d": "Velocity becomes zero"
       },
       "explanations": {
-        "A.": "Magnetic field still bends the path.",
-        "B.": "Changing magnetic force makes the path distorted (not a perfect circle).",
-        "C.": "Motion continues.",
-        "D.": "Motion continues. "
+        "a": "Magnetic field still bends the path.",
+        "b": "Changing magnetic force makes the path distorted (not a perfect circle).",
+        "c": "Motion continues.",
+        "d": "Motion continues. "
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "advanced"
     }
   ]

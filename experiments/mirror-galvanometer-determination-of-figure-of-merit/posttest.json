@@ -2,89 +2,89 @@
   "version": 2.0,
   "questions": [
     {
-      "question": "What is the figure of merit of a galvanometer?",
+      "question": "When the resistance X is introduced in series with the galvanometer and adjusted until the deflection becomes half of its initial value, what is the relationship between X and the galvanometer resistance G?",
       "answers": {
-        "A.": "Current required for full-scale deflection",
-        "B.": "Current required for unit deflection",
-        "C.": "Voltage required for  unit deflection",
-        "D.": "Resistance of galvanometer"
+        "a": "G=2X",
+        "b": "G=X",
+        "c": "G=X/2",
+        "d": "G=0"
       },
       "explanations": {
-        "A.": "It refers to maximum range .",
-        "B.": "Figure of merit (k) = current required to produce unit deflection (1 mm)  which  tells how sensitive the galvanometer is.",
-        "C.": "Voltage is not directly used to define k.",
-        "D.": "Resistance is a different property."
+        "a": "The resistances are equal, not in a 2:1 ratio.",
+        "b": "Under the half-deflection condition, the resistance X introduced in series with the galvanometer is equal to its resistance G. Therefore, G = X.",
+        "c": "X is not half of G.",
+        "d": "Galvanometer resistance is not zero."
       },
-      "correctAnswer": "B",
-      "difficulty": "beginner"
-    },
-    {
-      "question": "A mirror galvanometer works based on:",
-      "answers": {
-        "A.": "Heating effect of current",
-        "B.": "Magnetic effect of current",
-        "C.": "Chemical effect",
-        "D.": "Gravitational force"
-      },
-      "explanations": {
-        "A.": "Heating effect is not involved in deflection.",
-        "B.": "Current produces a magnetic field which  interacts with the coil and causes deflection.",
-        "C.": "No chemical reactions occur here .",
-        "D.": "Gravity does not cause  any deflection here."
-      },
-      "correctAnswer": "B",
-      "difficulty": "beginner"
-    },
-    {
-      "question": "Why is a mirror used in the galvanometer?",
-      "answers": {
-        "A.": "To increase current",
-        "B.": "To reduce resistance",
-        "C.": "To amplify small deflections",
-        "D.": "To cool the system"
-      },
-      "explanations": {
-        "A.": "Mirror has no effect on current.",
-        "B.": "Mirror has no effect on resistance .",
-        "C.": "The mirror reflects light onto a scale so that even the  small angular movement becomes a large visible displacement.",
-        "D.": "Cooling is not its function."
-      },
-      "correctAnswer": "C",
-      "difficulty": "intermediate"
-    },
-    {
-      "question": "The sensitivity of a galvanometer increases when:",
-      "answers": {
-        "A.": "Figure of merit increases",
-        "B.": "Figure of merit decreases",
-        "C.": "Resistance increases ",
-        "D.": "Voltage decreases"
-      },
-      "explanations": {
-        "A.": "Larger k means less sensitivity.",
-        "B.": "Smaller k implies  less current needed  hence the instrument becomes more sensitive.",
-        "C.": "Sensitivity is not determined by resistance alone.",
-        "D.": "Voltage is not the deciding factor here. "
-      },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "advanced"
     },
     {
-      "question": " What is the purpose of the commutator?",
+      "question": "What happens to the galvanometer deflection when resistance X is introduced and adjusted to the half-deflection condition?",
       "answers": {
-        "A.": "To measure resistance ",
-        "B.": "To reverse current direction",
-        "C.": "To increase voltage ",
-        "D.": "To stabilize current "
+        "a": "Deflection doubles",
+        "b": "Deflection becomes zero",
+        "c": "Deflection becomes half of its initial value",
+        "d": "Deflection remains unchanged"
       },
       "explanations": {
-        "A.": "It doesn’t measure resistance.",
-        "B.": "Commutator helps reverse current.",
-        "C.": "It cannot increase voltage.",
-        "D.": "It doesn’t stabilize the current."
+        "a": "Deflection does not double.",
+        "b": "Deflection is reduced but does not become zero.",
+        "c": "In the half-deflection method, resistance X is adjusted until the galvanometer deflection becomes half of its initial value.",
+        "d": "The deflection changes due to the introduced resistance."
       },
-      "correctAnswer": "B",
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "During repeated trials, when different values of resistance r are selected, which condition should be maintained approximately constant?",
+      "answers": {
+        "a": "Resistance r alone",
+        "b": "Total resistance (r + R)",
+        "c": "Galvanometer resistance G",
+        "d": "Resistance X"
+      },
+      "explanations": {
+        "a": "Resistance r is varied between trials.",
+        "b": "The total resistance (r + R) should be kept approximately constant so that the circuit current, given by I = E/(r + R), remains nearly constant during different trials.",
+        "c": "Galvanometer resistance is determined using the half-deflection method",
+        "d": "Resistance X is adjusted to obtain half deflection."
+      },
+      "correctAnswer": "b",
       "difficulty": "intermediate"
+    },
+    {
+      "question": "Why is the mean of the left and right deflection readings taken in the experiment?",
+      "answers": {
+        "a": "To increase the galvanometer resistance",
+        "b": "To obtain a more reliable deflection value by averaging readings in opposite directions",
+        "c": "To increase the current in the circuit",
+        "d": "To change the sensitivity of the galvanometer"
+      },
+      "explanations": {
+        "a": "Averaging readings does not change galvanometer resistance.",
+        "b": "The readings are taken on both sides by reversing the current. Their average gives the mean deflection, providing a more reliable value for calculating the figure of merit.",
+        "c": "Reversing current does not increase its magnitude.",
+        "d": "Taking readings in opposite directions does not change galvanometer sensitivity."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "If the same current produces a larger deflection in a galvanometer, what does it indicate?",
+      "answers": {
+        "a": "Lower sensitivity",
+        "b": "Higher sensitivity",
+        "c": "Higher resistance only",
+        "d": "Lower current"
+      },
+      "explanations": {
+        "a": "Larger deflection indicates higher, not lower, sensitivity.",
+        "b": "A larger deflection for the same current indicates higher sensitivity because the galvanometer responds more strongly to a given current.",
+        "c": "Resistance alone does not determine sensitivity.",
+        "d": "The current remains unchanged"
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
     }
   ]
 }

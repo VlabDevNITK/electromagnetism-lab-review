@@ -4,86 +4,86 @@
     {
       "question": "Mutual inductance is defined as:",
       "answers": {
-        "A.": "Opposition offered to current in the same coil",
-        "B.": "Induction of emf in one coil due to change of current in another coil",
-        "C.": "Resistance offered to current flow",
-        "D.": "Energy stored in a coil"
+        "a": "Opposition offered to current in the same coil",
+        "b": "Induction of emf in one coil due to change of current in another coil",
+        "c": "Resistance offered to current flow",
+        "d": "Energy stored in a coil"
       },
       "explanations": {
-        "A.": "This is self-inductance, not mutual inductance",
-        "B.": "It correctly describes the phenomenon where a changing current in one coil induces emf in another coil.",
-        "C.": "This defines resistance",
-        "D.": "This refers to magnetic energy storage, not mutual induction"
+        "a": "This is self-inductance, not mutual inductance",
+        "b": "It correctly describes the phenomenon where a changing current in one coil induces emf in another coil.",
+        "c": "This defines resistance",
+        "d": "This refers to magnetic energy storage, not mutual induction"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "beginner"
     },
     {
       "question": "In aiding coupling, the effective inductance is:",
       "answers": {
-        "A.": "L' = L₁ + L₂ - 2M",
-        "B.": "L' = L₁ + L₂ ",
-        "C.": "L' = L₁ + L₂ + 2M",
-        "D.": "L'=M"
+        "a": "L' = L₁ + L₂ - 2M",
+        "b": "L' = L₁ + L₂ ",
+        "c": "L' = L₁ + L₂ + 2M",
+        "d": "L'=M"
       },
       "explanations": {
-        "A.": "This is for opposing coupling",
-        "B.": "Ignores mutual inductance completely",
-        "C.": "In aiding coupling, magnetic fluxes support each other, increasing inductance.",
-        "D.": "Incorrect relation"
+        "a": "This is for opposing coupling",
+        "b": "Ignores mutual inductance completely",
+        "c": "In aiding coupling, magnetic fluxes support each other, increasing inductance.",
+        "d": "Incorrect relation"
       },
-      "correctAnswer": "C",
+      "correctAnswer": "c",
       "difficulty": "intermediate"
     },
     {
       "question": "The null point in Anderson’s bridge is detected using:",
       "answers": {
-        "A.": "Voltmeter",
-        "B.": "Ammeter",
-        "C.": " Headphones (null detector)",
-        "D.": "Galvanometer (DC)"
+        "a": "Voltmeter",
+        "b": "Ammeter",
+        "c": " Headphones (null detector)",
+        "d": "Galvanometer (DC)"
       },
       "explanations": {
-        "A.": "Measures voltage, not suitable for null detection",
-        "B.": "Measures current, not sensitive enough",
-        "C.": "Headphones are sensitive to AC signals and detect zero sound at balance.",
-        "D.": "Works for DC, but Anderson’s bridge uses AC"
+        "a": "Measures voltage, not suitable for null detection",
+        "b": "Measures current, not sensitive enough",
+        "c": "Headphones are sensitive to AC signals and detect zero sound at balance.",
+        "d": "Works for DC, but Anderson’s bridge uses AC"
       },
-      "correctAnswer": "C",
+      "correctAnswer": "c",
       "difficulty": "beginner"
     },
     {
       "question": "The coefficient of coupling (k) is given by:",
       "answers": {
-        "A.": "K = M / (L₁ + L₂)",
-        "B.": "K = M / √(L₁L₂)",
-        "C.": "K = (L₁ / L₂)",
-        "D.": "K= M²"
+        "a": "K = M / (L₁ + L₂)",
+        "b": "K = M / √(L₁L₂)",
+        "c": "K = (L₁ / L₂)",
+        "d": "K= M²"
       },
       "explanations": {
-        "A.": "Not a valid formula",
-        "B.": "This is the standard formula relating mutual and self inductances.",
-        "C.": "Just a ratio, no physical meaning here",
-        "D.": "Dimensionally incorrect"
+        "a": "Not a valid formula",
+        "b": "This is the standard formula relating mutual and self inductances.",
+        "c": "Just a ratio, no physical meaning here",
+        "d": "Dimensionally incorrect"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "advanced"
     },
     {
       "question": "Why are coils placed close together in this experiment?",
       "answers": {
-        "A.": "To reduce resistance",
-        "B.": "To increase mutual inductance",
-        "C.": "To decrease current",
-        "D.": "To avoid heating"
+        "a": "To reduce resistance",
+        "b": "To increase mutual inductance",
+        "c": "To decrease current",
+        "d": "To avoid heating"
       },
       "explanations": {
-        "A.": "Distance doesn’t significantly change resistance",
-        "B.": "Closer coils → more magnetic flux linkage → higher mutual inductance.",
-        "C.": "Not related to coil placement",
-        "D.": "Not the purpose of the setup"
+        "a": "Distance doesn’t significantly change resistance",
+        "b": "Closer coils → more magnetic flux linkage → higher mutual inductance.",
+        "c": "Not related to coil placement",
+        "d": "Not the purpose of the setup"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "beginner"
     }
   ]

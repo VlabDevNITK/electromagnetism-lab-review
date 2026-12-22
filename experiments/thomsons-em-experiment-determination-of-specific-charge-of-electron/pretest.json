@@ -4,86 +4,86 @@
     {
       "question": "What  happens to electrons when accelerated through a potential difference V?",
       "answers": {
-        "A.": "lose energy",
-        "B.": "gain kinetic energy",
-        "C.": "become stationary",
-        "D.": "mass increases"
+        "a": "lose energy",
+        "b": "gain kinetic energy",
+        "c": "become stationary",
+        "d": "mass increases"
       },
       "explanations": {
-        "A.": "Energy is gained, not lost.",
-        "B.": "Electrical potential energy converts into kinetic energy, so electrons speed up.",
-        "C.": "They accelerate instead of stopping.",
-        "D.": "Mass does not change in this context."
+        "a": "Energy is gained, not lost.",
+        "b": "Electrical potential energy converts into kinetic energy, so electrons speed up.",
+        "c": "They accelerate instead of stopping.",
+        "d": "Mass does not change in this context."
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "beginner"
     },
     {
       "question": "The relation eV=½mv²represents:",
       "answers": {
-        "A.": "Conservation of charge",
-        "B.": "Conversion of electrical energy to kinetic energy",
-        "C.": "Magnetic force",
-        "D.": "Ohm’s law"
+        "a": "Conservation of charge",
+        "b": "Conversion of electrical energy to kinetic energy",
+        "c": "Magnetic force",
+        "d": "Ohm’s law"
       },
       "explanations": {
-        "A.": "No charge conservation concept here.",
-        "B.": "Work done by electric field (eV) becomes kinetic energy of the electron.",
-        "C.": "Magnetic force is not involved in this equation.",
-        "D.": "Ohm’s law relates voltage and current."
+        "a": "No charge conservation concept here.",
+        "b": "Work done by electric field (eV) becomes kinetic energy of the electron.",
+        "c": "Magnetic force is not involved in this equation.",
+        "d": "Ohm’s law relates voltage and current."
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "intermediate"
     },
     {
       "question": "When electrons enter a magnetic field, the force acting on them is:",
       "answers": {
-        "A.": "Along the direction of motion",
-        "B.": "Opposite to motion",
-        "C.": "Perpendicular to motion",
-        "D.": "Zero"
+        "a": "Along the direction of motion",
+        "b": "Opposite to motion",
+        "c": "Perpendicular to motion",
+        "d": "Zero"
       },
       "explanations": {
-        "A.": "Force is never along  the  motion in magnetic fields.",
-        "B.": "Force is never along the  motion in magnetic fields.",
-        "C.": "Magnetic force acts perpendicular to both velocity and magnetic field.",
-        "D.": "Force exists if velocity and field are present."
+        "a": "Force is never along  the  motion in magnetic fields.",
+        "b": "Force is never along the  motion in magnetic fields.",
+        "c": "Magnetic force acts perpendicular to both velocity and magnetic field",
+        "d": "Force exists if velocity and field are present."
       },
-      "correctAnswer": "C",
+      "correctAnswer": "c",
       "difficulty": "beginner"
     },
     {
       "question": "Why do electrons move in a circular path in a magnetic field?",
       "answers": {
-        "A.": "Due to gravitational force",
-        "B.": "Due to electric force",
-        "C.": "Magnetic force acts as centripetal force",
-        "D.": "Due to inertia."
+        "a": "Due to gravitational force",
+        "b": "Due to electric force",
+        "c": "Magnetic force acts as centripetal force",
+        "d": "Due to inertia"
       },
       "explanations": {
-        "A.": "Gravity is negligible here.",
-        "B.": "No electric field in that region.",
-        "C.": "Magnetic force provides centripetal force, bending the path into a circle.",
-        "D.": "Inertia alone cannot curve motion."
+        "a": "Gravity is negligible here.",
+        "b": "No electric field in that region.",
+        "c": "Magnetic force provides centripetal force, bending the path into a circle.",
+        "d": "Inertia alone cannot curve motion."
       },
-      "correctAnswer": "C",
+      "correctAnswer": "c",
       "difficulty": "intermediate"
     },
     {
       "question": "What does the radius of the circular path depend on?",
       "answers": {
-        "A.": "Only voltage",
-        "B.": "Only magnetic field",
-        "C.": "Velocity and magnetic field",
-        "D.": "Only charge"
+        "a": "Only voltage",
+        "b": "Only magnetic field",
+        "c": "Velocity and magnetic field",
+        "d": "Only charge"
       },
       "explanations": {
-        "A.": "Each alone is insufficient.",
-        "B.": "Each alone is insufficient.",
-        "C.": "From r = mv/eB radius depends on velocity and magnetic field.",
-        "D.": "Charge alone doesn’t determine radius."
+        "a": "Each alone is insufficient.",
+        "b": "Each alone is insufficient.",
+        "c": "From r = mv/eB radius depends on velocity and magnetic field",
+        "d": "Charge alone doesn’t determine radius."
       },
-      "correctAnswer": "C",
+      "correctAnswer": "c",
       "difficulty": "advanced"
     }
   ]
