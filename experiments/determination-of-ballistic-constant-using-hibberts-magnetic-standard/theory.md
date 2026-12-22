@@ -1,7 +1,3 @@
-## Determination of Ballistic Constant using Hibbert’s Magnetic Standard
-
-### Theory:
----
 Hibbert’s Magnetic Standard (HMS) consists of a permanent magnetic block of hard steel with a cylindrical groove cut around a central north pole and surrounded by a circular south pole, so that the magnetic flux is directed outward across the groove. A hollow thin brass cylinder, having a definite number of turns $N$ of fine insulated copper wire wound on it and provided with terminals on the top, is held in the lifted position by a lever arrangement. On pressing the lever, the cylinder drops freely through the cylindrical groove and each turn of the coil cuts a definite number of lines of flux.
 
 <p align="center"><img src="simulation/images/HMS_Circuit_Diagram.png" alt="Hibbert's Magnetic Standard showing the brass cylinder, coil and poles" width="460" style="max-width:100%;height:auto;"></p>

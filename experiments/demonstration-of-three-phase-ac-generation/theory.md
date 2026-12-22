@@ -1,7 +1,3 @@
-## Demonstration of Three-phase AC Generation
-
-### Theory:
----
 A three-phase alternating voltage system consists of three sinusoidal voltages of equal magnitude and frequency, separated from each other by a phase difference of 120°. Such a system forms the basis of modern electrical power generation because it provides smooth and continuous power transfer. In this experiment, a simple model of a three-phase generator is constructed using a rotating neodymium magnet and three identical coils arranged symmetrically at 120°.
 
 The working of this setup is based on Faraday’s Law of Electromagnetic Induction, which states that an electromotive force is induced in a coil whenever the magnetic flux linked with it changes with time. The magnetic flux through a coil is given by:

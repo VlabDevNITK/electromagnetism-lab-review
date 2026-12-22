@@ -1,7 +1,3 @@
-## Determination of Ballistic Constant using Hibbert’s Magnetic Standard
-
-### Procedure:
----
 1. Open the Simulation section and click Auto Connect to place the HMS, ballistic galvanometer, commutator, tapping switch and resistance box on the table and connect them as shown in the circuit diagram. To wire the circuit yourself, drag each apparatus on to the table, click Manual Connect and join the terminals.
 2. Check the message below the galvanometer scale. It should read “Circuit armed”. If the circuit is bypassed, open the tapping switch.
 3. Set a suitable resistance in the Resistance Box Setting (for example 5 kΩ).
