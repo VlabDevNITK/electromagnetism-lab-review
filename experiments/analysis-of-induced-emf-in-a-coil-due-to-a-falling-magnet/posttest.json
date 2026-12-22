@@ -4,86 +4,86 @@
     {
       "question": "When the magnet enters the coil, the galvanometer shows:",
       "answers": {
-        "A.": "No deflection",
-        "B.": "Deflection in one direction",
-        "C.": "Continuous deflection in both directions",
-        "D.": "Infinite deflection"
+        "a": "No deflection",
+        "b": "Deflection in one direction",
+        "c": "Continuous deflection in both directions",
+        "d": "Infinite deflection"
       },
       "explanations": {
-        "A.": "Flux is changing",
-        "B.": "As the magnet enters, flux increases, so emf is induced in one direction.",
-        "C.": "Only one direction during entry.",
-        "D.": "Deflection is finite."
+        "a": "Flux is changing",
+        "b": "As the magnet enters, flux increases, so emf is induced in one direction.",
+        "c": "Only one direction during entry.",
+        "d": "Deflection is finite."
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "beginner"
     },
     {
       "question": "When the magnet leaves the coil, the galvanometer shows:",
       "answers": {
-        "A.": "Same direction deflection",
-        "B.": "Opposite direction deflection",
-        "C.": "No deflection",
-        "D.": "Constant deflection"
+        "a": "Same direction deflection",
+        "b": "Opposite direction deflection",
+        "c": "No deflection",
+        "d": "Constant deflection"
       },
       "explanations": {
-        "A.": "Direction must reverse .",
-        "B.": "Flux now decreases, so induced emf reverses direction.",
-        "C.": "Flux is still changing.",
-        "D.": "Deflection is not constant."
+        "a": "Direction must reverse .",
+        "b": "Flux now decreases, so induced emf reverses direction.",
+        "c": "Flux is still changing.",
+        "d": "Deflection is not constant."
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "beginner"
     },
     {
       "question": " When the magnet is at the center of the coil, the deflection is:",
       "answers": {
-        "A.": "Maximum",
-        "B.": "Minimum",
-        "C.": "Constant",
-        "D.": "Infinite"
+        "a": "Maximum",
+        "b": "Minimum",
+        "c": "Constant",
+        "d": "Infinite"
       },
       "explanations": {
-        "A.": "Maximum occurs when motion is fastest.",
-        "B.": "At the center, the rate of change of flux is momentarily zero .",
-        "C.": "Deflection varies with time.",
-        "D.": "Impossible"
+        "a": "Maximum occurs when motion is fastest.",
+        "b": "At the center, the rate of change of flux is momentarily zero .",
+        "c": "Deflection varies with time.",
+        "d": "Impossible"
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "intermediate"
     },
     {
       "question": "If the magnet is dropped from a greater height, the deflection will:",
       "answers": {
-        "A.": "Decrease",
-        "B.": "Increase",
-        "C.": "Remain same",
-        "D.": "Become zero"
+        "a": "Decrease",
+        "b": "Increase",
+        "c": "Remain same",
+        "d": "Become zero"
       },
       "explanations": {
-        "A.": "Opposite trend.",
-        "B.": "Greater height leads to higher speed,which causes a  faster change of flux and hence produces a larger emf. ",
-        "C.": "emf depends on speed.",
-        "D.": "emf does not vanish."
+        "a": "Opposite trend",
+        "b": "Greater height leads to higher speed,which causes a  faster change of flux and hence produces a larger emf. ",
+        "c": "emf depends on speed",
+        "d": "emf does not vanish."
       },
-      "correctAnswer": "B",
+      "correctAnswer": "b",
       "difficulty": "advanced"
     },
     {
       "question": "What happens if the magnet is reversed ?",
       "answers": {
-        "A.": "No deflection",
-        "B.": "Same deflection ",
-        "C.": "Direction of deflection reverses",
-        "D.": " Magnet stops "
+        "a": "No deflection",
+        "b": "Same deflection ",
+        "c": "Direction of deflection reverses",
+        "d": " Magnet stops "
       },
       "explanations": {
-        "A.": "Flux still changes.",
-        "B.": "Direction cannot remain the same",
-        "C.": "Reversing the poles reverses the direction of the  magnetic field and also emf direction reverses.",
-        "D.": "Motion is unaffected."
+        "a": "Flux still changes.",
+        "b": "Direction cannot remain the same",
+        "c": "Reversing the poles reverses the direction of the  magnetic field and also emf direction reverses.",
+        "d": "Motion is unaffected"
       },
-      "correctAnswer": "C",
+      "correctAnswer": "c",
       "difficulty": "intermediate"
     }
   ]
