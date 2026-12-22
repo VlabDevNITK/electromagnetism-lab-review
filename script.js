@@ -53,36 +53,48 @@ function experimentBasePath(experiment) {
 function renderExperimentList() {
   const container = $("#experimentList");
   container.replaceChildren();
-
-  const header = document.createElement("div");
-  header.className = "experiment-header";
-  header.innerHTML = '<div class="experiment-title">🧪 Experiments</div><div class="experiment-arrow" id="experimentArrow">▼</div>';
-  header.addEventListener("click", toggleExperiments);
-
-  const list = document.createElement("div");
-  list.className = "experiment-container";
-  list.id = "experimentContainer";
-
-  const scroll = document.createElement("div");
-  scroll.className = "experiment-scroll";
-
   const enabledExperiments = appConfig.experiments.filter((exp) => exp.enabled !== false);
   enabledExperiments.forEach((experiment) => {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "experiment-card";
-    card.dataset.experimentId = experiment.id;
-    card.textContent = experiment.title;
-    card.addEventListener("click", () => selectExperiment(experiment.id, true));
-    scroll.appendChild(card);
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "experiment-link";
+    button.dataset.experimentId = experiment.id;
+    button.textContent = experiment.title;
+    button.addEventListener("click", () => selectExperiment(experiment.id, true));
+    const rating = document.createElement("span");
+    rating.className = "experiment-rating";
+    rating.setAttribute("aria-label", "Not rated");
+    rating.textContent = "☆ ☆ ☆ ☆ ☆";
+    item.append(button, rating);
+    container.appendChild(item);
   });
+}
 
-  list.appendChild(scroll);
-  container.append(header, list);
+function showView(view) {
+  document.body.classList.toggle("experiment-mode", view === "workspace");
+  const landing = $("#landingView");
+  const experiments = $("#experimentsView");
+  const workspace = $("#workspaceView");
+  const generic = $("#genericView");
+  landing.hidden = view !== "introduction";
+  experiments.hidden = view !== "experiments";
+  workspace.hidden = view !== "workspace";
+  generic.hidden = !["objective", "audience", "alignment", "feedback"].includes(view);
+  document.querySelectorAll(".side-link").forEach((link) => link.classList.toggle("active", link.dataset.view === view));
+  $("#sideNavigation").classList.remove("mobile-open");
+  if (generic.hidden) return;
+  const content = {
+    objective: ["Objective", "To provide an interactive environment for understanding the principles and applications of electromagnetism through guided experiments."],
+    audience: ["Target Audience", "Undergraduate students studying physics and electrical engineering, and learners exploring electromagnetic principles."],
+    alignment: ["Course Alignment", "This lab supports undergraduate courses covering electrostatics, magnetism, electromagnetic induction, and alternating current."],
+    feedback: ["Feedback", "Use the lab feedback and review channels to share suggestions about the learning material and experiment simulations."]
+  }[view];
+  $("#genericView").innerHTML = `<h2 class="lab-name">${content[0]}</h2><p class="landing-content">${content[1]}</p>`;
 }
 
 function setActiveCard(experimentId) {
-  document.querySelectorAll(".experiment-card").forEach((card) => {
+  document.querySelectorAll(".experiment-link").forEach((card) => {
     card.classList.toggle("active", card.dataset.experimentId === experimentId);
   });
 }
@@ -90,7 +102,7 @@ function setActiveCard(experimentId) {
 function availableFiles(experiment) {
   // Existing experiments remain complete by default.
   if (experiment.contentMode === "simulation-only") return ["simulation/index.html"];
-  return SECTION_FILES.map((section) => section[1]);
+  return [...SECTION_FILES.map((section) => section[1]), "feedback"];
 }
 
 function updateTabsForExperiment(experiment) {
@@ -118,6 +130,7 @@ async function selectExperiment(experimentId, updateUrl = false) {
   if (!experiment) return;
   activeExperiment = experiment;
   setActiveCard(experiment.id);
+  showView("workspace");
   $(".preview-title").textContent = experiment.title;
   updateTabsForExperiment(experiment);
   activeFile = availableFiles(experiment)[0] || "aim.md";
@@ -135,6 +148,10 @@ async function loadSection(file) {
   activeFile = file;
   setActiveTab(file);
   const token = ++loadToken;
+  if (file === "feedback") {
+    preview.innerHTML = '<p>Feedback for this experiment can be shared with the lab review team.</p>';
+    return;
+  }
   const url = new URL(`${experimentBasePath(activeExperiment)}${file}`, window.location.href);
 
   if (file.endsWith(".json")) {
@@ -154,6 +171,11 @@ async function loadMarkdown(url, token) {
     const markdown = await response.text();
     if (token !== loadToken) return;
     preview.innerHTML = md.render(markdown);
+    const firstHeading = preview.querySelector("h1, h2");
+    if (firstHeading && activeExperiment &&
+        firstHeading.textContent.trim().toLowerCase() === activeExperiment.title.trim().toLowerCase()) {
+      firstHeading.remove();
+    }
 
     // Resolve relative media and links against the Markdown file, not the lab homepage.
     preview.querySelectorAll("img[src], a[href]").forEach((element) => {
@@ -293,6 +315,16 @@ function closeModal() {
 
 document.addEventListener("click", (event) => {
   if (event.target === $("#modalOverlay")) closeModal();
+  const viewLink = event.target.closest(".side-link[data-view]");
+  if (viewLink) { event.preventDefault(); showView(viewLink.dataset.view); $("#menuToggle")?.setAttribute("aria-expanded", "false"); }
+  if (event.target.closest("#backToExperiments")) { event.preventDefault(); showView("experiments"); }
+  if (event.target.closest("#labCrumb")) { event.preventDefault(); showView("introduction"); }
+  const menuButton = event.target.closest("#menuToggle");
+  if (menuButton) {
+    const nav = $("#sideNavigation");
+    nav?.classList.toggle("mobile-open");
+    menuButton.setAttribute("aria-expanded", String(nav?.classList.contains("mobile-open") || false));
+  }
   const tab = event.target.closest(".tab[data-file]");
   if (tab) switchTab(event, tab.dataset.file);
 });
@@ -301,7 +333,10 @@ window.addEventListener("DOMContentLoaded", async () => {
   try {
     appConfig = await loadConfig();
     $("#labTitle").textContent = appConfig.lab.title || "Virtual Lab";
-    document.title = `${appConfig.lab.title || "Virtual Lab"} – Experiment Review`;
+    $("#landingTitle").textContent = appConfig.lab.title || "Virtual Lab";
+    $("#landingContent").textContent = appConfig.lab.description || "Explore the concepts through guided experiments, theory, procedures and interactive simulations.";
+    document.title = `${appConfig.lab.title || "Virtual Lab"} – Virtual Labs`;
+    showView("introduction");
     const deployment = $("#deploymentInfo");
     if (deployment) deployment.textContent = "Latest published lab version";
     renderExperimentList();
@@ -312,8 +347,9 @@ window.addEventListener("DOMContentLoaded", async () => {
       return;
     }
     const requestedId = new URLSearchParams(window.location.search).get("experiment");
-    const initial = enabled.find((exp) => exp.id === requestedId) || enabled[0];
-    await selectExperiment(initial.id, false);
+    const requested = enabled.find((exp) => exp.id === requestedId);
+    if (requested) await selectExperiment(requested.id, false);
+    else showView("introduction");
   } catch (error) {
     console.error(error);
     showError(`Lab website could not be initialized: ${error.message}`);

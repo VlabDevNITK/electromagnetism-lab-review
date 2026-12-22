@@ -2,147 +2,69 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Chemistry Lab – Experiment Review</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Electromagnetism Lab – Virtual Labs</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" />
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-texmath/texmath.min.js"></script>
 <script defer src="./script.js"></script>
 </head>
 <body>
-<header><div class="lab-header">
-
-  <div class="lab-title">
-    <span id="labTitle">Chemistry Lab</span>
+<header class="site-header">
+  <button class="hamburger" id="menuToggle" type="button" aria-label="Open lab navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a class="brand" href="#introduction" aria-label="Virtual Labs home">
+    <span class="brand-mark"><span class="flask-neck"></span><span class="flask-body">✿</span></span>
+    <span class="brand-copy"><strong>Virtual</strong><em>Labs</em><small>An MoE Govt of India Initiative</small></span>
+  </a>
+</header>
+<div class="orange-rule"></div>
+<span id="labTitle" hidden>Electromagnetism Lab</span>
+<main>
+  <h1 class="department-title">Mechanical Engineering</h1>
+  <div class="lab-layout" id="labLayout">
+    <aside class="side-navigation" id="sideNavigation" aria-label="Lab navigation">
+      <a href="#introduction" class="side-link active" data-view="introduction">Introduction</a>
+      <a href="#objective" class="side-link" data-view="objective">Objective</a>
+      <a href="#experiments" class="side-link" data-view="experiments">List of experiments</a>
+      <a href="#audience" class="side-link" data-view="audience">Target Audience</a>
+      <a href="#alignment" class="side-link" data-view="alignment">Course Alignment</a>
+      <a href="#feedback" class="side-link" data-view="feedback">Feedback</a>
+    </aside>
+    <section class="main-panel">
+      <section class="landing-view" id="landingView">
+        <h2 class="lab-name" id="landingTitle">Electromagnetism Lab</h2>
+        <div id="landingContent" class="landing-content"></div>
+      </section>
+      <section class="experiments-view" id="experimentsView" hidden>
+        <h2 class="lab-name">Electromagnetism</h2>
+        <ol class="experiment-list" id="experimentList"></ol>
+      </section>
+      <section class="workspace-view" id="workspaceView" hidden>
+        <div class="breadcrumbs"><a href="#experiments" id="backToExperiments">Mechanical Engineering</a><span>›</span><a href="#introduction" id="labCrumb">Electromagnetism</a><span>›</span><span>Experiments</span></div>
+        <div class="workspace-layout">
+          <aside class="section-navigation" id="tabsMenu" aria-label="Experiment sections">
+            <button class="tab active" data-file="aim.md" type="button">Aim</button>
+            <button class="tab" data-file="theory.md" type="button">Theory</button>
+            <button class="tab" data-file="pretest.json" type="button">Pretest</button>
+            <button class="tab" data-file="procedure.md" type="button">Procedure</button>
+            <button class="tab" data-file="simulation/index.html" type="button">Simulation</button>
+            <button class="tab" data-file="posttest.json" type="button">Posttest</button>
+            <button class="tab" data-file="references.md" type="button">References</button>
+            <button class="tab" data-file="contributors.md" type="button">Contributors</button>
+            <button class="tab" data-file="feedback" type="button">Feedback</button>
+          </aside>
+          <div class="preview-area">
+            <div class="preview-heading"><h2 class="preview-title">Select an experiment</h2><small id="deploymentInfo"></small></div>
+            <div id="preview">Loading...</div>
+          </div>
+        </div>
+      </section>
+      <section class="generic-view" id="genericView" hidden></section>
+    </section>
   </div>
-
-  <div class="header-actions">
-
-    <button class="icon-btn" title="Guidelines"
-            onclick="openModal('guidelines')">
-
-      📘
-
-    </button>
-
-    <button class="icon-btn" title="Contributors"
-            onclick="openModal('developers')">
-
-      👨‍💻
-
-    </button>
-
-  </div>
-
-</div></header>
-<!-- TABS -->
-
-<!-- MOBILE TOPBAR -->
-
-<div class="mobile-topbar">
-
-  <button class="menu-btn" onclick="toggleMenu()">
-    &#9776;
-  </button>
-
-  <h2 class="mobile-title">
-    Review Dashboard
-  </h2>
-
-</div>
-
-<div class="experiment-list" id="experimentList">
-  
-  </div>
-
-<div class="tabs" id="tabsMenu">
-
-  <div class="tab active" data-file="aim.md">
-    Aim
-  </div>
-
-  <div class="tab" data-file="theory.md">
-    Theory
-  </div>
-
-  <div class="tab" data-file="pretest.json">
-    Pretest
-  </div>
-
-  <div class="tab" data-file="procedure.md">
-    Procedure
-  </div>
-
-  <div class="tab" data-file="simulation/index.html">
-    Simulation
-  </div>
-
-  <div class="tab" data-file="posttest.json">
-    Posttest
-  </div>
-
-  <div class="tab" data-file="references.md">
-    References
-  </div>
-
-  <div class="tab" data-file="contributors.md">
-    Contributors
-  </div>
-
-</div>
-
-<div class="container">
-  <!-- Experiment List  -->
-  
-  <!-- Preview -->
-  <div class="preview">
-    <div class="preview-heading"><h3 class="preview-title">Select an experiment</h3><small id="deploymentInfo"></small></div>
-    <div id="preview">Loading...</div>
-  </div>
-
-  <!-- Comments -->
-  <!-- <div class="comments">
-    <h3>💬 Reviewer Comments</h3>
-    <div id="commentList"></div>
-
-    <textarea id="commentInput" placeholder="Add comment..."></textarea>
-    <button onclick="addComment()">Add Comment</button>
-  </div> -->
-
-</div>
-
-
-<!-- MODAL -->
-
-<div class="modal-overlay"
-     id="modalOverlay">
-
-  <div class="modal-box">
-
-    <div class="modal-top">
-
-      <h2 id="modalTitle">
-        Modal Title
-      </h2>
-
-      <button class="close-btn"
-              onclick="closeModal()">
-
-        ✖
-
-      </button>
-
-    </div>
-
-    <div class="modal-content"
-         id="modalContent">
-
-    </div>
-
-  </div>
-
-</div>
+</main>
+<div class="modal-overlay" id="modalOverlay"><div class="modal-box"><div class="modal-top"><h2 id="modalTitle">Modal Title</h2><button class="close-btn" onclick="closeModal()" aria-label="Close">×</button></div><div class="modal-content" id="modalContent"></div></div></div>
 </body>
 </html>
