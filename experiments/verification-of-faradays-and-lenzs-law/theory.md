@@ -1,7 +1,3 @@
-## Verification of Faraday’s and Lenz’s Law
-
-### Theory:
----
 This experiment is performed to verify Faraday’s Law of Electromagnetic Induction and Lenz’s Law by observing the induced emf in a coil when the magnetic flux linked with it changes.
 
 Magnetic flux ($\phi$) through a coil is defined as:

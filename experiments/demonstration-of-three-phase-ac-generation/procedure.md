@@ -1,7 +1,3 @@
-## Demonstration of Three-phase AC Generation
-
-### Procedure:
----
 1. Open the Simulation section. The magnet is at the centre and the three coils are placed evenly around it at 120°. The magnet starts rotating automatically.
 2. Set Phase Configuration to 3-Phase. The three coils are already connected to the CRO channels CH1, CH2 and CH3 through the lamps, and to the common ground.
 3. Tick Direct connect (remove bulbs) to observe the open-circuit voltage of the coils.

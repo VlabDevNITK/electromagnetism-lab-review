@@ -1,7 +1,3 @@
-## Verification of Faraday’s and Lenz’s Law
-
-### Procedure:
----
 1. Open the Simulation section. The semicircular frame with the magnet is mounted on the stand with the coil positioned at its centre. Select the Oscillate mode.
 2. Open Variables and set the Initial Angle to displace the frame to one side. Set the Coil Turns, Magnet Strength and Damping Factor.
 3. Click Release to let the frame oscillate freely.
