@@ -6,7 +6,7 @@
 5. Repeat for at least three different area values.
 6. Click Plot C vs A Graph and verify the linear relationship.
 
-#### (b)Determination of dielectric constant of thin dielectric sheet
+#### (b) Determination of dielectric constant of thin dielectric sheet
 1. Select Plastic, Glass, or Paper from the material list, then click Start Experiment.
 2. Note the capacitance C without dielectric sheet inserted shown in the Variables panel and on the capacitance meter.
 3. Click Measure Thickness to open the virtual screw gauge.
