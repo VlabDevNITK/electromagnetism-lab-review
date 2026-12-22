@@ -1,7 +1,3 @@
-## Mutual inductance and coefficient of coupling using Anderson’s Bridge 
-
-### Theory:
----
 Mutual inductance is a fundamental concept in electromagnetic induction where a change in current in one coil induces an electromotive force (emf) in another nearby coil. This phenomenon occurs due to the magnetic flux linkage between the two coils.
 
 When two coils are placed close to each other, the magnetic field produced by current in one coil links with the other coil. The degree of this magnetic coupling depends on factors such as distance between coils, orientation, and medium between them.
@@ -14,15 +10,15 @@ When two inductors of self-inductances L1 and L2 are connected in series, the to
 
 In aiding coupling, magnetic fluxes reinforce each other:
 
-$$L'=L_1+L_2+2M$$
+$$L'=L_1 \text{+} L_2 \text{+} 2M$$
 
 In opposing coupling, magnetic fluxes oppose each other:
 
-$$L''=L_1+L_2-2M$$
+$$L''=L_1 \text{+} L_2 \text{-} 2M$$
 
 From these two conditions, mutual inductance is obtained as:
 
-$$M = \frac{L'- L''}{4}$$
+$$M = \frac{L'\text{-} L''}{4}$$
 
 The coefficient of coupling (k) indicates how strongly the two coils are magnetically linked. 
 

@@ -1,7 +1,3 @@
-## Mirror Galvanometer - Determination of the figure of merit
-
-### Theory:
----
 Figure of merit of a mirror galvanometer is defined as the current in ampere required to produce a deflection of one millimetre on a scale placed normal to the beam of light at a distance of one metre from the galvanometer mirror. 
 
 Let two resistance boxes r and R be connected in series with an accumulator of e.m.f. E volts (see figure below). 
@@ -34,7 +30,7 @@ $$k = \frac{E}{(r+R)}\frac{1}{(G+X)}\frac{r}{d/2}\qquad \text{---(2)}$$
 
 Comparing equations (1) and (2) ,we get
 
-$$\frac{E}{(r+R)G}\frac{r}{d} = \frac{E}{(r+R)}\frac{1}{(G+X)}\frac{2r}{d}\qquad \text{---(2)}$$
+$$\frac{E}{(r+R)G}\frac{r}{d} = \frac{E}{(r+R)}\frac{1}{(G+X)}\frac{2r}{d}$$
 
 or
  

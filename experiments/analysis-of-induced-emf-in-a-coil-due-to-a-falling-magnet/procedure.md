@@ -1,7 +1,3 @@
-## Analysis of induced emf developed in a coil as magnet dropping through it
-
-### Procedure:
----
 1.  Click Place Setup to arrange the coil, galvanometer, guide tube and magnet.
 2.  Adjust the Drop Height using the slider.
 3.  Ensure the magnet is positioned directly above the guide tube and aligned with the centre of the coil.

@@ -1,9 +1,3 @@
-## Parallel plate capacitor
-### (a) Verify the relationship between capacitance and the area of the plates 
-### (b)Determination of dielectric constant of thin dielectric sheet
-
-### Procedure:
----
 #### (a) Verify the relationship between capacitance and the area of the plates
 1. Click Start Experiment.
 2. Set an overlapping area using the slider or move the movable plate.

@@ -1,23 +1,9 @@
-## Thomson’s e/m experiment -Determination of the specific charge of the electron 
-
-### Procedure:
----
-Take two coils with known self-inductances L1 and L2.
-Connect the coils in series in one arm of Anderson's bridge along with a resistance box.
-Apply an AC source and connect a null detector in the bridge.
-Place the coils close together, one over the other, to obtain aiding coupling.
-Adjust the resistance until a null point is obtained.
-Note the readings and determine the effective inductance L'.
-Reverse the connections of one coil to obtain opposing coupling.
-Again adjust the resistance to obtain a null point.
-Note the readings and determine the effective inductance L".
-Calculate mutual inductance: M = (L' − L") / 4.
-Calculate coefficient of coupling: k = M / √(L1L2).
-Formulas Used:
-L' = L1 + L2 + 2M
-
-L" = L1 + L2 − 2M
-
-M = (L' − L") / 4
-
-$$K= \frac{M}{\sqrt{L_1 L_2}}$$
+1. Switch ON the apparatus using the  Power ON option to activate the filament/heater and initiate electron emission.
+2. Gradually increase the accelerating voltage and adjust it to about  100–200 V until a straight electron beam is observed. 
+3. Apply the magnetic field by enabling the Helmholtz coils  in the simulation. 
+4. Increase the current through the coils slowly and observe the bending of the electron beam. 
+5. Adjust the beam orientation using the Beam Angle control until the electron beam forms a complete circular path. 
+6. Measure the diameter of the circular path using the on-screen measuring scale.  
+7. Record the accelerating voltageV,coil current I,and beam diameterd in the observation table.
+8. Vary the accelerating voltage in small steps and repeat the measurements.
+9. Click Calculate e/m to determine the specific charge of the electron.
