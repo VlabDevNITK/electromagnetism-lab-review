@@ -9,7 +9,7 @@
 
 | SNo. | Name             | Institute                                       |
 |:----:|------------------|:-----------------------------------------------:|
-| 1    | Gisby     | St. Joseph's College, Irinjalakuda      | 
+| 1    | Mary Gisby Poulose     | St. Joseph's College, Irinjalakuda      | 
 | 2    | Elma Albert M    | St. Joseph's College, Irinjalakuda |
 | 3    | Alfiya Dsilva    | St. Joseph's College, Irinjalakuda |
 | 4    | Vismaya M Kumar  | NITK                                            |
