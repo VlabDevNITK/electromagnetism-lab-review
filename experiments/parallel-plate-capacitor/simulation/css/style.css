@@ -1223,30 +1223,6 @@ input[type="range"]::-moz-range-thumb{
     height:4px;
 }
 
-/* Slider: fixed width, directly below the value box */
-.area-variables .unit{
-    width:32px;
-}
-
-.area-variables .slider-row{
-    width:90px;          
-    margin-left:auto;
-    margin-right:42px;   
-}
-
-.area-variables .slider-row input[type="range"]{
-    display:block;
-    width:100%;
-}
-
-.area-variables .task-section--variables{
-    gap:40px;
-}
-
-.area-variables .slider-row{
-    margin-top:8px;
-}
-
 /* ===== Large screens / projector: fill the height up to the footer ===== */
 @media (min-width:1201px){
   .main{ align-items:stretch; }
