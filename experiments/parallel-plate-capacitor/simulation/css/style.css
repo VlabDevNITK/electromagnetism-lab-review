@@ -1218,3 +1218,53 @@ input[type="range"]::-moz-range-thumb{
     height:4rem;
   }
 }
+
+.area-variables .slider-row input[type="range"]::-webkit-slider-runnable-track{
+    height:4px;
+}
+
+/* Slider: fixed width, directly below the value box */
+.area-variables .unit{
+    width:32px;
+}
+
+.area-variables .slider-row{
+    width:90px;          
+    margin-left:auto;
+    margin-right:42px;   
+}
+
+.area-variables .slider-row input[type="range"]{
+    display:block;
+    width:100%;
+}
+
+.area-variables .task-section--variables{
+    gap:40px;
+}
+
+.area-variables .slider-row{
+    margin-top:8px;
+}
+
+/* ===== Large screens / projector: fill the height up to the footer ===== */
+@media (min-width:1201px){
+  .main{ align-items:stretch; }
+
+  /* left side: simulation grows */
+  .simulation,
+  .task-section--simulation,
+  .simulation-scroll{ display:flex; flex-direction:column; }
+  .task-section--simulation,
+  .simulation-scroll{ flex:1 0 auto; }
+  .section-canvas{ flex:1 0 620px; }
+
+  /* right side: result table grows */
+  .table{ flex:1 0 auto; }
+  #areaReadingScroll{ flex:1 1 0; min-height:0; max-height:none; }
+}
+
+/* Very wide screens: keep the capacitance meter in the top-right corner */
+@media (min-width:1921px){
+  #digitalMeterDisplay{ left:auto; right:22px; }
+}

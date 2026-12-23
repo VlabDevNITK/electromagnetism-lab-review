@@ -184,6 +184,12 @@
                 if(typeof initExperiment === "function") {
                     initExperiment();
                 }
+                const popup = document.getElementById("popup");
+                popup.textContent = "Click on Start Experiment to start the experiment.";
+                popup.classList.add("show");
+                popup._timer = setTimeout(function () {
+                    popup.classList.remove("show");
+                }, 2800);
             });
         </script>
     </body>
