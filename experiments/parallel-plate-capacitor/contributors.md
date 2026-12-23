@@ -1,19 +1,18 @@
-### Lab Coordinator:
+### Developers:
 
-| SNo. | Name                  | Institute | Department                           |
-|:----:|-----------------------|:---------:|--------------------------------------|
-| 1    | Dr K V Gangadharan    | NITK      | Department of Mechanical Engineering |
-| 2    | Dr Nidhi Adhlaka      | NITK      | Department of Physics                |
+| SNo. | Name                  | Institute |
+|:----:|-----------------------|:---------:|
+| 1    | Dr. V Sreenath    | NITK      |
+| 2    | Dr K V Gangadharan    | NITK      | 
 
-### Lab Developers
+### Contributors
 
 | SNo. | Name             | Institute                                       |
 |:----:|------------------|:-----------------------------------------------:|
-| 1    | Elma Albert M    | St. Joseph's College (Autonomous), Irinjalakuda |
-| 2    | Alfiya Dsilva    | St. Joseph's College (Autonomous), Irinjalakuda |
-| 3    | Vismaya M Kumar  | NITK                                            |
-| 4    | Likith Raj       | A J Institute of Engineering and Technology     |
+| 1    | Gisby     | St. Joseph's College, Irinjalakuda      | 
+| 2    | Elma Albert M    | St. Joseph's College, Irinjalakuda |
+| 3    | Alfiya Dsilva    | St. Joseph's College, Irinjalakuda |
+| 4    | Vismaya M Kumar  | NITK                                            |
 | 5    | Manisha          | NITK                                            |
-| 6    | Yash Vardhan Jha | NITK                                            |
-| 7    | Anusha B Salian  | NITK                                            |
-| 8    | Akshaya Acharya  | NITK                                            |
+| 6   | Anusha B Salian  | NITK                                            |
+| 7   | Akshaya Acharya  | NITK                                            |
