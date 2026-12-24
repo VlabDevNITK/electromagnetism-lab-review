@@ -1,18 +1,13 @@
-function showPopup(message){
-    const popup = document.getElementById("popup");
-    popup.innerText = message;
-    popup.classList.add("show");
-    setTimeout(()=>{popup.classList.remove("show");},2500);
-}
-
 let scene, camera, renderer, controls;
 let tube = null;
 let magnet = null;
 let base = null;
 let tubeRimTop = null;
 let tubeRimBottom = null;
-let fieldLines = [];
 let currentLoops = [];
+let fieldArrows = [];
+let fieldGroup = null;
+let flowTime = 0;
 let eddyGlowSphere = null;
 let isDropping = false;
 let simulationReady = false;
@@ -20,21 +15,24 @@ let velocity = 0;
 let startTime = 0;
 
 const canvas = document.getElementById("simscreen");
+const TUBE_HEIGHT = 9;                        // change this to make the tube taller or shorter
+const TUBE_BOTTOM = -3;
+const TUBE_TOP = TUBE_BOTTOM + TUBE_HEIGHT;
+const TUBE_MID = (TUBE_TOP + TUBE_BOTTOM) / 2;
 const placeMagnetVarBtn =document.getElementById("placeMagnetVarBtn");
 
 scene = new THREE.Scene();
 scene.background = new THREE.Color(0x808080);
 
-camera = new THREE.PerspectiveCamera(45,canvas.clientWidth / 550,0.1,1000);
-camera.position.set(0, 3, 13);
-camera.lookAt(0, 0, 0);
+camera = new THREE.PerspectiveCamera(45,canvas.clientWidth / canvas.clientHeight,0.1,1000);
+camera.position.set(0, 7.3, 14.8);
 
 renderer = new THREE.WebGLRenderer({
     canvas: canvas,
     antialias: true
 });
 
-renderer.setSize(canvas.clientWidth, 550);
+renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
 renderer.setPixelRatio(window.devicePixelRatio);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -44,7 +42,10 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 controls.enablePan = false;
 controls.minDistance = 5;
-controls.maxDistance = 18;
+controls.maxDistance = 30;
+controls.target.set(0, 2.1, 0);
+controls.update();
+controls.saveState();
 controls.autoRotate = false;
 
 const ambient = new THREE.AmbientLight(0xffffff,1.8);
@@ -59,38 +60,17 @@ const dirLight2 = new THREE.DirectionalLight(0xffffff,1.5);
 dirLight2.position.set(-5, 8, -5);
 scene.add(dirLight2);
 
-const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(20, 20),
-    new THREE.MeshPhongMaterial({color: 0x444444})
-);
-
-ground.rotation.x = -Math.PI / 2;
-ground.position.y = -4;
-ground.receiveShadow = true;
-scene.add(ground);
-
-const platform = new THREE.Mesh(
-    new THREE.CylinderGeometry(3,3,0.3,64),
-    new THREE.MeshPhongMaterial({
-        color: 0x2f2f2f,
-        shininess: 120
-    })
-);
-platform.position.y = -3.85;
-platform.receiveShadow = true;
-scene.add(platform);
-
-const gridHelper = new THREE.GridHelper(
-    12,
-    24,
-    0x999999,
-    0x666666
-);
-gridHelper.position.y = -3.98;
-scene.add(gridHelper);
-
-fieldLines = [];
-currentLoops = [];
+// Plain brownish-yellow lab table
+const tableColour = new THREE.MeshBasicMaterial({color: 0xc9962c});
+const legColour = new THREE.MeshBasicMaterial({color: 0x9c7220});
+const tableTop = new THREE.Mesh(new THREE.BoxGeometry(20, 0.5, 13), tableColour);
+tableTop.position.y = -3.67;          // top surface touches the tube base
+scene.add(tableTop);
+[[-9.3,-5.8],[9.3,-5.8],[-9.3,5.8],[9.3,5.8]].forEach(([x,z])=>{
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.8, 4, 0.8), legColour);
+    leg.position.set(x, -5.9, z);
+    scene.add(leg);
+});
 
 const clock = new THREE.Clock();
 const tubeSelect =document.getElementById("tubeSelect");
@@ -152,7 +132,7 @@ function createTube(type){
         new THREE.CylinderGeometry(
             0.95,
             0.95,
-            6,
+            TUBE_HEIGHT,
             64,
             1,
             true
@@ -165,7 +145,7 @@ function createTube(type){
         new THREE.CylinderGeometry(
             0.78,
             0.78,
-            6.02,
+            TUBE_HEIGHT + 0.02,
             64,
             1,
             true
@@ -178,7 +158,7 @@ function createTube(type){
         })
     );
     tubeGroup.add(innerTube);
-    tubeGroup.position.set(0,0,0);
+    tubeGroup.position.set(0,TUBE_MID,0);
     tube = tubeGroup;
     scene.add(tube);
     tubeRimTop = new THREE.Mesh(
@@ -197,7 +177,7 @@ function createTube(type){
         })
     );
     tubeRimTop.rotation.x = Math.PI / 2;
-    tubeRimTop.position.y = 3;
+    tubeRimTop.position.y = TUBE_TOP;
     scene.add(tubeRimTop);
     tubeRimBottom = new THREE.Mesh(
         new THREE.TorusGeometry(
@@ -268,7 +248,7 @@ function createMagnet(){
     magnet.add(south);
     magnet.position.set(
         0,
-        4.3,
+        TUBE_TOP + 1.3,
         0
     );
     magnet.traverse(obj=>{
@@ -280,162 +260,246 @@ function createMagnet(){
     scene.add(magnet);
 }
 
+// Dipole field lines: they leave the North pole (red) and enter the South pole (blue)
 function createFieldLines(){
-    fieldLines.forEach(line=>{
-        scene.remove(line);
+    fieldArrows = [];
+    fieldGroup = new THREE.Group();
+    magnet.add(fieldGroup);
+    const material = new THREE.MeshBasicMaterial({color: 0x00ffff, transparent: true, opacity: 0.8});
+    const up = new THREE.Vector3(0, 1, 0);
+    [1.4, 2.2, 3.2].forEach(size=>{
+        const start = Math.asin(Math.sqrt(0.5 / size));
+        for(let k = 0; k < 6; k++){
+            const phi = k * Math.PI / 3;
+            const points = [];
+            for(let i = 0; i <= 40; i++){
+                const a = start + (Math.PI - 2 * start) * i / 40;
+                const r = size * Math.pow(Math.sin(a), 2);
+                points.push(new THREE.Vector3(
+                    r * Math.sin(a) * Math.cos(phi), r * Math.cos(a), r * Math.sin(a) * Math.sin(phi)));
+            }
+            const curve = new THREE.CatmullRomCurve3(points);
+            const line = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, 0.015, 6, false), material);
+            const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.22, 10), material);
+            arrow.userData = {curve, offset: k / 6};
+            fieldArrows.push(arrow);
+            fieldGroup.add(line, arrow);  // inside the magnet, so they move with it
+        }
     });
-    fieldLines = [];
-    for(let i=0;i<5;i++){
-        const ring = new THREE.Mesh(
-            new THREE.TorusGeometry(
-                1.3 + (i * 0.18),
-                0.02,
-                16,
-                100
-            ),
-            new THREE.MeshBasicMaterial({
-                color: 0x00ffff,
-                transparent: true,
-                opacity: 0.7
-            })
-        );
+}
+
+// Lenz's law with the South pole leading (seen from above):
+// below the magnet = clockwise, above the magnet = anticlockwise
+const CLOCKWISE = 0xffd400;
+const ANTICLOCKWISE = 0x39ff14;
+
+function createCurrentLoops(){
+    removeCurrentLoops();
+    const conducting = tubeSelect.value === "copper";
+    const up = new THREE.Vector3(0, 1, 0);
+    for(let y = TUBE_TOP - 0.4; y > TUBE_BOTTOM; y -= 0.8){
+        const material = new THREE.MeshBasicMaterial({transparent: true, depthWrite: false});
+        const loop = new THREE.Group();
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.08, 0.035, 12, 100), material);
         ring.rotation.x = Math.PI / 2;
-        fieldLines.push(ring);
-        scene.add(ring);
+        loop.add(ring);
+        const arrows = [];
+        for(let i = 0; i < 4; i++){
+            const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.36, 12), material);
+            arrows.push(arrow);
+            loop.add(arrow);
+        }
+        loop.position.y = y;
+        arrows.forEach(a=>a.visible = conducting);
+        loop.userData = {material, arrows, angle: 0, up, conducting};
+        loop.visible = false;
+        currentLoops.push(loop);
+        scene.add(loop);
     }
 }
 
-function createCurrentLoops(){
-    currentLoops.forEach(loop=>{
-        scene.remove(loop);
-    });
+function removeCurrentLoops(){
+    currentLoops.forEach(loop=>scene.remove(loop));
     currentLoops = [];
-    if(eddyGlowSphere){
-        scene.remove(eddyGlowSphere);
-        eddyGlowSphere = null;
-    }
-    const type = tubeSelect.value;
-    if(type !== "copper") return;
-    const ringConfigs = [
-        {
-            r: 1.28,
-            tube: 0.05,      
-            col: 0xff9900,   
-            op: 0.75
-        }
-    ];
-    const yPositions = [];
-    for(let y = 2.7; y >= -2.7; y -= 0.45){
-        yPositions.push(y);
-    }
-    yPositions.forEach((yPos, yi)=>{
-        ringConfigs.forEach((cfg, ci)=>{
-            const loop = new THREE.Mesh(
-                new THREE.TorusGeometry(
-                    cfg.r,
-                    cfg.tube,
-                    24,
-                    150
-                ),
-                new THREE.MeshBasicMaterial({
-                    color: cfg.col,
-                    transparent: true,
-                    opacity: cfg.op,
-                    depthWrite: false
-                })
-            );
-            loop.rotation.x = Math.PI / 2;
-            loop.position.y = yPos;
-            loop._baseY = yPos;
-            loop._ringIndex = ci;
-            loop._loopIndex = yi;
-            currentLoops.push(loop);
-            scene.add(loop);
+}
+
+function updateCurrentLoops(magnetY){
+    currentLoops.forEach(loop=>{
+        const data = loop.userData;
+        const gap = loop.position.y - magnetY;
+        const strength = 1 - Math.abs(gap) / 2.8;
+        loop.visible = strength > 0 && Math.abs(gap) > 0.3;
+        if(!loop.visible) return;
+        const dir = gap < 0 ? 1 : -1;          // 1 = clockwise, -1 = anticlockwise
+        data.material.color.setHex(!data.conducting ? 0xffffff : dir === 1 ? CLOCKWISE : ANTICLOCKWISE);
+        data.material.opacity = 0.35 + 0.65 * strength;
+        data.angle += dir * 0.05;
+        data.arrows.forEach((arrow, i)=>{
+            const a = data.angle + i * Math.PI / 2;
+            arrow.position.set(1.08 * Math.cos(a), 0, 1.08 * Math.sin(a));
+            arrow.quaternion.setFromUnitVectors(data.up,
+                new THREE.Vector3(-Math.sin(a) * dir, 0, Math.cos(a) * dir));
         });
     });
+}
+
+// Field lines and arrows move only while the magnet is being dropped
+function updateFieldArrows(){
+    if(isDropping && fieldGroup){
+        flowTime += 0.003;
+        fieldGroup.rotation.y += 0.008;
+    }
+    const up = new THREE.Vector3(0, 1, 0);
+    fieldArrows.forEach(arrow=>{
+        const u = (flowTime + arrow.userData.offset) % 1;
+        arrow.position.copy(arrow.userData.curve.getPointAt(u));
+        arrow.quaternion.setFromUnitVectors(up, arrow.userData.curve.getTangentAt(u));
+    });
+}
+
+// ---------- popups ----------
+const style = document.createElement("style");
+style.textContent = `
+#guide{position:fixed;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;z-index:9000}
+.card{background:#089b93;color:#fff;border:2px solid #fff;border-radius:12px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.35);line-height:1.5}
+.card h4{color:#fff;font-size:17px;margin-bottom:6px}
+.card p{color:#fff}
+#guide .card{width:min(380px,90vw);text-align:center}
+#explain{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:min(220px,45%);padding:12px;display:none;pointer-events:none;z-index:5}
+#explain h4{font-size:15px}
+#explain p,#explain b{color:#fff !important;font-size:13px}
+#colourKey{position:absolute;left:10px;bottom:10px;display:none;background:rgba(0,0,0,.7);color:#fff;border-radius:8px;padding:8px 12px;font-size:13px;line-height:1.8;pointer-events:none}`;
+document.head.appendChild(style);
+
+const guide = document.createElement("div");
+guide.id = "guide";
+const explainBox = document.createElement("div");
+explainBox.id = "explain";
+explainBox.className = "card";
+document.body.append(guide);
+canvas.parentElement.appendChild(explainBox);      // sits on the side of the simulation
+
+// colour key, bottom left of the simulation
+const colourKey = document.createElement("div");
+colourKey.id = "colourKey";
+canvas.parentElement.appendChild(colourKey);
+
+function showColourKey(){
+    const row = (colour, text)=> `<div><b style="color:${colour}">&#9632;</b> ${text}</div>`;
+    colourKey.innerHTML = row("#00ffff", "Blue: magnetic field") + (tubeSelect.value === "copper"
+        ? row("#ffd400", "Yellow: eddy current below (clockwise)") +
+          row("#39ff14", "Green: eddy current above (anticlockwise)")
+        : row("#ffffff", "White: electric field (no current)"));
+    colourKey.style.display = "block";
+}
+
+const POPUP_SECONDS = 4;      // step popups
+const EXPLAIN_SECONDS = 6;    // explanations during the drop
+let guideTimer, explainTimer;
+
+function showGuide(step, text){
+    clearTimeout(guideTimer);
+    guide.innerHTML = `<div class="card"><h4>Step ${step} of 4</h4><p>${text}</p></div>`;
+    guide.style.display = "flex";
+    guideTimer = setTimeout(()=> guide.style.display = "none", POPUP_SECONDS * 1000);
+}
+
+// closes on its own; the magnet waits while it is open
+function showExplain(title, lines){
+    clearTimeout(explainTimer);
+    explainBox.innerHTML = `<h4>${title}</h4>` + lines.map(t=>`<p>${t}</p>`).join("");
+    explainBox.style.display = "block";
+    explainTimer = setTimeout(()=>{
+        explainBox.style.display = "none";
+        paused = false;
+    }, EXPLAIN_SECONDS * 1000);
+}
+
+// Wording follows section 6.3 (Theory) of the lab manual
+function stageText(i){
+    if(tubeSelect.value === "copper"){
+        return [
+            ["Magnet enters", ["The magnetic field inside the copper is <b>changing</b>.",
+                "This creates circular currents, called <b>eddy currents</b>."]],
+            ["Inside the tube", ["Eddy currents <b>oppose</b> the magnet's motion (Lenz's law).",
+                "So the magnet <b>falls slowly</b>."]],
+            ["Near the bottom", ["Currents above the magnet <b>pull it back</b>.",
+                "The lost energy becomes a little <b>heat</b> in the copper."]]
+        ][i];
+    }
+    return [
+        ["Magnet enters", ["PVC does <b>not conduct</b> electricity.",
+            "So <b>no eddy currents</b> form."]],
+        ["Inside the tube", ["Nothing opposes the magnet.", "It <b>speeds up</b> due to gravity."]],
+        ["Near the bottom", ["The magnet <b>falls freely</b>, much faster than in copper."]]
+    ][i];
+}
+
+// ---------- motion ----------
+const STOPS = [TUBE_TOP - 0.2, TUBE_MID, TUBE_BOTTOM + 1.2];
+let paused = false;
+let stage = 0;
+
+function showResults(strength){
+    const copper = tubeSelect.value === "copper";
+    const set = (id, text)=> document.getElementById(id).innerText = text;
+    // demonstration values (not real measurements)
+    const emf = copper ? strength * 26.9 : 0;
+    const current = emf * 2;
+    const time = copper ? 5.58 * Math.pow(strength / 100, 2) : 0.45;
+    set("rMagnet", "Strong Bar Magnet");
+    set("rTube", copper ? "Copper" : "PVC");
+    set("rStrength", strength);
+    set("rEmf", emf.toFixed(2) + " V");
+    set("rCurrent", current.toFixed(2) + " A");
+    set("rBrake", (current * 0.15).toFixed(2));
+    set("rTime", time.toFixed(2) + " s");
+    set("observation", copper
+        ? "Eddy currents were produced in the copper tube. These currents opposed the magnet motion, producing electromagnetic braking."
+        : "No eddy currents were produced in the PVC tube. The magnet fell freely without electromagnetic braking.");
+    showExplain("Finished", [copper ? "Magnet stopped, so the current stops." : "No current was formed.",
+        "Click <b>Reset</b> to try again."]);
 }
 
 function animate(){
     requestAnimationFrame(animate);
+    const frames = Math.min(clock.getDelta(), 0.05) * 60;
+    updateFieldArrows();
     controls.update();
+
     if(isDropping && magnet){
-        const type = tubeSelect.value;
         const strength = parseFloat(strengthSlider.value);
-        const magneticFlux = strength * magnet.position.y;
-        const dt = 0.1;
-        const emf = Math.abs(-(magneticFlux / dt));
-        const resistance = type === "copper" ? 0.5 : 100;
-        const current = emf / resistance;
-        const braking =current * 0.15;
-        if(type === "copper"){
-            const gravity = 0.01;
-            velocity += gravity;
-            const brakeFactor =Math.min(braking * 0.00015,0.85);
-            velocity *= (1 - brakeFactor);
-        }
-        else{
-            velocity += 0.01;
-        }
-        magnet.position.y -= velocity; 
-        fieldLines.forEach((line,index)=>{
-            line.position.y = magnet.position.y;
-            line.rotation.z += 0.01;
-            const scale =1 +Math.sin(Date.now()*0.005 + index) * 0.08;
-            line.scale.set(
-                scale,
-                scale,
-                scale
-            );
-        });
-        const mY = magnet.position.y;
-        const t = Date.now();
-        currentLoops.forEach(loop=>{
-            const dist =Math.abs(loop._baseY - mY);
-            const proximity =Math.max(0,1 - dist/2.5);
-            const dir =(loop._baseY > mY)? 1: -1;
-            const speedMult =[0.08,0.05,0.03][loop._ringIndex] || 0.05;
-            loop.rotation.z +=dir *speedMult *(0.4 + proximity*1.6);
-            const baseOp =[0.95,0.75,0.50][loop._ringIndex] || 0.7;
-            loop.material.opacity =baseOp *(0.3 + proximity*0.7) *(
-                    0.88 +
-                    Math.sin(
-                        t*0.006 +
-                        loop._loopIndex
-                    ) * 0.12
-                );
-        });
-        if(magnet.position.y < -2.7){
-            isDropping = false;
-            const time =((Date.now()-startTime)/1000).toFixed(2);
-            document.getElementById("rMagnet").innerText ="Strong Bar Magnet";
-            const tubeName =type === "copper" ? "Copper" : "PVC";
-            document.getElementById("rTube").innerText = tubeName;
-            document.getElementById("rStrength").innerText =strength;
-            document.getElementById("rEmf").innerText =emf.toFixed(2) + " V";
-            document.getElementById("rCurrent").innerText =current.toFixed(2) + " A";
-            document.getElementById("rBrake").innerText =braking.toFixed(2);
-            document.getElementById("rTime").innerText =time + " s";
-            if(type === "copper"){
-                document.getElementById("observation").innerHTML ="Eddy currents were produced in the copper tube. These currents opposed the magnet motion, producing electromagnetic braking.";
+        if(!paused){
+            velocity += 0.0012 * frames;
+            if(tubeSelect.value === "copper"){
+                velocity = Math.min(velocity, 0.015 * Math.pow(100 / strength, 2));
             }
-            else{
-                document.getElementById("observation").innerHTML ="PVC is non-conductive. No eddy currents were produced. The magnet experienced free-fall motion.";
+            magnet.position.y -= velocity * frames;
+
+            if(stage < STOPS.length && magnet.position.y <= STOPS[stage]){
+                magnet.position.y = STOPS[stage];
+                paused = true;
+                const [title, lines] = stageText(stage);
+                showExplain(title, lines);
+                stage++;
             }
-            showPopup("Experiment Completed");
+            else if(magnet.position.y <= -2.7){
+                magnet.position.y = -2.7;
+                isDropping = false;
+                removeCurrentLoops();
+                showResults(strength);
+            }
         }
+        if(isDropping) updateCurrentLoops(magnet.position.y);
     }
     renderer.render(scene,camera);
 }
 animate();
 
-strengthSlider.addEventListener("input",()=>{
-    strengthValue.innerText =strengthSlider.value;
-});
-
 tubeSelect.addEventListener("change",()=>{
     if(tubeSelect.value !== ""){
         placeTubeBtn.disabled = false;
-        showPopup("Tube Selected");
+        showGuide(2, "Click <b>Place Tube</b>.");
     }
 });
 
@@ -443,22 +507,23 @@ placeTubeBtn.addEventListener("click",()=>{
     createTube(tubeSelect.value);
     placeTubeBtn.disabled = true;
     placeMagnetVarBtn.disabled = false;
-    showPopup("Tube Placed");
+    tubeSelect.disabled = true;
+    showGuide(3, "Choose strength, then click <b>Place Magnet</b>.");
 });
 
 placeMagnetVarBtn.addEventListener("click",()=>{
+    const strength = Math.min(150, Math.max(50, parseFloat(strengthNumber.value) || 100));
+    strengthNumber.value = strengthSlider.value = strength;
+    strengthNumber.disabled = strengthSlider.disabled = true;
     createMagnet();
     simulationReady = true;
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.6;
     dropBtn.disabled = false;
     placeMagnetVarBtn.disabled = true;
-    showPopup("Magnet Placed");
+    showGuide(4, "Click <b>Drop Magnet</b> and watch.");
 });
 
 dropBtn.addEventListener( "click",()=>{
     if(!magnet){
-        showPopup("Place Magnet First");
         return;
     }
     velocity = 0;
@@ -466,10 +531,13 @@ dropBtn.addEventListener( "click",()=>{
     isDropping = true;
     createFieldLines();
     createCurrentLoops();
+    showColourKey();
+    paused = false;
+    stage = 0;
+    guide.style.display = "none";
     tubeSelect.disabled = true;
     strengthSlider.disabled = true;
     dropBtn.disabled = true;
-    showPopup("Magnet Dropped");
 });
 
 resetBtn.addEventListener("click",()=>{
@@ -487,9 +555,15 @@ resetBtn.addEventListener("click",()=>{
         scene.remove(eddyGlowSphere);
         eddyGlowSphere = null;
     }
-    fieldLines.forEach(line=>scene.remove(line));
+    clearTimeout(explainTimer);
+    explainBox.style.display = "none";
+    paused = false;
+    colourKey.style.display = "none";
+    controls.reset();                 // back to the starting view
+    fieldArrows = [];
+    fieldGroup = null;
+    strengthNumber.disabled = false;
     currentLoops.forEach(loop=>scene.remove(loop));
-    fieldLines = [];
     currentLoops = [];
     tube = null;
     magnet = null;
@@ -514,7 +588,7 @@ resetBtn.addEventListener("click",()=>{
     strengthNumber.value = 100;
     placeTubeBtn.disabled = true;
     dropBtn.disabled = true;
-    showPopup( "Simulation Reset");
+    showGuide(1, "Select a tube in <b>Variables</b>.");
 });
 
 document.getElementById("menuBtn").addEventListener("click",()=>{
@@ -531,8 +605,10 @@ window.addEventListener("click",(e)=>{
     }
 });
 
-window.addEventListener("resize",()=>{
-    camera.aspect =canvas.clientWidth / 550;
+new ResizeObserver(()=>{
+    camera.aspect = canvas.clientWidth / canvas.clientHeight;
     camera.updateProjectionMatrix();
-    renderer.setSize(canvas.clientWidth,550);
-});
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+}).observe(canvas);
+
+showGuide(1, "Select a tube in <b>Variables</b>.");
