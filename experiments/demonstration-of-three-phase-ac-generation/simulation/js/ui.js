@@ -388,7 +388,7 @@
     ],
     formula: [
       ['Where these are used', '<div>Faraday’s law gives the EMF of one coil. Rotating the coil gives a sine wave; three coils 120° apart give a three-phase set.</div>'],
-      ['Tip', '<div>Use the drop-down to switch between formulas. The <strong>Calculation</strong> tab applies them to the live settings or to your own values.</div>']
+      ['Tip', '<div>Use the drop-down to switch between formulas. The <strong>Calculation</strong> tab applies them with your live settings.</div>']
     ],
     calculation: [
       ['How to read this', '<div>Each step shows the formula with the numbers substituted, then the result. <strong>Live values</strong> follow the Simulation tab. Type in any box, or press <strong>Manual entry</strong>, to calculate with your own values.</div>'],

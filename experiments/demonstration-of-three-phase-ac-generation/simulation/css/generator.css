@@ -139,4 +139,3 @@
 .calc-inputs [aria-invalid="true"] { border-color: #dc2626; background: #fef2f2; }
 .calc-error { padding: 1.4rem; color: #b91c1c; font-size: 1.35rem; font-weight: 700; }
 #calcSteps { flex: none; overflow: hidden; }
-@media (max-width: 768px) { .calc-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; } }

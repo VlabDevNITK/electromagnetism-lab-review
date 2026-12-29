@@ -1,1 +1,1 @@
-## Verification of Faraday’s and Lenz’s Law
+## Electromagnetic Damping of an Oscillating Magnet

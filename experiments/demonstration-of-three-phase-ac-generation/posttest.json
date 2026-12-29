@@ -1,5 +1,5 @@
 {
-  "version": 2.0,
+  "version": 2,
   "questions": [
     {
       "question": "Why is the magnet rotated about an axis perpendicular to its dipole axis?",
@@ -10,10 +10,10 @@
         "d": "To stop induction"
       },
       "explanations": {
-        "a": "Resistance is not affected by magnet rotation.",
-        "b": "Rotation perpendicular to the dipole axis ensures that the magnetic field orientation changes continuously, producing a changing flux and hence an induced EMF.",
-        "c": "Voltage is actually generated, not reduced.",
-        "d": "It enables induction; it does not stop it."
+        "a": "The resistance of the circuit is not affected by the rotation of the magnet.",
+        "b": "Rotating the magnet about an axis perpendicular to its dipole axis continuously changes the orientation of the magnetic field with respect to the coils. This produces a continuously changing magnetic flux, which induces an emf according to Faraday’s Law.",
+        "c": "Rotation generates the induced voltage; it does not reduce it.",
+        "d": "Rotation enables electromagnetic induction rather than stopping it."
       },
       "correctAnswer": "b",
       "difficulty": "intermediate"
@@ -27,10 +27,10 @@
         "d": "To reduce current"
       },
       "explanations": {
-        "a": "Field strength depends on the magnet, not on coil placement.",
-        "b": "Frequency depends on rotation speed.",
-        "c": "Equal angular spacing ensures that the induced voltages are phase-shifted by 120°, forming a three-phase system.",
-        "d": "Current is not reduced by the spacing."
+        "a": "The magnetic field strength depends on the magnet, not on the arrangement of the coils.",
+        "b": "The frequency depends on the rotational speed of the magnet.",
+        "c": "Placing the three coils symmetrically at 120° ensures that the induced voltages are phase-shifted by 120°, producing a balanced three-phase supply.",
+        "d": "The spacing of the coils does not directly reduce the current."
       },
       "correctAnswer": "c",
       "difficulty": "beginner"
@@ -44,10 +44,10 @@
         "d": "Constant voltage"
       },
       "explanations": {
-        "a": "Straight lines indicate no variation.",
-        "b": "The signals are periodic, not random.",
-        "c": "Each coil produces an alternating sinusoidal voltage, so three sine waves are displayed.",
-        "d": "The voltage is alternating, not constant."
+        "a": "Straight lines indicate no variation in voltage.",
+        "b": "The generated signals are periodic and not random.",
+        "c": "Each coil generates an alternating sinusoidal voltage. On the CRO, three sinusoidal waveforms with a phase difference of 120° are observed.",
+        "d": "The generated voltage is alternating, not constant."
       },
       "correctAnswer": "c",
       "difficulty": "beginner"
@@ -61,10 +61,10 @@
         "d": "Voltage becomes zero"
       },
       "explanations": {
-        "a": "The amplitude does increase (Vm = NBAω), but it is not the only change; the frequency increases as well.",
-        "b": "Frequency of the induced EMF is directly related to the angular speed, so increasing the speed increases the frequency.",
-        "c": "The phase difference remains 120°.",
-        "d": "The voltage does not become zero."
+        "a": "Although the amplitude may also change, the primary effect is an increase in frequency.",
+        "b": "The frequency of the induced emf is directly proportional to the angular speed of the rotating magnet. Therefore, increasing the rotation speed increases the frequency of the generated voltage.",
+        "c": "The phase difference remains fixed at 120°.",
+        "d": "The induced voltage does not become zero."
       },
       "correctAnswer": "b",
       "difficulty": "advanced"
@@ -78,13 +78,14 @@
         "d": "By switching off the circuit"
       },
       "explanations": {
-        "a": "Resistance is unrelated.",
-        "b": "Phase difference is determined by the time shift between corresponding points of the waveforms.",
-        "c": "Scaling only improves visibility.",
-        "d": "No observation is possible if the circuit is switched off."
+        "a": "Resistance has no effect on the phase difference measurement.",
+        "b": "The phase difference is determined by measuring the time shift between corresponding points, such as peaks or zero crossings, of the three sinusoidal waveforms displayed on the CRO.",
+        "c": "Changing the voltage scale only affects the display and does not determine the phase difference.",
+        "d": "No waveforms can be observed after switching off the circuit."
       },
       "correctAnswer": "b",
       "difficulty": "intermediate"
     }
-  ]
+  ],
+  "layout": "manual"
 }

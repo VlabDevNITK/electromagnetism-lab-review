@@ -23,6 +23,7 @@
       "id": "demonstration-of-three-phase-ac-generation",
       "title": "Demonstration of Three-phase AC Generation",
       "path": "./experiments/demonstration-of-three-phase-ac-generation",
+      "hasApparatus": true,
       "enabled": true
     },
     {
@@ -57,8 +58,16 @@
     },
     {
       "id": "verification-of-faradays-and-lenzs-law",
-      "title": "Verification of Faraday's and Lenz's Law",
+      "title": "Electromagnetic Damping of an Oscillating Magnet",
       "path": "./experiments/verification-of-faradays-and-lenzs-law",
+      "hasApparatus": true,
+      "enabled": true
+    },
+    {
+      "id": "electric-field-due-to-parallel-plates",
+      "title": "Electric Field due to Parallel Plates",
+      "path": "./experiments/electric-field-due-to-parallel-plates",
+      "hasApparatus": true,
       "enabled": true
     }
   ]

@@ -1,12 +1,10 @@
-1. Open the Simulation section. The semicircular frame with the magnet is mounted on the stand with the coil positioned at its centre. Select the Oscillate mode.
-2. Open Variables and set the Initial Angle to displace the frame to one side. Set the Coil Turns, Magnet Strength and Damping Factor.
-3. Click Release to let the frame oscillate freely.
-4. Observe the magnet as it moves towards the coil. The magnetic flux through the coil increases and an emf is induced, which is displayed on the voltmeter.
-5. Observe that the direction of the induced emf reverses as the magnet moves away from the coil, producing an opposite peak.
-6. Open the Observation section to view the alternating positive and negative emf peaks during successive oscillations in the table.
-7. Open the Graph section to observe the variation of induced emf and angular displacement with time. Note that the amplitude of oscillation gradually decreases and the oscillations eventually stop.
-8. Click Reset, change the Initial Angle and repeat the experiment. Observe that a larger angle makes the magnet move faster through the coil and gives a larger peak emf.
-9. Repeat the experiment for different values of Coil Turns and Magnet Strength, changing only one quantity at a time, and compare the peak emf.
-10. Click Reverse Poles and repeat the experiment. Observe that the sign of the induced emf is reversed.
-11. Select the Manual mode and drag the magnet frame slowly and then quickly through the coil. Observe that faster motion gives a larger emf and that the emf is zero when the magnet is held still.
-12. Conclude that the induced emf is proportional to the rate of change of magnetic flux (Faraday’s Law) and that it opposes the change producing it (Lenz’s Law).
+The apparatus is first assembled by securely fixing the semicircular frame to the rotary motion sensor and attaching the magnet at its centre. The copper coil is positioned such that the magnet oscillates freely through its centre without making any contact. The setup is carefully aligned so that the frame is horizontal at equilibrium, and all electrical connections between the rotary sensor, voltage probe, and data acquisition system are properly made and connected to a computer.
+
+The data acquisition software is then opened, and the required parameters, such as angular displacement and induced emf, are selected for measurement. The angular displacement is set in radians, and the system is calibrated at the equilibrium position to ensure accurate readings. The sampling rate (around 20 Hz or higher) is chosen, and additional quantities such as angular velocity and angular acceleration are obtained by differentiating the angular displacement data.
+
+After clearing any prior data, the semicircular frame is given a small angular displacement and gently released to allow it to oscillate freely. During the motion, the angular displacement and the induced emf are recorded simultaneously. The oscillations are allowed to continue until the amplitude becomes negligible, while observing the alternating nature of the emf signal and its gradual decrease due to damping.
+
+Once the data is recorded, it is saved and exported in a suitable format for analysis. The magnetic flux is calculated by integrating the emf over time. Graphs of emf, flux, angular displacement, and angular velocity versus time are plotted. The maximum values of emf and angular displacement for each cycle are determined, and graphs of maximum emf versus maximum angular displacement and angular displacement versus time are plotted. These graphs are analysed to verify the linear relationship predicted by Faraday’s Law and to observe the damping behaviour explained by Lenz’s Law.
+
+<p align="center"><img src="simulation/images/Fig-5-1.png" alt="Oscillating magnet frame, coil and voltmeter" width="560" style="max-width:100%;height:auto;"></p>
+<p align="center"><em>Figure 5.1: Experimental setup used to measure the induced emf in a coil due to an oscillating magnet.</em></p>

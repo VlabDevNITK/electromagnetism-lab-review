@@ -1,5 +1,5 @@
 {
-  "version": 2.0,
+  "version": 2,
   "questions": [
     {
       "question": "What is the phase difference between the voltages in a three-phase system?",
@@ -10,10 +10,10 @@
         "d": "180°"
       },
       "explanations": {
-        "a": "60° does not produce a proper three-phase system.",
-        "b": "90° corresponds to a two-phase system.",
-        "c": "In a three-phase system, the three voltages are equally spaced by 120° to ensure smooth and continuous power.",
-        "d": "180° represents the opposite phase, not three-phase."
+        "a": "A phase difference of 60° does not produce a proper three-phase system.",
+        "b": "A phase difference of 90° corresponds to a two-phase system.",
+        "c": "In a three-phase system, the three voltages are equally spaced by 120° to ensure smooth and continuous power delivery.",
+        "d": "A phase difference of 180° represents opposite phases, not a three-phase system."
       },
       "correctAnswer": "c",
       "difficulty": "beginner"
@@ -21,16 +21,16 @@
     {
       "question": "What is the main principle behind the working of the three-phase generator?",
       "answers": {
-        "a": "Ohm's Law",
-        "b": "Faraday's Law of Electromagnetic Induction",
-        "c": "Kirchhoff's Law",
-        "d": "Joule's Law"
+        "a": "Ohm’s Law",
+        "b": "Faraday’s Law of Electromagnetic Induction",
+        "c": "Kirchhoff’s Law",
+        "d": "Joule’s Law"
       },
       "explanations": {
-        "a": "Ohm's Law relates voltage, current and resistance.",
-        "b": "The generator works because a changing magnetic flux induces an emf, as stated by Faraday's Law.",
-        "c": "Kirchhoff's Law is used for circuit analysis.",
-        "d": "Joule's Law deals with heat produced in a conductor."
+        "a": "Ohm’s Law relates voltage, current, and resistance.",
+        "b": "A three-phase generator works on the principle of electromagnetic induction. A changing magnetic flux through the coils induces an emf according to Faraday’s Law.",
+        "c": "Kirchhoff’s Laws are used for circuit analysis.",
+        "d": "Joule’s Law describes the heat produced in a conductor."
       },
       "correctAnswer": "b",
       "difficulty": "beginner"
@@ -38,16 +38,16 @@
     {
       "question": "Magnetic flux through a coil is given by:",
       "answers": {
-        "a": "Φ = BA sinθ",
-        "b": "Φ = BA cosθ",
-        "c": "Φ = (B/A) cosθ",
+        "a": "Φ = BA sin(θ)",
+        "b": "Φ = BA cos(θ)",
+        "c": "Φ = (B/A) cos(θ)",
         "d": "Φ = B²A"
       },
       "explanations": {
-        "a": "Uses sine instead of cosine.",
-        "b": "Flux depends on the component of the magnetic field perpendicular to the plane of the coil, hence Φ = BA cosθ.",
-        "c": "Dimensionally incorrect.",
-        "d": "Has no physical meaning as magnetic flux."
+        "a": "The correct expression involves cosine, not sine, when θ is measured from the normal to the surface.",
+        "b": "Magnetic flux depends on the component of the magnetic field perpendicular to the surface of the coil. Hence,\n\tΦ = BA cos(θ)",
+        "c": "This expression is dimensionally incorrect.",
+        "d": "This is not a physically meaningful expression for magnetic flux."
       },
       "correctAnswer": "b",
       "difficulty": "intermediate"
@@ -57,14 +57,14 @@
       "answers": {
         "a": "ε = Φ/t",
         "b": "ε = dΦ/dt",
-        "c": "ε = -dΦ/dt",
+        "c": "ε = −dΦ/dt",
         "d": "ε = Φ²"
       },
       "explanations": {
-        "a": "Not the correct expression.",
-        "b": "The negative sign is missing.",
-        "c": "According to Faraday's Law, emf = -dΦ/dt, where the negative sign indicates opposition to the change.",
-        "d": "Not a valid relation."
+        "a": "This is not the correct expression for induced emf.",
+        "b": "The negative sign required by Lenz’s Law is missing.",
+        "c": "According to Faraday’s Law of Electromagnetic Induction,\n\tε = −dΦ/dt,\nwhere the negative sign represents Lenz’s Law, indicating that the induced emf opposes the change in magnetic flux.",
+        "d": "This is not a valid relation for induced emf."
       },
       "correctAnswer": "c",
       "difficulty": "intermediate"
@@ -78,13 +78,14 @@
         "d": "V = Φ/t"
       },
       "explanations": {
-        "a": "The voltage is alternating, not constant.",
-        "b": "The induced voltage is sinusoidal, given by V = Vm sin(ωt).",
-        "c": "This is Ohm's law.",
-        "d": "Not a valid voltage expression."
+        "a": "The generated voltage is alternating, not constant.",
+        "b": "The induced voltage in each phase of an AC generator is sinusoidal and is given by\n\tV = Vm sin(ωt),\nwhere Vm is the maximum voltage and ω is the angular frequency.",
+        "c": "This is Ohm’s Law, not the expression for the generated voltage.",
+        "d": "This is not a valid expression for the instantaneous generated voltage."
       },
       "correctAnswer": "b",
       "difficulty": "intermediate"
     }
-  ]
+  ],
+  "layout": "manual"
 }

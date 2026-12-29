@@ -1,23 +1,17 @@
-1. Open the Simulation section. The magnet is at the centre and the three coils are placed evenly around it at 120°. The magnet starts rotating automatically.
-2. Set Phase Configuration to 3-Phase. The three coils are already connected to the CRO channels CH1, CH2 and CH3 through the lamps, and to the common ground.
-3. Tick Direct connect (remove bulbs) to observe the open-circuit voltage of the coils.
-4. Set the Rotor speed using the slider or number field (30–1500 RPM) and keep it constant for proper observation.
-5. Click Auto-scale CRO. If required, adjust Time / div and Volts / div in the CRO controls until all three waveforms are clearly visible.
-6. Observe the three sinusoidal waveforms on the CRO screen, each corresponding to one coil.
-7. Click Pause to freeze the waveforms. Compare their peaks and zero crossings and verify that each voltage is shifted by 120° (one-third of a period) with respect to the others.
-8. Read the peak voltage of each channel (number of vertical divisions × Volts / div) and the frequency and Vrms shown on the CRO screen, and enter them in the table below.
-9. Verify that all three waveforms have equal magnitude and frequency.
-10. Click Resume, change the Rotor speed and repeat the experiment. Observe that the frequency and the peak voltage change, but the phase difference remains 120°.
-11. Untick Direct connect to observe the three lamps glowing on the three-phase supply.
-12. Open the Observation section and click Log reading to record the phase voltage and line voltage, and verify that $V_L = \sqrt{3}\,V_{ph}$.
-13. Open the Calculation section to follow each step with the live values. To calculate with your own values, type them in the Input values boxes or click Manual entry.
-14. Click Reset in the Simulation section to start again.
+The experimental setup is arranged by mounting a strong neodymium magnet on a rotating shaft such that it rotates about an axis perpendicular to its dipole axis. Three identical coils are fixed symmetrically around the magnet, each separated by 120° to ensure equal angular spacing. The terminals of the three coils are connected to a CRO or a data acquisition system, such as ExpEYES, to observe the induced voltages. The alignment of the coils is carefully checked so that each coil experiences the changing magnetic field uniformly as the magnet rotates. The magnet is then rotated at a steady angular speed, either manually or using a motor. As the magnet rotates, the magnetic flux through each coil changes continuously, inducing alternating EMFs in the coils. The waveforms corresponding to each coil are observed on the CRO, and their amplitudes and time variation are noted. The phase relationship between the three induced voltages is carefully analysed by comparing the positions of their peaks and zero crossings, verifying that they are separated by 120°.
 
-#### CRO Readings
+**Formula used:**
 
-| Quantity | Va (CH1) | Vb (CH2) | Vc (CH3) |
-|:--------:|:--------:|:--------:|:--------:|
-| Vmax (peak) | | | |
-| Vpp (peak-peak) | | | |
-| Vrms | | | |
-| Frequency (f) | | | |
+- $\Phi = BA\cos(\theta)$
+- $\varepsilon = -\dfrac{d\Phi}{dt}$
+- $V = V_m\sin(\omega t)$
+- $V_L = \sqrt{3}\,V_{ph}$
+
+<p align="center"><img src="simulation/images/Fig-9-1.png" alt="Three-phase AC generator connected to an oscilloscope" width="640" style="max-width:100%;height:auto;"></p>
+<p align="center"><em>Figure 1: Setup of a three-phase AC generator connected to an oscilloscope.</em></p>
+
+<p align="center"><img src="simulation/images/Fig-9-2.png" alt="Phasor diagram" width="420" style="max-width:100%;height:auto;"></p>
+<p align="center"><em>Figure 2: Phasor diagram showing the 120° separation between the three phases.</em></p>
+
+<p align="center"><img src="simulation/images/Fig-9-3.png" alt="Three sinusoidal waveforms" width="560" style="max-width:100%;height:auto;"></p>
+<p align="center"><em>Figure 3: Sinusoidal output voltage waveforms with sequential 120° phase shifts.</em></p>

@@ -9,6 +9,7 @@ if (window.texmath && window.katex) {
 
 const SECTION_FILES = [
   ["Aim", "aim.md"],
+  ["Apparatus", "apparatus.md"],
   ["Theory", "theory.md"],
   ["Pretest", "pretest.json"],
   ["Procedure", "procedure.md"],
@@ -90,7 +91,9 @@ function setActiveCard(experimentId) {
 function availableFiles(experiment) {
   // Existing experiments remain complete by default.
   if (experiment.contentMode === "simulation-only") return ["simulation/index.html"];
-  return SECTION_FILES.map((section) => section[1]);
+  // apparatus.md is optional: the tab is offered only to experiments that declare it.
+  return SECTION_FILES.map((section) => section[1])
+    .filter((file) => file !== "apparatus.md" || experiment.hasApparatus);
 }
 
 function updateTabsForExperiment(experiment) {
@@ -149,7 +152,7 @@ async function loadSection(file) {
 async function loadMarkdown(url, token) {
   preview.innerHTML = '<div class="loading">Loading content…</div>';
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, { cache: "no-store" });
     if (!response.ok) throw new Error(`File not found (${response.status})`);
     const markdown = await response.text();
     if (token !== loadToken) return;
@@ -174,10 +177,36 @@ async function loadMarkdown(url, token) {
   }
 }
 
+// Correct answer, explanation and "why others are wrong", laid out as in the lab manual.
+function manualExplanation(question) {
+  const details = document.createElement("details");
+  details.className = "explanation-box";
+  details.open = true;
+  const add = (tag, text, parent = details) => {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    parent.appendChild(element);
+    return element;
+  };
+  add("summary", "View explanations");
+  const correct = question.correctAnswer;
+  add("p", `Correct Answer: (${correct}) ${question.answers[correct]}`);
+  add("p", "Explanation:");
+  question.explanations[correct].split("\n").forEach((line) => {
+    const paragraph = add("p", line.replace(/^\t/, ""));
+    if (line.startsWith("\t")) paragraph.style.textAlign = "center";
+  });
+  add("p", "Why others are wrong:");
+  Object.entries(question.explanations)
+    .filter(([key]) => key !== correct)
+    .forEach(([key, value]) => add("p", `(${key}) ${value}`));
+  return details;
+}
+
 async function loadQuiz(url, token) {
   preview.innerHTML = '<div class="loading">Loading quiz…</div>';
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, { cache: "no-store" });
     if (!response.ok) throw new Error(`File not found (${response.status})`);
     const data = await response.json();
     if (token !== loadToken) return;
@@ -205,7 +234,9 @@ async function loadQuiz(url, token) {
       });
       card.appendChild(options);
 
-      if (question.explanations && typeof question.explanations === "object") {
+      if (data.layout === "manual") {
+      card.appendChild(manualExplanation(question));
+    } else if (question.explanations && typeof question.explanations === "object") {
         const details = document.createElement("details");
         details.className = "explanation-box";
         const summary = document.createElement("summary");

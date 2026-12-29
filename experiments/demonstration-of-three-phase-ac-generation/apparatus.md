@@ -1,0 +1,1 @@
+A strong neodymium magnet, a rotating shaft or a motor arrangement to rotate the magnet, three identical coils (placed 120° apart), a CRO (Cathode Ray Oscilloscope) or data acquisition system, a mounting stand or frame for fixing coils and magnet, and a power supply (if a motor is used).
