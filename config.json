@@ -8,9 +8,21 @@
   },
   "experiments": [
     {
+      "id": "thomsons-em-experiment-determination-of-specific-charge-of-electron",
+      "title": "Thomson's e/m Experiment – Determination of the Specific Charge of the Electron",
+      "path": "./experiments/thomsons-em-experiment-determination-of-specific-charge-of-electron",
+      "enabled": true
+    },
+    {
       "id": "analysis-of-induced-emf-in-a-coil-due-to-a-falling-magnet",
       "title": "Analysis of Electromagnetic induction in a coil due to Falling Magnet",
       "path": "./experiments/analysis-of-induced-emf-in-a-coil-due-to-a-falling-magnet",
+      "enabled": true
+    },
+    {
+      "id": "verification-of-faradays-and-lenzs-law",
+      "title": "Electromagnetic Damping of an Oscillating Magnet",
+      "path": "./experiments/verification-of-faradays-and-lenzs-law",
       "enabled": true
     },
     {
@@ -20,9 +32,9 @@
       "enabled": true
     },
     {
-      "id": "demonstration-of-three-phase-ac-generation",
-      "title": "Demonstration of Three-phase AC Generation",
-      "path": "./experiments/demonstration-of-three-phase-ac-generation",
+      "id": "parallel-plate-capacitor",
+      "title": "Capacitance of a Parallel Plate Capacitor",
+      "path": "./experiments/parallel-plate-capacitor",
       "enabled": true
     },
     {
@@ -32,21 +44,9 @@
       "enabled": true
     },
     {
-      "id": "parallel-plate-capacitor",
-      "title": "Capacitance of a Parallel Plate Capacitor",
-      "path": "./experiments/parallel-plate-capacitor",
-      "enabled": true
-    },
-    {
-      "id": "thomsons-em-experiment-determination-of-specific-charge-of-electron",
-      "title": "Thomson's e/m Experiment – Determination of the Specific Charge of the Electron",
-      "path": "./experiments/thomsons-em-experiment-determination-of-specific-charge-of-electron",
-      "enabled": true
-    },
-    {
-      "id": "verification-of-faradays-and-lenzs-law",
-      "title": "Electromagnetic Damping of an Oscillating Magnet",
-      "path": "./experiments/verification-of-faradays-and-lenzs-law",
+      "id": "demonstration-of-three-phase-ac-generation",
+      "title": "Demonstration of Three-phase AC Generation",
+      "path": "./experiments/demonstration-of-three-phase-ac-generation",
       "enabled": true
     }
   ]
