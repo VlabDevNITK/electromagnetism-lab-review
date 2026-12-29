@@ -1,7 +1,3 @@
-## Mirror Galvanometer - Determination of the figure of merit
-
-### Procedure:
----
 1. Click the apparatus buttons to place the Battery, Plug Key, Resistance Boxes (R, r and X), Mirror Galvanometer, Lamp and Scale on the laboratory table.
 2. Connect the terminals as shown below.
     * Battery (+) → Plug Key Left

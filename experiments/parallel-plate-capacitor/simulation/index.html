@@ -126,6 +126,10 @@
                     window.location.href = "dielectric.html";
                 }
             }
+            window.addEventListener("pageshow", function () {
+                areaRadio.checked = false;
+                dielectricRadio.checked = false;
+            });
             areaRadio.addEventListener("change", function () {
                 if (this.checked) {
                     loadSelectedExperiment("area");

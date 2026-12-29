@@ -1,7 +1,3 @@
-## Demonstration of Eddy currents
-
-### Procedure:
----
 1. Select the tube type (Copper or PVC) from the dropdown menu and click Place Tube to display the selected tube.
 2. Adjust the magnet strength using the number field or slider (50–150) and click Place Magnet to position the magnet above the tube.
 3. Click Drop Magnet to release the magnet.
