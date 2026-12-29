@@ -1,12 +1,11 @@
 /* ==========================================================================
-   wiring.js — leads between real terminals
-   Schematic layout:
-   - Motor (stator) terminals: Top 1, UR 2, LR 3 (Live) & Bot 1, LL 2, UL 3 (Neutral)
-   - 3 Lamps staggered diagonally between motor and CRO
-   - CRO terminals: 1, 2, 3, G along bottom of oscilloscope
-   - Common Ground box at bottom right: 1, 2, 3 on left, G on right
-   - Left bypass route for Motor 3 Neutral
-   - Vertical ground drop from CRO G to Common Ground G
+   wiring.js — star connection between real terminals
+   Layout:
+   - Live terminals (right and top of the generator) feed three lamps stacked in a column
+   - The three other coil ends are joined at the generator (star point); one black
+     neutral wire runs from there to the neutral junction
+   - The other side of every lamp joins one neutral rail, which ends at the same junction
+   - A CRO probe is tapped from each live lead; CRO ground joins the junction
    ========================================================================== */
 (function () {
   'use strict';
@@ -18,147 +17,51 @@
   const NS = 'http://www.w3.org/2000/svg';
 
   const PHASE = { 1: '#ea580c', 2: '#0284c7', 3: '#9333ea' };
+  const NEUTRAL = '#334155';
   const EARTH = '#16a34a';
   const RADIUS = 9;
 
-  /* ---- routes: (a = start terminal, b = end terminal) -> list of corner points ---- */
-  const routes = {
-    // Motor Top 1 -> Lamp 1 Left: goes up out of terminal 1, turns right, drops to lamp level
-    motorToLamp1: (a, b) => {
-      const topY = a.y - 30;
-      const midX = b.x - 42;
-      return [
-        a,
-        { x: a.x, y: topY },
-        { x: midX, y: topY },
-        { x: midX, y: b.y },
-        b
-      ];
-    },
-
-    // Motor Upper-Right 2 -> Lamp 2 Left: goes right, drops to lamp 2 level, enters left
-    motorToLamp2: (a, b) => {
-      const midX = b.x - 42;
-      return [
-        a,
-        { x: midX, y: a.y },
-        { x: midX, y: b.y },
-        b
-      ];
-    },
-
-    // Motor Lower-Right 3 -> Lamp 3 Left: goes right, steps to lamp 3 level, enters left
-    motorToLamp3: (a, b) => {
-      const midX = b.x - 42;
-      return [
-        a,
-        { x: midX, y: a.y },
-        { x: midX, y: b.y },
-        b
-      ];
-    },
-
-    // Lamp Right contact -> CRO CH pin: runs right horizontally past bulb, turns 90° UP into CRO jack!
-    lampToCro: (a, b) => {
-      const laneX = Math.max(a.x + 38, b.x - 18);
-      return [
-        a,
-        { x: laneX, y: a.y },
-        { x: laneX, y: b.y },
-        b
-      ];
-    },
-
-    // Direct connect mode: Motor live stud directly to CRO jack
-    motorToCroDirect: (a, b) => {
-      const midY = (a.y + b.y) / 2;
-      return [
-        a,
-        { x: a.x + 35, y: a.y },
-        { x: a.x + 35, y: midY },
-        { x: b.x, y: midY },
-        b
-      ];
-    },
-
-    // Motor Bottom 1 -> Common Ground 1: down slightly, turns right into terminal 1
-    motorToCommonGround1: (a, b) => {
-      return [
-        a,
-        { x: a.x, y: b.y - 34 },
-        { x: b.x - 30, y: b.y - 34 },
-        { x: b.x - 30, y: b.y },
-        b
-      ];
-    },
-
-    // Motor Lower-Left 2 -> Common Ground 2: down-left clear of stator, down to level, right into terminal 2
-    motorToCommonGround2: (a, b) => {
-      const laneX = 68;
-      return [
-        a,
-        { x: laneX, y: a.y + 16 },
-        { x: laneX, y: b.y - 20 },
-        { x: b.x - 30, y: b.y - 20 },
-        { x: b.x - 30, y: b.y },
-        b
-      ];
-    },
-
-    // Motor Upper-Left 3 -> Common Ground 3 (Left Bypass Route):
-    // left to junction dot at x=18, straight down left edge to x=18, y=b.y, right into terminal 3
-    motorToCommonGround3: (a, b) => {
-      const dotX = 8;
-      return [
-        a,
-        { x: dotX, y: a.y },
-        { x: dotX, y: b.y + 20 },
-        { x: b.x - 30, y: b.y + 20 },
-        { x: b.x - 30, y: b.y },
-        b
-      ];
-    },
-
-    // CRO GND -> Common Ground G: straight vertical wire dropping down
-    verticalDrop: (a, b) => {
-      return [
-        a,
-        { x: b.x, y: a.y },
-        b
-      ];
-    }
+  /* ---- routes: (a = start terminal, b = end terminal) -> list of corner points ----
+     Each lamp is connected across its own winding (live -> lamp -> neutral).
+     The CRO channel is a high-resistance probe tapped off the live lead, so it
+     is in parallel with the lamp and draws practically no current. */
+  const LANE = { 1: 50, 2: 70, 3: 90 };                  // distance of each riser left of its lamp post
+  const DROP = { 1: 62, 3: 80 };                          // height of the run below a lamp post (probe 1, live lead 3)
+  const liveRoute = {
+    1: (a, b) => [a, { x: a.x, y: a.y - 30 }, { x: b.x - LANE[1], y: a.y - 30 }, { x: b.x - LANE[1], y: b.y }, b],
+    2: (a, b) => [a, { x: b.x - LANE[2], y: a.y }, { x: b.x - LANE[2], y: b.y }, b],
+    3: (a, b) => [a, { x: a.x, y: b.y + DROP[3] }, { x: b.x - LANE[3], y: b.y + DROP[3] }, { x: b.x - LANE[3], y: b.y }, b]   // starts on the left: passes under the generator
   };
+  const probeRoute = (k) => (a, b) => {                   // from the lamp post, back to the riser, then to the CRO
+    const x = a.x - LANE[k];
+    return [{ x, y: a.y }, { x, y: a.y + DROP[k] }, { x: b.x, y: a.y + DROP[k] }, b];
+  };
+  /* Probes 2 and 3 branch off where the live lead turns up to its lamp, and go straight on to the CRO. */
+  const cornerProbe = (corner, cro) => [corner, { x: cro.x, y: corner.y }, cro];
+  const returnRoute = (a, b) => [a, { x: a.x + 34, y: a.y }, { x: a.x + 34, y: b.y }, b];
+  const starLink = (a, b) => {                            // joins a coil end to the star point
+    const x = a.x < b.x ? a.x - 28 : a.x + 28, y = b.y + 40;
+    return [a, { x, y: a.y }, { x, y }, { x: b.x, y }, b];
+  };
+  const neutralLead = (a, b) => [a, { x: a.x, y: b.y }, b];
+  const groundDrop = (a, b) => [a, { x: a.x, y: b.y }, b];
 
-  const WIRES = [
-    // Phase 1: Motor Top 1 -> Lamp 1 Left -> Lamp 1 Right -> CRO CH1
-    { id: 'live1a', from: 'stud-p1-live', to: 'lamp1-L', color: PHASE[1], width: 4.2, phase: 1, route: routes.motorToLamp1, plug: 'banana', hideInDirect: true },
-    { id: 'live1b', from: 'lamp1-R', to: 'anchor-ch1', color: PHASE[1], width: 4.2, phase: 1, route: routes.lampToCro, plug: 'banana', hideInDirect: true },
-
-    // Phase 2: Motor Upper-Right 2 -> Lamp 2 Left -> Lamp 2 Right -> CRO CH2
-    { id: 'live2a', from: 'stud-p2-live', to: 'lamp2-L', color: PHASE[2], width: 4.2, phase: 2, route: routes.motorToLamp2, plug: 'banana', hideInDirect: true },
-    { id: 'live2b', from: 'lamp2-R', to: 'anchor-ch2', color: PHASE[2], width: 4.2, phase: 2, route: routes.lampToCro, plug: 'banana', hideInDirect: true },
-
-    // Phase 3: Motor Lower-Right 3 -> Lamp 3 Left -> Lamp 3 Right -> CRO CH3
-    { id: 'live3a', from: 'stud-p3-live', to: 'lamp3-L', color: PHASE[3], width: 4.2, phase: 3, route: routes.motorToLamp3, plug: 'banana', hideInDirect: true },
-    { id: 'live3b', from: 'lamp3-R', to: 'anchor-ch3', color: PHASE[3], width: 4.2, phase: 3, route: routes.lampToCro, plug: 'banana', hideInDirect: true },
-
-    // Neutral 1: Motor Bottom 1 -> Common Ground 1
-    { id: 'neu1', from: 'stud-p1-neu', to: 'bus-1', color: PHASE[1], width: 3.6, phase: 1, route: routes.motorToCommonGround1, plug: 'banana' },
-
-    // Neutral 2: Motor Lower-Left 2 -> Common Ground 2
-    { id: 'neu2', from: 'stud-p2-neu', to: 'bus-2', color: PHASE[2], width: 3.6, phase: 2, route: routes.motorToCommonGround2, plug: 'banana' },
-
-    // Neutral 3: Motor Upper-Left 3 -> Common Ground 3 (via left bypass)
-    { id: 'neu3', from: 'stud-p3-neu', to: 'bus-3', color: PHASE[3], width: 3.6, phase: 3, route: routes.motorToCommonGround3, plug: 'banana' },
-
-    // Ground: CRO GND -> Common Ground G (vertical drop)
-    { id: 'ground', from: 'anchor-gnd', to: 'bus-g', color: EARTH, width: 3.4, phase: 1, route: routes.verticalDrop, plug: 'bnc' },
-
-    // Direct mode retains each load's cable route as one uninterrupted conductor.
-    { id: 'direct1', from: 'stud-p1-live', to: 'anchor-ch1', color: PHASE[1], width: 4.2, phase: 1, plug: 'banana', directOnly: true, directRoute: 1 },
-    { id: 'direct2', from: 'stud-p2-live', to: 'anchor-ch2', color: PHASE[2], width: 4.2, phase: 2, plug: 'banana', directOnly: true, directRoute: 2 },
-    { id: 'direct3', from: 'stud-p3-live', to: 'anchor-ch3', color: PHASE[3], width: 4.2, phase: 3, plug: 'banana', directOnly: true, directRoute: 3 }
-  ];
+  const WIRES = [];
+  [1, 2, 3].forEach((k) => {
+    const lead = { color: PHASE[k], width: 4.2, phase: k, plug: 'banana', hideInDirect: true };
+    WIRES.push(
+      Object.assign({ id: 'live' + k, from: 'stud-p' + k + '-live', to: 'lamp' + k + '-L', route: liveRoute[k] }, lead),
+      Object.assign({ id: 'probe' + k, from: 'lamp' + k + '-L', to: 'anchor-ch' + k, route: probeRoute(k), hidePlugA: true, junction: true }, lead),
+      Object.assign({ id: 'return' + k, from: 'lamp' + k + '-R', to: 'bus-n', route: returnRoute }, lead, { color: NEUTRAL, width: 3.6, hidePlugB: true }),
+      { id: 'direct' + k, from: 'stud-p' + k + '-live', to: 'anchor-ch' + k, color: PHASE[k], width: 4.2, phase: k, plug: 'banana', directOnly: true, directRoute: k }
+    );
+  });
+  WIRES.push(
+    { id: 'star2', from: 'stud-p2-neu', to: 'stud-p1-neu', color: NEUTRAL, width: 3.6, phase: 2, route: starLink, plug: 'banana' },
+    { id: 'star3', from: 'stud-p3-neu', to: 'stud-p1-neu', color: NEUTRAL, width: 3.6, phase: 3, route: starLink, plug: 'banana' },
+    { id: 'neutral', from: 'stud-p1-neu', to: 'bus-n', color: NEUTRAL, width: 3.6, phase: 1, route: neutralLead, plug: 'banana', hidePlugB: true },
+    { id: 'ground', from: 'anchor-gnd', to: 'bus-n', color: EARTH, width: 3.4, phase: 1, route: groundDrop, plug: 'bnc', hidePlugB: true, junction: true, dotAtEnd: true }
+  );
 
   /* ---- build DOM once ---- */
   function el(name, attrs, parent) {
@@ -190,7 +93,8 @@
     w.body = el('path', { class: 'wire-body', stroke: w.color, 'stroke-width': w.width }, w.g);
     w.sheen = el('path', { class: 'wire-sheen', 'stroke-width': Math.max(1, w.width * 0.28) }, w.g);
     w.plugA = buildPlug(plugLayer, w.plug, w.color);
-    w.plugB = buildPlug(plugLayer, w.id === 'ground' ? 'banana' : 'banana', w.color);
+    w.plugB = buildPlug(plugLayer, 'banana', w.color);
+    if (w.junction) w.dot = el('circle', { r: 5, fill: w.color, stroke: '#fff', 'stroke-width': 1.4 }, plugLayer);
   });
 
   /* ---- geometry helpers ---- */
@@ -248,6 +152,7 @@
     const dc = !!(window.ACGeneratorRuntime && window.ACGeneratorRuntime.PHYSICS.directConnect);
 
     WIRES.forEach((w) => {
+      if (w.dot) w.dot.style.display = 'none';
       let fromId = w.from, toId = w.to;
       let routeFn = w.route;
 
@@ -270,21 +175,23 @@
       w.plugA.style.display = (w.hidePlugA || (dc && w.hidePlugAInDirect)) ? 'none' : '';
       w.plugB.style.display = (w.hidePlugB || (dc && w.hidePlugBInDirect)) ? 'none' : '';
       let pts;
-      if (w.directRoute) {
-        const lampLeft = terminal('lamp' + w.directRoute + '-L', inv);
-        const lampRight = terminal('lamp' + w.directRoute + '-R', inv);
-        if (!lampLeft || !lampRight) {
+      const k = w.phase, isProbe = w.directRoute || w.id === 'probe' + k;
+      if (isProbe) {
+        const lamp = terminal('lamp' + k + '-L', inv), stud = terminal('stud-p' + k + '-live', inv);
+        if (!lamp || !stud) {
           w.g.style.display = 'none';
           w.plugA.style.display = 'none';
           w.plugB.style.display = 'none';
           return;
         }
-        const intoLoad = routes['motorToLamp' + w.directRoute](a, lampLeft);
-        const outOfLoad = routes.lampToCro(lampRight, b);
-        pts = clean(intoLoad.slice(0, -1).concat([lampLeft, lampRight], outOfLoad.slice(1)));
+        const live = liveRoute[k](stud, lamp);
+        const probe = k === 1 ? probeRoute(k)(lamp, b) : cornerProbe(live[live.length - 3], b);
+        // direct connect has no lamp: the live lead runs on into the probe
+        pts = clean(w.directRoute ? live.slice(0, k === 1 ? -2 : -3).concat(k === 1 ? probe.slice(1) : probe) : probe);
       } else {
         pts = clean(routeFn(a, b));
       }
+      if (w.dot) { const p = pts[w.dotAtEnd ? pts.length - 1 : 0]; w.dot.style.display = ''; w.dot.setAttribute('cx', p.x); w.dot.setAttribute('cy', p.y); }
       const d = rounded(pts, RADIUS);
       w.halo.setAttribute('d', d);
       w.body.setAttribute('d', d);

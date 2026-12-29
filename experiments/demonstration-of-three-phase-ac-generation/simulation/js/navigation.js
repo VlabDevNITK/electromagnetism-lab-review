@@ -11,7 +11,7 @@
   let tex = (s) => s;
 
   const previews = {
-    diagram: () => '<div class="dash-diagram-bg"><img class="dash-diagram-img" src="images/Star_connection.webp" alt="Star connection diagram" draggable="false"></div>',
+    diagram: () => '<div class="dash-diagram-bg"><img class="dash-diagram-img" src="images/Star_connection.svg" alt="Star connection diagram" draggable="false"></div>',
     formula: () => '<div class="dash-formula-bg"><div class="dash-formula-primary" id="dashFormulaEq"></div></div>',
     simulation: () => '<div class="dash-sim-bg"><svg id="dashGenerator" class="dash-sim-svg" viewBox="0 65 400 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"></svg></div>',
     observation: () => (
@@ -76,7 +76,7 @@
   function tick(now) {
     if (!document.body.classList.contains('dashboard-active')) return;
     const th = (runtime.theta * 180) / Math.PI;
-    if (previewRotor) previewRotor.setAttribute('transform', 'translate(200 260) rotate(' + (-30 + th).toFixed(2) + ') scale(52)');
+    if (previewRotor) previewRotor.setAttribute('transform', 'translate(200 260) rotate(' + (180 - th).toFixed(2) + ') scale(52)');
     const t = runtime.theta;
     const cv = document.getElementById('dashGraph');
     if (cv) {
@@ -88,7 +88,7 @@
       for (let i = 1; i < 4; i += 1) { g.beginPath(); g.moveTo(0, (r.height * i) / 4); g.lineTo(r.width, (r.height * i) / 4); g.stroke(); }
       [0, 1, 2].forEach((k) => {
         g.beginPath(); g.strokeStyle = COL[k]; g.lineWidth = 2.4;
-        for (let x = 0; x <= r.width; x += 3) { const y = r.height / 2 - (r.height * 0.3) * Math.sin((x / r.width) * 4 * Math.PI + [0, -2.094, 2.094][k] - t); if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+        for (let x = 0; x <= r.width; x += 3) { const y = r.height / 2 - (r.height * 0.3) * Math.sin((x / r.width) * 4 * Math.PI + [0, 2.094, 4.189][k] - t); if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
         g.stroke();
       });
     }
@@ -126,13 +126,28 @@
   if (!overlay || !list || !content) return;
 
   const TOPICS = {
+    procedure: { menu: 'Procedure', title: 'Simulation procedure', subtitle: 'Follow these steps in order', steps: [["Open the simulation","The magnet is at the centre with the coils placed around it. It rotates about an axis perpendicular to its dipole axis."],["Connections","Each lamp is connected across its own coil. CH1, CH2 and CH3 of the CRO measure the voltage across the lamps."],["Start","Click <strong>Rotate</strong>."],["Speed","Set the <strong>Rotor speed</strong> and keep it constant. Lower <strong>Simulation speed</strong> to watch the changes in slow motion."],["Waveforms","Observe the sinusoidal waveforms. Use <strong>Time / div</strong> and <strong>Volts / div</strong>, or <strong>Auto-scale CRO</strong>."],["Compare phases","Switch <strong>Phase configuration</strong> between 1, 2 and 3 and compare the lamps and the Phase comparison card."],["Readings","Open <strong>Observation</strong> to read V<sub>max</sub>, V<sub>pp</sub>, V<sub>rms</sub> and frequency for each channel."],["Phase shift","Verify the 120° shift and the cyclic order of the peaks in 3-phase mode."],["Open circuit","Tick <strong>Direct connect (remove bulbs)</strong> to see the voltage without load."]], tip: 'Click <strong>Stop</strong> and the lamps go out: a stationary magnet induces no EMF.' },
+    compare: {
+      menu: 'Phase comparison lamps',
+      title: 'Total Light and Neutral Wire Lamps',
+      subtitle: 'The two indicator lamps in the Phase comparison card',
+      steps: [
+        ['Total light of all lamps', 'This adds the light of every lamp in use at each instant. It is an indicator, not a fourth lamp in the circuit.'],
+        ['Total light: 1, 2 and 3 phases', '<strong>1-phase:</strong> one lamp, so it is dim, and its power falls to zero twice in every cycle (flicker). <strong>2-phase:</strong> brighter and steady, because one lamp is at its peak when the other is at zero. <strong>3-phase:</strong> brightest and steady.'],
+        ['Lamp in neutral wire', 'This shows what a lamp would do if it were placed in the common return wire. That wire carries the sum of the phase currents, $i_N = i_1 + i_2 + i_3$.'],
+        ['Neutral: 1-phase', 'The neutral carries the whole lamp current, $I_N = I$, so this lamp glows like the phase lamp.'],
+        ['Neutral: 2-phase', 'The two currents are 90° apart, so $I_N = \\sqrt{2}\\,I \\approx 1.41\\,I$. This lamp glows brighter than a phase lamp.'],
+        ['Neutral: 3-phase', 'The three currents are 120° apart and add to zero at every instant, $I_N = 0$. The lamp stays dark, so a balanced load needs no neutral current.']
+      ],
+      tip: 'Press <strong>Rotate</strong> and switch between 1, 2 and 3 phases. Lower the rotor speed to see the flicker clearly. With Direct connect ticked, both indicators stay dark.'
+    },
     generator: {
       menu: 'How the generator works',
       title: 'How the Three-Phase Generator Works',
       subtitle: 'A magnet rotating inside three fixed coils, and the star connection',
       steps: [
         ['Rotating magnet', 'The rotor is a magnet that spins at the chosen <strong>speed (RPM)</strong>. Its field sweeps past three fixed stator coils placed <strong>120° apart</strong>, and each coil produces a sinusoidal EMF, $e = NAB\\omega\\sin\\omega t$.'],
-        ['Star (wye) connection', 'One end of each winding (<strong>U2, V2, W2</strong>) is joined at the <strong>neutral strip</strong>. The other ends (<strong>U1, V1, W1</strong>) feed the three lamps.'],
+        ['Star (wye) connection', 'One end of each winding (<strong>U2, V2, W2</strong>) is joined at the <strong>neutral point</strong>. The other ends (<strong>U1, V1, W1</strong>) feed the three lamps.'],
         ['Line and phase voltage', 'Voltage across one lamp is the <strong>phase voltage</strong>. Between two live wires the <strong>line voltage</strong> is $\\sqrt{3}$ times larger.'],
         ['Heating lamps', 'Each lamp is a resistor whose resistance rises as the filament heats, so current and brightness settle after a moment.']
       ],
@@ -145,8 +160,8 @@
       steps: [
         ['Change the generator', 'Use the <strong>sliders or the number boxes</strong> in <em>Generator controls</em> to set speed, flux density, coil turns and lamp resistance. Both always stay in sync.'],
         ['Choose 1, 2 or 3 phases', 'Use the <strong>Phase configuration</strong> buttons to run one, two or three windings; the lamps and scope channels follow.'],
-        ['Move the apparatus', '<strong>Drag</strong> the generator, any lamp, the busbar or the oscilloscope body. The leads re-route automatically and stay attached to their terminals. Drag empty space to pan; scroll or pinch to zoom; <strong>Reset layout</strong> restores everything.'],
-        ['Pause and reset', '<strong>Pause</strong> freezes the generator and the scope trace. <strong>Reset</strong> restores all default values.']
+        ['Move the apparatus', '<strong>Drag</strong> the generator, any lamp, the neutral junction or the oscilloscope body. The leads re-route automatically and stay attached to their terminals. Drag empty space to pan; scroll or pinch to zoom; <strong>Reset layout</strong> restores everything.'],
+        ['Pause and reset', '<strong>Rotate</strong> starts the magnet and <strong>Stop</strong> brings it to rest (no EMF, so the lamps go out). Use <strong>Run / Stop</strong> under CRO controls to freeze the trace. <strong>Reset</strong> restores all default values.']
       ],
       tip: 'Dragging the oscilloscope works only on its grey body — its buttons, knobs and screen keep their normal behaviour.'
     },

@@ -30,6 +30,11 @@ function applyPreset(name, setMode, setParameter, model, syncCallback) {
   }
 }
 import { initHelp } from './help.js';
+
+// Information panels are always expanded: clicking or keying a heading does not collapse them.
+document.addEventListener('click', (event) => {
+  if (event.target.closest('details > summary')) event.preventDefault();
+});
 import { initFormulaModule } from './formula.js';
 import { initDashboard } from './dashboard.js';
 
@@ -334,6 +339,7 @@ if (fieldToggle) {
 
 const currentToggle = $('#inducedCurrentToggle');
 if (currentToggle) {
+  document.getElementById('coilClosedToggle')?.addEventListener('change', (event) => model.setCoilClosed(event.target.checked));
   currentToggle.addEventListener('change', (event) => model.setDisplay('current', event.target.checked));
 }
 

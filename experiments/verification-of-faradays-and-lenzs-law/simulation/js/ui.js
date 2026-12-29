@@ -137,12 +137,13 @@ export function updateContextualSidebar(name, model) {
     const wasOpen = existingDetails ? existingDetails.open : true;
 
     infoContainer.innerHTML = `
-      <details ${wasOpen ? 'open' : ''} class="sidebar-details" style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; background: #ffffff;">
+      <details open class="sidebar-details" style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; background: #ffffff;">
         <summary style="font-weight: 700; color: #168983; cursor: pointer; user-select: none; list-style: none; display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem;">
           <span>Step-by-Step Calculation</span>
           <span class="toggle-icon" style="font-size: 0.75rem; transition: transform 0.2s; color: #168983;">▲</span>
         </summary>
         <div class="sidebar-card-content" style="padding-top: 10px; font-size: 0.88em; line-height: 1.5;">
+          <p style="margin: 0 0 10px;">Worked example using the values you type. It is an average emf for a flux rising from 0 to BA in time Δt, so it will not match the simulation readings.</p>
           <div style="margin-bottom: 10px; background: #f8fafc; padding: 8px; border-radius: 6px; border-left: 3px solid #168983;">
             <strong style="color: #168983;">Step 1: Magnetic Flux (Φ)</strong><br>
             <span style="font-family: monospace; color: #555;">Φ = B × A</span><br>

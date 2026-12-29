@@ -64,7 +64,7 @@
   const W = 800;
   const H = 480;
 
-  const VOLTS_TABLE = [0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0];
+  const VOLTS_TABLE = [0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0, 500.0];
   const TIME_TABLE = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5];
 
   let sweepAnchor = 0;
@@ -161,7 +161,7 @@
   function modelSample(key, t) {
     const offsets = runtime.phaseOffsets ? runtime.phaseOffsets(PHYSICS.phaseMode) : [0, 0, 0];
     const ch = Number(String(key).replace('ch', '')) || 1;
-    if (ch > PHYSICS.phaseMode) return 0;
+    if (ch > PHYSICS.phaseMode || !PHYSICS.running) return 0;
     const E0 = PHYSICS.turns * coilArea() * PHYSICS.B * omega();
     const Rbulb = runtime.lampR ? runtime.lampR() : PHYSICS.R_cold;
     const amp = PHYSICS.switchOn && !PHYSICS.directConnect ? E0 * Rbulb / (PHYSICS.R_internal + Rbulb) : E0;
@@ -604,7 +604,7 @@
     const A = coilArea();
     const w = omega();
     const E0 = PHYSICS.turns * A * PHYSICS.B * w;
-    const peakV = Math.max(0.2, E0 * 1.3);
+    const peakV = Math.max(0.2, E0 * 1.05);
 
     // Pick voltsDiv such that peak spans ~2-3 vertical divisions (of 4)
     let bestVd = 5;
@@ -939,8 +939,8 @@
 
     if (mP) mP.textContent = formatSeconds(T);
     if (mF) mF.textContent = f.toFixed(2) + 'Hz';
-    if (mR) mR.textContent = formatSeconds(T / 4);
-    if (mFall) mFall.textContent = formatSeconds(T / 4);
+    if (mR) mR.textContent = formatSeconds(T * Math.asin(0.8) / Math.PI);   // 10 % to 90 % of a sine
+    if (mFall) mFall.textContent = formatSeconds(T * Math.asin(0.8) / Math.PI);
     if (mPW) mPW.textContent = formatSeconds(T / 2);
     if (mNW) mNW.textContent = formatSeconds(T / 2);
 

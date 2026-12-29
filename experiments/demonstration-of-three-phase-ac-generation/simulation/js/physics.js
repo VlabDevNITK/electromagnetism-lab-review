@@ -14,13 +14,13 @@
     coilWidth: 0.18, coilHeight: 0.24,
     R_internal: 1.5, R_cold: 3.0, R_hot: 24.0,
     P_rated: 6.0, thermalTau: 0.15,
-    switchOn: true, phaseMode: 3,
+    switchOn: true, phaseMode: 3, timeScale: 1,
     directConnect: false          // true = remove bulbs, show open-circuit EMF
   };
 
   const runtime = window.ACGeneratorRuntime = {
     DEFAULTS,
-    PHYSICS: Object.assign({}, DEFAULTS, { simTime: 0, tempNorm: 0, running: true }),
+    PHYSICS: Object.assign({}, DEFAULTS, { simTime: 0, tempNorm: 0, running: false }),
     state: { E: 0, E0: 0, V: 0, I: 0, P: 0, instE: 0, instI: 0, instV: 0, _msI: 0, _msV: 0, R_live: 0, amp: 0,
              instP: [0, 0, 0], totalInstP: 0 },   // per-phase instantaneous power + sum
     sampleBuffer: [],
@@ -46,12 +46,13 @@
   /* phase angle offsets of channels 1..3 for the current phase configuration */
   function phaseOffsets(mode) {
     if (mode === 2) return [0, Math.PI / 2, 0];
-    if (mode >= 3) return [0, -2 * Math.PI / 3, 2 * Math.PI / 3];
+    if (mode >= 3) return [0, 2 * Math.PI / 3, 4 * Math.PI / 3];
     return [0, 0, 0];
   }
 
   function step(dt) {
-    if (!P.running) return;
+    dt *= P.timeScale;          // slow motion: physics unchanged, only the playback rate
+    if (!P.running) { idle(dt); return; }
     const w = omega();
     const th0 = runtime.theta;
     runtime.theta = th0 + w * dt;
@@ -121,6 +122,15 @@
     if (drop) buffer.splice(0, drop);
   }
 
+  /* Rotor at rest: no changing flux, so no EMF or current, and the filaments cool. */
+  function idle(dt) {
+    P.simTime += dt;
+    P.tempNorm = Math.max(0, P.tempNorm - P.tempNorm * Math.min(1, dt / (P.thermalTau * 4)));
+    Object.assign(S, { instE: 0, instI: 0, instV: 0, E: 0, E0: 0, V: 0, I: 0, P: 0, amp: 0, totalInstP: 0, instP: [0, 0, 0] });
+    buffer.push({ t: P.simTime, ch1: 0, ch2: 0, ch3: 0 });
+    while (buffer.length && buffer[0].t < P.simTime - 8) buffer.shift();
+  }
+
   function setPhaseMode(mode) {
     P.phaseMode = Math.max(1, Math.min(3, Number(mode) || 1));
     if (window.ACGeneratorCRO) window.ACGeneratorCRO.syncChannelState();
@@ -134,7 +144,7 @@
   }
 
   function reset() {
-    Object.assign(P, DEFAULTS, { simTime: 0, tempNorm: 0, running: true });
+    Object.assign(P, DEFAULTS, { simTime: 0, tempNorm: 0, running: false });
     runtime.theta = 0;
     S._msI = 0; S._msV = 0;
     buffer.length = 0;

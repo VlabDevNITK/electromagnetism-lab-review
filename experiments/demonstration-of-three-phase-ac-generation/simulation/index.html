@@ -5,8 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Virtual Lab: AC Three Phase Generator (star connection) with a three-channel oscilloscope" />
-  <title>AC Three Phase Generator | SOLVE Virtual Lab</title>
+    content="Virtual Lab: Demonstration of Three-phase AC Generation with a three-channel oscilloscope" />
+  <title>Demonstration of Three-phase AC Generation | SOLVE Virtual Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -20,6 +20,7 @@
   <script defer src="js/wiring.js"></script>
   <script defer src="js/apparatus.js"></script>
   <script defer src="js/ui.js"></script>
+  <script defer src="js/compare.js"></script>
   <script defer src="js/navigation.js"></script>
   <script defer src="js/app.js"></script>
   <link rel="stylesheet" href="css/base.css" />
@@ -34,7 +35,7 @@
   <header class="app-header">
     <div class="app-header__inner">
       <div class="logo-div"><img id="labLogo" class="logo" src="images/nitk.webp" alt="NITK logo" /></div>
-      <h1 id="labTitle">AC Three Phase Generator</h1>
+      <h1 id="labTitle">Demonstration of Three-phase AC Generation</h1>
     </div>
   </header>
 
@@ -60,8 +61,8 @@
         </div>
 
         <div class="simulation-toolbar">
-          <div class="status-chip"><span id="statusDot" class="status-dot running"></span><span
-              id="experimentStatus">Generator running</span></div>
+          <div class="status-chip"><span id="statusDot" class="status-dot paused"></span><span
+              id="experimentStatus">Press Rotate to start</span></div>
         </div>
 
         <div class="lab-stage">
@@ -345,34 +346,34 @@
                           </g>
                         </g>
 
-                        <!-- Phase 2: Upper-Right (2 Live) & Lower-Left (2 Neutral) -->
+                        <!-- Phase 2: Lower-Right (2 Live) & Upper-Left (2 Neutral) -->
                         <g class="ph-terminals" data-phase="2">
-                          <line x1="323" y1="189" x2="349" y2="174" stroke="#0284c7" stroke-width="3.6" stroke-linecap="round" />
-                          <g class="terminal-badge" transform="translate(349 174)">
+                          <line x1="323" y1="331" x2="349" y2="346" stroke="#0284c7" stroke-width="3.6" stroke-linecap="round" />
+                          <g class="terminal-badge" transform="translate(349 346)">
                             <circle class="badge-bg" r="12" />
                             <text>2</text>
                             <circle class="stud" id="stud-p2-live" data-anchor="stud-p2-live" r="5" fill="#0284c7" fill-opacity="0.3" stroke="#0284c7" stroke-width="1.2" />
                           </g>
 
-                          <line x1="77" y1="331" x2="51" y2="346" stroke="#0284c7" stroke-width="3.6" stroke-linecap="round" />
-                          <g class="terminal-badge" transform="translate(51 346)">
+                          <line x1="77" y1="189" x2="51" y2="174" stroke="#0284c7" stroke-width="3.6" stroke-linecap="round" />
+                          <g class="terminal-badge" transform="translate(51 174)">
                             <circle class="badge-bg" r="12" />
                             <text>2</text>
                             <circle class="stud" id="stud-p2-neu" data-anchor="stud-p2-neu" r="5" fill="#334155" fill-opacity="0.3" stroke="#334155" stroke-width="1.2" />
                           </g>
                         </g>
 
-                        <!-- Phase 3: Lower-Right (3 Live) & Upper-Left (3 Neutral) -->
+                        <!-- Phase 3: Lower-Left (3 Live) & Upper-Right (3 Neutral) -->
                         <g class="ph-terminals" data-phase="3">
-                          <line x1="323" y1="331" x2="349" y2="346" stroke="#9333ea" stroke-width="3.6" stroke-linecap="round" />
-                          <g class="terminal-badge" transform="translate(349 346)">
+                          <line x1="77" y1="331" x2="51" y2="346" stroke="#9333ea" stroke-width="3.6" stroke-linecap="round" />
+                          <g class="terminal-badge" transform="translate(51 346)">
                             <circle class="badge-bg" r="12" />
                             <text>3</text>
                             <circle class="stud" id="stud-p3-live" data-anchor="stud-p3-live" r="5" fill="#9333ea" fill-opacity="0.3" stroke="#9333ea" stroke-width="1.2" />
                           </g>
 
-                          <line x1="77" y1="189" x2="51" y2="174" stroke="#9333ea" stroke-width="3.6" stroke-linecap="round" />
-                          <g class="terminal-badge" transform="translate(51 174)">
+                          <line x1="323" y1="189" x2="349" y2="174" stroke="#9333ea" stroke-width="3.6" stroke-linecap="round" />
+                          <g class="terminal-badge" transform="translate(349 174)">
                             <circle class="badge-bg" r="12" />
                             <text>3</text>
                             <circle class="stud" id="stud-p3-neu" data-anchor="stud-p3-neu" r="5" fill="#334155" fill-opacity="0.3" stroke="#334155" stroke-width="1.2" />
@@ -380,7 +381,7 @@
                         </g>
                         <!-- LAYER 9: CYLINDRICAL ROTOR & SHAFT ASSEMBLY (Motor Area - Centered at 200, 260) -->
                         <g id="motor-rotor" data-origin-x="200" data-origin-y="260" transform="translate(0 0)">
-                          <use id="rotorUse" href="#rotor" transform="translate(200 260) rotate(-30) scale(52)" />
+                          <use id="rotorUse" href="#rotor" transform="translate(200 260) rotate(180) scale(52)" />
                         </g>
 
                         <g id="motor-shaft" data-origin-x="200" data-origin-y="260"
@@ -399,8 +400,8 @@
                       </g>
 
                       <!-- LAMP 1 (PHASE 1) -->
-                      <g id="lamp1" class="apparatus lamp" data-apparatus="lamp1" data-phase="" data-base="450,320"
-                        transform="translate(450 320)">
+                      <g id="lamp1" class="apparatus lamp" data-apparatus="lamp1" data-phase="" data-base="490,142"
+                        transform="translate(490 142)">
                         <rect x="-45" y="-95" width="90" height="115" fill="transparent" />
                         <circle class="lamp-halo" cx="0" cy="-45" r="52" fill="url(#lampHalo)" opacity="0" />
                         <path d="M-10,-22 C-10,-30 -24,-35 -24,-50 A24,24 0 0 1 24,-50 C24,-35 10,-30 10,-22 Z"
@@ -425,8 +426,8 @@
                           stroke="#64748b" stroke-width="1" />
                         <rect x="-15" y="-5" width="30" height="20" rx="3.5" fill="url(#socketGrad)" stroke="#1e293b"
                           stroke-width="1.2" />
-                        <!-- Through-contact wire in lamp base -->
-                        <line x1="-26" y1="8" x2="26" y2="8" stroke="#ea580c" stroke-width="3" stroke-linecap="round" />
+                        <!-- Two insulated contacts: current must pass through the filament -->
+                        <path d="M-26,8 H-7 V-5 M26,8 H7 V-5" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                         <circle class="post" id="lamp1-L" data-anchor="lamp1-L" cx="-26" cy="8" r="5" fill="#fde68a"
                           stroke="#ea580c" stroke-width="1.5" />
                         <circle class="post" id="lamp1-R" data-anchor="lamp1-R" cx="26" cy="8" r="5" fill="#fde68a"
@@ -436,8 +437,8 @@
                       </g>
 
                       <!-- LAMP 2 (PHASE 2) -->
-                      <g id="lamp2" class="apparatus lamp" data-apparatus="lamp2" data-phase="2" data-base="550,400"
-                        transform="translate(550 400)">
+                      <g id="lamp2" class="apparatus lamp" data-apparatus="lamp2" data-phase="2" data-base="490,292"
+                        transform="translate(490 292)">
                         <rect x="-45" y="-95" width="90" height="115" fill="transparent" />
                         <circle class="lamp-halo" cx="0" cy="-45" r="52" fill="url(#lampHalo)" opacity="0" />
                         <path d="M-10,-22 C-10,-30 -24,-35 -24,-50 A24,24 0 0 1 24,-50 C24,-35 10,-30 10,-22 Z"
@@ -462,8 +463,8 @@
                           stroke="#64748b" stroke-width="1" />
                         <rect x="-15" y="-5" width="30" height="20" rx="3.5" fill="url(#socketGrad)" stroke="#1e293b"
                           stroke-width="1.2" />
-                        <!-- Through-contact wire in lamp base -->
-                        <line x1="-26" y1="8" x2="26" y2="8" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+                        <!-- Two insulated contacts: current must pass through the filament -->
+                        <path d="M-26,8 H-7 V-5 M26,8 H7 V-5" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                         <circle class="post" id="lamp2-L" data-anchor="lamp2-L" cx="-26" cy="8" r="5" fill="#fde68a"
                           stroke="#0284c7" stroke-width="1.5" />
                         <circle class="post" id="lamp2-R" data-anchor="lamp2-R" cx="26" cy="8" r="5" fill="#fde68a"
@@ -473,8 +474,8 @@
                       </g>
 
                       <!-- LAMP 3 (PHASE 3) -->
-                      <g id="lamp3" class="apparatus lamp" data-apparatus="lamp3" data-phase="3" data-base="650,480"
-                        transform="translate(650 480)">
+                      <g id="lamp3" class="apparatus lamp" data-apparatus="lamp3" data-phase="3" data-base="490,442"
+                        transform="translate(490 442)">
                         <rect x="-45" y="-95" width="90" height="115" fill="transparent" />
                         <circle class="lamp-halo" cx="0" cy="-45" r="52" fill="url(#lampHalo)" opacity="0" />
                         <path d="M-10,-22 C-10,-30 -24,-35 -24,-50 A24,24 0 0 1 24,-50 C24,-35 10,-30 10,-22 Z"
@@ -499,8 +500,8 @@
                           stroke="#64748b" stroke-width="1" />
                         <rect x="-15" y="-5" width="30" height="20" rx="3.5" fill="url(#socketGrad)" stroke="#1e293b"
                           stroke-width="1.2" />
-                        <!-- Through-contact wire in lamp base -->
-                        <line x1="-26" y1="8" x2="26" y2="8" stroke="#9333ea" stroke-width="3" stroke-linecap="round" />
+                        <!-- Two insulated contacts: current must pass through the filament -->
+                        <path d="M-26,8 H-7 V-5 M26,8 H7 V-5" fill="none" stroke="#9333ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                         <circle class="post" id="lamp3-L" data-anchor="lamp3-L" cx="-26" cy="8" r="5" fill="#fde68a"
                           stroke="#9333ea" stroke-width="1.5" />
                         <circle class="post" id="lamp3-R" data-anchor="lamp3-R" cx="26" cy="8" r="5" fill="#fde68a"
@@ -509,54 +510,14 @@
                           style="fill:#9333ea;font-size:9px;font-weight:bold;">LAMP 3</text>
                       </g>
 
-                      <!-- COMMON GROUND BOX (Star Neutral Bus & Ground Terminal) -->
+                      <!-- NEUTRAL JUNCTION: star neutral, lamp returns and CRO ground meet here -->
                       <g id="common-ground" class="apparatus" data-apparatus="common-ground" data-base="0,0"
                         transform="translate(0 0)">
-                        <rect x="700" y="520" width="270" height="125" rx="14" fill="#0f172a" opacity="0.13" transform="translate(0, 5)" />
-                        <rect x="700" y="520" width="270" height="125" rx="14" fill="url(#cgChassisGrad)" stroke="#94a3b8" stroke-width="1.6" />
-                        <rect x="707" y="527" width="256" height="111" rx="10" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.9" />
-                        <path d="M 715 557 H 955" stroke="#cbd5e1" stroke-width="1" />
-                        <circle cx="725" cy="541" r="4" fill="#16a34a" />
-                        <text x="737" y="546" fill="#1e293b" font-size="12.5" font-weight="800" letter-spacing=".3">COMMON GROUND</text>
-                        <text x="955" y="546" text-anchor="end" fill="#64748b" font-size="8" font-weight="800" letter-spacing=".2">STAR NEUTRAL BUS</text>
-
-                        <!-- Clear, instrument-style busbar linking phase returns to earth. -->
-                        <path d="M 730,580 L 780,580 L 780,620 L 730,620 M 780,600 L 925,600" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-                        
-                        <!-- Terminal 1 Badge & Post -->
-                        <g class="cg-term" data-phase="1" transform="translate(730 580)">
-                          <circle r="12" fill="#ffffff" stroke="#ea580c" stroke-width="1.8" />
-                          <text text-anchor="middle" dominant-baseline="central" fill="#ea580c" font-size="12" font-weight="900" font-family="Arial, sans-serif">1</text>
-                          <circle class="post" id="bus-1" data-anchor="bus-1" r="5" fill="#334155" fill-opacity="0.3" stroke="#334155" stroke-width="1" />
+                        <g stroke="#16a34a" stroke-width="2">
+                          <path d="M 550,590 V 608 M 540,608 H 560 M 544,613 H 556 M 548,618 H 552" />
                         </g>
-
-                        <!-- Terminal 2 Badge & Post -->
-                        <g class="cg-term" data-phase="2" transform="translate(730 600)">
-                          <circle r="12" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" />
-                          <text text-anchor="middle" dominant-baseline="central" fill="#0284c7" font-size="12" font-weight="900" font-family="Arial, sans-serif">2</text>
-                          <circle class="post" id="bus-2" data-anchor="bus-2" r="5" fill="#334155" fill-opacity="0.3" stroke="#334155" stroke-width="1" />
-                        </g>
-
-                        <!-- Terminal 3 Badge & Post -->
-                        <g class="cg-term" data-phase="3" transform="translate(730 620)">
-                          <circle r="12" fill="#ffffff" stroke="#9333ea" stroke-width="1.8" />
-                          <text text-anchor="middle" dominant-baseline="central" fill="#9333ea" font-size="12" font-weight="900" font-family="Arial, sans-serif">3</text>
-                          <circle class="post" id="bus-3" data-anchor="bus-3" r="5" fill="#334155" fill-opacity="0.3" stroke="#334155" stroke-width="1" />
-                        </g>
-
-                        <!-- Terminal G Badge & Post -->
-                        <g class="cg-term" transform="translate(925 600)">
-                          <circle r="12" fill="#ffffff" stroke="#16a34a" stroke-width="1.8" />
-                          <text text-anchor="middle" dominant-baseline="central" fill="#16a34a" font-size="12" font-weight="900" font-family="Arial, sans-serif">G</text>
-                          <circle class="post" id="bus-g" data-anchor="bus-g" r="5" fill="#16a34a" fill-opacity="0.3" stroke="#16a34a" stroke-width="1" />
-                        </g>
-                        <!-- Earth Ground Symbol under G -->
-                        <g transform="translate(925 616)" stroke="#16a34a" stroke-width="1.5">
-                          <line x1="0" y1="0" x2="0" y2="7" />
-                          <line x1="-8" y1="7" x2="8" y2="7" />
-                          <line x1="-5" y1="10" x2="5" y2="10" />
-                          <line x1="-2" y1="13" x2="2" y2="13" />
-                        </g>
+                        <circle id="bus-n" data-anchor="bus-n" cx="550" cy="590" r="6" fill="#334155" />
+                        <text x="550" y="636" text-anchor="middle" fill="#334155" font-size="13" font-weight="800">Neutral (earthed)</text>
                       </g>
                       <foreignObject id="cro-group" class="apparatus" data-apparatus="cro" data-base="590,6" x="0" y="0"
                         width="400" height="230" transform="translate(590 6)">
@@ -1110,7 +1071,7 @@
     <div id="helpPopover" class="faq-modal-container" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
       <header class="faq-modal-header">
         <div class="header-text">
-          <h2 id="helpTitle" class="faq-modal-title">AC Three Phase Generator &mdash; Procedure &amp; Operating Guide
+          <h2 id="helpTitle" class="faq-modal-title">Demonstration of Three-phase AC Generation &mdash; Procedure &amp; Operating Guide
           </h2>
           <p class="faq-modal-subtitle">Select a topic from the left sidebar to view detailed operating procedures</p>
         </div>

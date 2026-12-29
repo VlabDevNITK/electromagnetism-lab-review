@@ -147,7 +147,7 @@
     // The phase-2 terminal pair is part of the winding assembly.  Rotate it
     // to the true 90-degree axis in two-phase mode so wire anchors follow it.
     const phase2Terminals = svg.querySelector('#motor .ph-terminals[data-phase="2"]');
-    if (phase2Terminals) phase2Terminals.setAttribute('transform', mode === 2 ? 'rotate(30 200 260)' : '');
+    if (phase2Terminals) phase2Terminals.setAttribute('transform', mode === 2 ? 'rotate(-30 200 260)' : '');
     [2, 3].forEach((i) => { const l = document.getElementById('lamp' + i); if (l) l.style.display = i > mode ? 'none' : ''; });
     ['bus-2', 'bus-3'].forEach((id, k) => { const b = document.getElementById(id); if (b) b.style.display = (k + 2) > mode ? 'none' : ''; });
     const bypass = document.getElementById('left-bypass-route');
@@ -177,15 +177,19 @@
 
   function paint() {
     const th = (runtime.theta * 180) / Math.PI;
-    if (rotorUse) rotorUse.setAttribute('transform', 'translate(200 260) rotate(' + (-30 + th).toFixed(2) + ') scale(52)');
+    if (rotorUse) rotorUse.setAttribute('transform', 'translate(200 260) rotate(' + (180 - th).toFixed(2) + ') scale(52)');
     const meanHeat = P.switchOn ? Math.max(0, Math.min(1, P.tempNorm)) : 0;
     const electricalHz = P.rpm / 60;
-    const thermalGain = 1 / Math.sqrt(1 + Math.pow(4 * Math.PI * electricalHz * P.thermalTau, 2));
+    // A small lamp filament responds in about 30 ms. Power pulses at 2f, so the
+    // glow flickers (and lags) at low speed and looks steady at high speed.
+    const tau = 0.03, w2 = 4 * Math.PI * electricalHz;
+    const thermalGain = 1 / Math.sqrt(1 + Math.pow(w2 * tau, 2));
+    const lag = Math.atan(w2 * tau);
     const offsets = runtime.phaseOffsets ? runtime.phaseOffsets(P.phaseMode) : [0, 0, 0];
     lamps.forEach((l, index) => {
       // Lamp power is sin²(theta). A filament thermally filters that 2f ripple:
       // obvious at slow RPM, almost steady at normal operating speed.
-      const ripple = 1 - 0.72 * thermalGain * Math.cos(2 * (runtime.theta + (offsets[index] || 0)));
+      const ripple = 1 - thermalGain * Math.cos(2 * (runtime.theta + (offsets[index] || 0)) - lag);
       const t = Math.max(0, Math.min(1, meanHeat * ripple));
       const tt = Math.pow(t, 0.8);
       l.halo.setAttribute('opacity', (tt * 0.95).toFixed(3));

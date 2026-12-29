@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { DeviceDetector } from './utils.js';
 import { createFieldLines, updateFieldLines, setFieldVisibility, updatePoles } from './fieldLines.js';
-import { buildApparatus, setCoilTurns, buildVoltmeter, drawMeter } from './apparatus.js';
+import { buildApparatus, buildLoadCircuit, setCoilTurns, buildVoltmeter, drawMeter } from './apparatus.js';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const SAFE_ANGLE = 25 * Math.PI / 180;
@@ -52,6 +52,9 @@ export class InductionScene {
     this.pendulumMagnet = apparatus.pendulumMagnet;
     this.dropMagnet = apparatus.dropMagnet;
     this.currentArrows = apparatus.currentArrowsGroup;
+
+    this.loadCircuit = buildLoadCircuit(this.scene);
+    this.clickables.push(this.loadCircuit.hit);
 
     const voltmeter = buildVoltmeter(this.scene);
     this.meterGroup = voltmeter.meterGroup;
@@ -315,7 +318,9 @@ export class InductionScene {
           return;
         }
         const action = hit.object.userData.action;
-        if (action === 'POWER') {
+        if (action === 'LOAD') {
+          document.getElementById('coilClosedToggle')?.click();
+        } else if (action === 'POWER') {
           this.meterOn = !this.meterOn;
           this.updatePowerButtonVisuals();
           this.updateInfoOverlayText();
@@ -361,6 +366,10 @@ export class InductionScene {
       this.currentTheta = thetaRad;
     }
 
+    const closed = state.parameters.closed !== false;
+    this.loadCircuit.setClosed(closed);
+    this.loadCircuit.setCurrent(closed ? state.current || 0 : 0);
+
     this.frameGroup.visible = !isFreefall;
     this.pendulumMagnet.visible = !isFreefall;
     this.dropMagnet.visible = isFreefall;
@@ -390,7 +399,7 @@ export class InductionScene {
     const absCurrent = Math.abs(currentVal);
     const showCurrentUI = state.showCurrent !== undefined ? state.showCurrent : true;
 
-    this.currentArrows.visible = showCurrentUI;
+    this.currentArrows.visible = showCurrentUI && closed;
     const curve = this.coilGroup.userData.curve;
 
     if (showCurrentUI && curve) {

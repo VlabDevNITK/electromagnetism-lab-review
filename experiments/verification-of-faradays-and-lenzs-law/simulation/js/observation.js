@@ -77,8 +77,8 @@ export function getLabReferenceHTML() {
       <h3 style="margin-top:0; color:#168983; font-size: 1.05em; border-bottom: 2px solid #e0e0e0; padding-bottom: 6px;">Lab Reference</h3>
       <ul style="list-style: none; padding: 0; margin: 8px 0 16px 0;">
         <li style="margin-bottom: 6px;"><strong>Polarity Rule:</strong> Lenz's Law</li>
-        <li style="margin-bottom: 6px;"><strong>Diode Threshold:</strong> 0.7 V</li>
-        <li style="margin-bottom: 6px;"><strong>Peak Holding:</strong> Capacitor C</li>
+        <li style="margin-bottom: 6px;"><strong>Faraday’s Law:</strong> ε = −N dΦ/dt</li>
+        <li style="margin-bottom: 6px;"><strong>Load Resistance:</strong> 10 Ω (switchable)</li>
         <li style="margin-bottom: 6px;"><strong>Noise Threshold:</strong> &lt; 0.5 mV</li>
       </ul>
     </div>
@@ -91,7 +91,7 @@ export function getLabReferenceHTML() {
  */
 export function getSituationalObservationsHTML() {
   return `
-    <details class="situational-observations-accordion" style="background: #ffffff; border: 1px solid #dce7e6; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden; margin-top: 10px;" >
+    <details open class="situational-observations-accordion" style="background: #ffffff; border: 1px solid #dce7e6; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden; margin-top: 10px;" >
       <summary style="padding: 10px 12px; color: #168983; font-weight: bold; font-size: 0.95em; cursor: pointer !important; user-select: none; display: flex; justify-content: space-between; align-items: center; list-style: none; background: #f4f8f8;">
         <span>Situational Observations</span>
         <span style="font-size: 0.8em; color: #168983; display: inline-block;">▼</span>
@@ -109,22 +109,17 @@ export function getSituationalObservationsHTML() {
         </div>
 
         <div style="background: #ffffff; padding: 8px; border-radius: 6px; border-left: 3px solid #168983; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
-          <strong style="color: #168983; font-size: 0.9em;">3. Freefall Mode</strong>
-          <p style="margin: 4px 0 0 0; color: #405150; font-size: 0.85em;">The magnet falls vertically through the coil under gravity. Speed and induced EMF change continuously.</p>
-        </div>
-
-        <div style="background: #ffffff; padding: 8px; border-radius: 6px; border-left: 3px solid #168983; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
-          <strong style="color: #168983; font-size: 0.9em;">4. Turning Point (Slow Motion)</strong>
+          <strong style="color: #168983; font-size: 0.9em;">3. Turning Point (Slow Motion)</strong>
           <p style="margin: 4px 0 0 0; color: #405150; font-size: 0.85em;">Near turning points, the magnet slows down, so the rate of change of flux (dΦ/dt) and induced EMF approach zero.</p>
         </div>
 
         <div style="background: #ffffff; padding: 8px; border-radius: 6px; border-left: 3px solid #168983; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
-          <strong style="color: #168983; font-size: 0.9em;">5. Direction & Polarity</strong>
-          <p style="margin: 4px 0 0 0; color: #405150; font-size: 0.85em;">Positive/negative EMF indicates flux direction; reversing motion or magnet poles reverses induced voltage polarity (Lenz's Law).</p>
+          <strong style="color: #168983; font-size: 0.9em;">4. Direction & Polarity</strong>
+          <p style="margin: 4px 0 0 0; color: #405150; font-size: 0.85em;">The sign of the EMF shows the direction of the induced current; reversing motion or magnet poles reverses induced voltage polarity (Lenz's Law).</p>
         </div>
 
         <div style="background: #ffffff; padding: 8px; border-radius: 6px; border-left: 3px solid #168983; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
-          <strong style="color: #168983; font-size: 0.9em;">6. Experiment Complete</strong>
+          <strong style="color: #168983; font-size: 0.9em;">5. Experiment Complete</strong>
           <p style="margin: 4px 0 0 0; color: #405150; font-size: 0.85em;">Decreasing mechanical energy is dissipated as electrical energy through circuit resistance and mechanical pivot friction.</p>
         </div>
       </div>

@@ -1,0 +1,91 @@
+{
+  "version": 2,
+  "questions": [
+    {
+      "question": "What is the direction of the electric field between two oppositely charged parallel plates?",
+      "answers": {
+        "a": "From the negative plate to the positive plate",
+        "b": "From the positive plate to the negative plate",
+        "c": "Parallel to the surface of the plates",
+        "d": "It has no fixed direction"
+      },
+      "explanations": {
+        "a": "The field points away from positive charge, not towards it.",
+        "b": "The electric field points in the direction of the force on a positive test charge. Between the plates, a positive test charge is repelled by the positive plate and attracted by the negative plate, so the field is directed from the positive plate to the negative plate.",
+        "c": "At the surface of a conductor the field is perpendicular to it.",
+        "d": "In the gap the field has a definite direction."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which relation gives the uniform field between parallel plates?",
+      "answers": {
+        "a": "E = Vd",
+        "b": "E = d/V",
+        "c": "E = V/d",
+        "d": "E = V²/d"
+      },
+      "explanations": {
+        "a": "A larger separation weakens the field.",
+        "b": "The field increases with voltage.",
+        "c": "Between two large parallel plates the field is nearly uniform and is given by\n\tE = V/d,\nwhere V is the potential difference between the plates and d is the separation between them.",
+        "d": "The field is proportional to V, not to V²."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the unit of electric field?",
+      "answers": {
+        "a": "V/m, which is the same as N/C",
+        "b": "V·m",
+        "c": "C/m²",
+        "d": "J/C"
+      },
+      "explanations": {
+        "a": "Electric field is the force per unit charge and also the change in potential per unit distance,\n\tE = F/q = V/d,\nso its unit can be written as V/m or N/C.",
+        "b": "This is the unit of electric flux.",
+        "c": "This is the unit of surface charge density.",
+        "d": "This is the volt, the unit of potential."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the force on a charge q placed in a field E?",
+      "answers": {
+        "a": "F = E/q",
+        "b": "F = q/E",
+        "c": "F = qE²",
+        "d": "F = qE"
+      },
+      "explanations": {
+        "a": "The force increases with the charge.",
+        "b": "The force increases with the field.",
+        "c": "The force is proportional to E.",
+        "d": "The electric field is defined as the force per unit positive charge. Hence the force on a charge q placed in a field E is\n\tF = qE,\nwhere the force is along E for a positive charge and opposite to E for a negative charge."
+      },
+      "correctAnswer": "d",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Why are the plates mounted on acrylic stands?",
+      "answers": {
+        "a": "Acrylic is a good conductor",
+        "b": "Acrylic is an insulator, so the charge does not leak to the bench",
+        "c": "Acrylic increases the voltage",
+        "d": "Acrylic is magnetic"
+      },
+      "explanations": {
+        "a": "Acrylic is an insulator.",
+        "b": "The stands must hold the plates without providing a path for the charge. Acrylic is an insulator, so the charge stays on the plates and does not leak to the bench.",
+        "c": "The voltage is set by the supply.",
+        "d": "Acrylic is not magnetic, and magnetism plays no part here."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    }
+  ],
+  "layout": "manual"
+}

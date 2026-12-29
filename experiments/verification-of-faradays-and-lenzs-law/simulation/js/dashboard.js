@@ -402,7 +402,7 @@ function initObservationFluctuation() {
 
     // Update Results card readout dynamically
     if (resPeakEl) resPeakEl.textContent = `${sign}${emfVal} V`;
-    if (resCurrEl) resCurrEl.textContent = `${(Math.abs(emfVal) * 10).toFixed(1)} µA`; // 100 kΩ meter circuit
+    if (resCurrEl) resCurrEl.textContent = `${(Math.abs(emfVal) / 12 * 1000).toFixed(0)} mA`; // 10 Ω load + coil
 
     // Update Calculation card live values dynamically
     const fieldVal = (1 + 0.1 * Math.sin(step * 0.8)).toFixed(2);

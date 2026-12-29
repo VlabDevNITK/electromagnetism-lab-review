@@ -1,0 +1,1 @@
+Two identical flat metal plates mounted on insulating acrylic stands, a variable high-voltage DC supply (up to 30 kV) with a voltmeter, connecting leads, and a light gold foil hanging from an insulating rod.

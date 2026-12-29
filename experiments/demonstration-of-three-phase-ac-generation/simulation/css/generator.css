@@ -130,6 +130,14 @@
 .calc-mode button { padding: .5rem 1.3rem; border: 0; background: #fff; color: var(--clr-primary-ink); font-size: 1.25rem; font-weight: 800; }
 .calc-mode button + button { border-left: 1px solid var(--clr-primary); }
 .calc-mode button[aria-pressed="true"] { background: var(--clr-primary); color: #fff; }
+/* formulas may scroll sideways on narrow screens, never up and down */
+.calc-step-card .math { overflow-y: hidden; padding-block: .4rem; }
+.phase-compare { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; text-align: center; font-size: 1.15rem; font-weight: 800; color: #1e293b; }
+.phase-compare svg { width: 5.4rem; height: 6.6rem; display: block; margin: 0 auto; }
+.phase-facts { width: 100%; margin-top: .8rem; border-collapse: collapse; font-size: 1.15rem; }
+.phase-facts td { padding: .35rem .2rem; border-top: 1px solid #e2e8f0; }
+.phase-facts td:last-child { text-align: right; font-weight: 800; }
+.phase-note { margin-top: .7rem; font-size: 1.15rem; line-height: 1.45; }
 .calc-inputs-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.4rem; margin-bottom: 1rem; }
 .calc-inputs-head p { flex: 1 1 26rem; font-size: 1.3rem; }
 .calc-inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .9rem 1.2rem; }
@@ -139,3 +147,4 @@
 .calc-inputs [aria-invalid="true"] { border-color: #dc2626; background: #fef2f2; }
 .calc-error { padding: 1.4rem; color: #b91c1c; font-size: 1.35rem; font-weight: 700; }
 #calcSteps { flex: none; overflow: hidden; }
+@media (max-width: 768px) { .calc-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; } }

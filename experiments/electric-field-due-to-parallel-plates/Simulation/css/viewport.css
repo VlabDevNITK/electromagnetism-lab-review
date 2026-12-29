@@ -1,0 +1,74 @@
+/* viewport.css — 3D window, status line and the overlays on top of the scene */
+
+.simulation-toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 3.2rem;
+  padding: 0.4rem 1.2rem;
+  border-bottom: 1px solid #d9e5e5;
+}
+
+.status-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: #4b4d4d;
+  font-size: 1.4rem;
+  line-height: 1.35;
+}
+
+.status-dot {
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: #929292;
+}
+
+.status-dot.running { background: var(--clr-primary); box-shadow: 0 0 0 0.3rem #089b9333; }
+.status-dot.paused { background: #c48329; }
+
+.apparatus-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+}
+
+.three-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.three-viewport canvas,
+.dash-sim-bg canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+.viewport-fullscreen-btn {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 1px solid var(--clr-border);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  color: #168983;
+}
+
+.viewport-fullscreen-btn:hover { background: #168983; color: #fff; }
+
+.webgl-message {
+  padding: 4rem 2rem;
+  text-align: center;
+}

@@ -9,6 +9,8 @@ export function initHelp() {
   const procedureContent = $('#faqProcedureContent');
 
   const procedureData = {
+    load: { title: 'Why is a Load Used?', subtitle: 'The 10 Ω resistor and switch across the coil', steps: [{"title":"An emf alone does not damp the magnet","desc":"A changing flux induces an emf in the coil even when the circuit is open. A current flows only when the circuit is complete. A voltmeter has a very high resistance, so with the voltmeter alone almost no current flows."},{"title":"What the load does","desc":"The 10 Ω resistor completes the circuit across the coil, so the induced emf drives a current $I = \\varepsilon / (R_{coil} + 10\\,\\Omega)$."},{"title":"Lenz’s Law becomes visible","desc":"This current produces its own magnetic field, which opposes the motion of the magnet. The swing therefore dies away much faster."},{"title":"Where the energy goes","desc":"The mechanical energy of the frame is converted into electrical energy and then into heat, $P = I^2R$, in the coil and the load. The lamp on the load box glows while current flows."},{"title":"Compare for yourself","desc":"Release the frame with the switch closed, then reset, open the switch and release from the same angle. The emf is still induced, but the amplitude falls much more slowly, mainly because of the Damping Factor (friction and air)."}], tip: 'The readings show the induced emf of the coil. With the switch closed, part of it drops across the coil’s own resistance, so a voltmeter across the load would read less: $V = \\varepsilon \\times 10/(R_{coil}+10)$.' },
+    procedure: { title: 'Simulation Procedure', subtitle: 'Follow these steps in order', steps: [{"title":"Set up","desc":"Open the Simulation section. The semicircular frame with the magnet is mounted on the stand with the coil at its centre. Select <strong>Oscillate</strong> mode."},{"title":"Give it an angle","desc":"Set the <strong>Initial Angle</strong> under Variables. Set Coil Turns, Magnet Strength and Damping."},{"title":"Close the circuit","desc":"Keep the switch on the 10 Ω load closed (click it, or tick <strong>Coil circuit closed</strong>), then click <strong>Release</strong>."},{"title":"Observe","desc":"As the magnet moves towards the coil the flux increases and an emf is induced. As it moves away the emf reverses, giving an opposite peak."},{"title":"Record","desc":"Open <strong>Observation</strong> for the alternating peaks and <strong>Graph</strong> for emf and angle against time."},{"title":"Lenz’s Law","desc":"The induced current opposes the motion, so the amplitude falls. Open the switch and release again: the oscillations die out much more slowly."},{"title":"Faraday’s Law","desc":"Change one quantity at a time (angle, turns, magnet strength) and compare the peak emf."},{"title":"Direction","desc":"Click <strong>Reverse Poles</strong> and note that the sign of the emf reverses."},{"title":"Manual mode","desc":"Drag the frame slowly, then quickly. Faster motion gives a larger emf; a magnet at rest gives none."}], tip: 'The emf is zero when the magnet is exactly at the centre, and largest just on either side of it.' },
     voltmeter: {
       title: "How to Use the Voltmeter & Controls",
       subtitle: "Measuring induced Electromotive Force (EMF) and reading signal polarity",
@@ -27,7 +29,7 @@ export function initHelp() {
         },
         { 
           title: "Understanding Signal Polarity (+ / −)", 
-          desc: "<strong>Positive EMF (+)</strong> indicates current flowing in one direction as magnetic flux increases (e.g., magnet entering coil). <strong>Negative EMF (−)</strong> indicates current flowing in the opposite direction as flux decreases (e.g., magnet exiting coil), illustrating <strong>Lenz's Law</strong>." 
+          desc: "The sign of the EMF shows the direction of the induced current. It is opposite while the magnet approaches the coil (flux increasing) and while it leaves (flux decreasing), as <strong>Lenz's Law</strong> requires. Reversing the poles or the direction of motion flips the sign." 
         }
       ],
       tip: "A stationary magnet produces 0 V regardless of field strength because induced voltage strictly requires a changing magnetic flux ($\\frac{d\\Phi}{dt} \\neq 0$)."
@@ -46,7 +48,7 @@ export function initHelp() {
         },
         { 
           title: "Phase B: Verifying Lenz's Law & Direction", 
-          desc: "• <strong>Polarity Inversion:</strong> Run oscillation with default polarity ($+1$) and observe $+/-$ deflection sequence. Click <strong>Reverse Poles</strong> ($-1$) to confirm the signal direction flips.<br>• <strong>Electromagnetic Damping:</strong> Adjust damping coefficient to observe mechanical energy converting into electrical heat dissipated across circuit resistance." 
+          desc: "• <strong>Polarity Inversion:</strong> Run oscillation with default polarity ($+1$) and observe $+/-$ deflection sequence. Click <strong>Reverse Poles</strong> ($-1$) to confirm the signal direction flips.<br>• <strong>Electromagnetic Damping:</strong> Release with the coil circuit closed and then open to see the damping caused by the induced current. The Damping Factor represents only friction and air resistance." 
         },
         { 
           title: "Phase C: Manual Rate-of-Flux Exploration", 
@@ -84,7 +86,7 @@ export function initHelp() {
       steps: [
         { 
           title: "8 Primary Physical Parameters Tracked", 
-          desc: "The simulation continuously updates these parameters during motion:<br>• <strong>Time ($t$):</strong> Simulation elapsed time in seconds.<br>• <strong>Displacement ($\\theta$ or $y$):</strong> Angular position in degrees ($^\\circ$) for pendulum oscillation, or meters ($\\text{m}$) for freefall.<br>• <strong>Speed ($\\omega$ or $v$):</strong> Angular velocity ($\\text{rad/s}$) or drop speed ($\\text{m/s}$).<br>• <strong>Induced EMF ($\\mathcal{E}$):</strong> Instantaneous voltage generated across the coil.<br>• <strong>Magnetic Flux ($\\Phi$):</strong> Magnetic flux through the coil ($\\text{mWb}$).<br>• <strong>Field Intensity ($B$):</strong> Surface magnetic field strength ($\\text{mT}$).<br>• <strong>Induced Current ($I$):</strong> Generated current ($\\text{mA}$) based on circuit resistance $R$.<br>• <strong>Heat Energy ($E$):</strong> Dissipated energy ($E = \\int I^2 R \\, dt$)." 
+          desc: "The simulation continuously updates these parameters during motion:<br>• <strong>Time ($t$):</strong> Simulation elapsed time in seconds.<br>• <strong>Displacement ($\\theta$):</strong> Angular position in degrees ($^\\circ$).<br>• <strong>Speed ($\\omega$):</strong> Angular velocity ($\\text{rad/s}$).<br>• <strong>Induced EMF ($\\mathcal{E}$):</strong> Instantaneous voltage generated across the coil.<br>• <strong>Magnetic Flux ($\\Phi$):</strong> Magnetic flux through the coil ($\\text{mWb}$).<br>• <strong>Field Intensity ($B$):</strong> Surface magnetic field strength ($\\text{mT}$).<br>• <strong>Induced Current ($I$):</strong> Generated current ($\\text{mA}$) based on circuit resistance $R$.<br>• <strong>Heat Energy ($E$):</strong> Dissipated energy ($E = \\int I^2 R \\, dt$)." 
         },
         { 
           title: "Automatic Peak Detection & Data Logging", 
@@ -126,7 +128,7 @@ export function initHelp() {
     },
     calculation: {
       title: "How the Calculation Section Works",
-      subtitle: "Interactive step-by-step verification of Faraday's Law with adjustable parameters",
+      subtitle: "A separate worked example with your own values; it does not read the simulation",
       steps: [
         { 
           title: "Interactive Parameter Controls", 

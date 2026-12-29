@@ -12,6 +12,7 @@ export class InductionModel {
   static COPPER_RESISTIVITY = 1.724e-8;
   static WIRE_RADIUS = 0.000175;
   static METER_RESISTANCE = 100000;
+  static LOAD_RESISTANCE = 10;
 
   constructor() {
     this.parameters = {
@@ -21,6 +22,7 @@ export class InductionModel {
       damping: 0.02,
       speed: 1,
       polarity: 1,
+      closed: true,
       mode: 'oscillate'
     };
     this.initialState = { theta: (22 * Math.PI) / 180, omega: 0 };
@@ -102,6 +104,11 @@ export class InductionModel {
     this.updateElectromagnetism();
   }
 
+  setCoilClosed(closed) {
+    this.parameters.closed = !!closed;
+    this.updateElectromagnetism();
+  }
+
   setDisplay(name, enabled) {
     if (name === 'fields') this.showFields = enabled;
     if (name === 'current') this.showCurrent = enabled;
@@ -159,7 +166,8 @@ export class InductionModel {
     this.flux = this.fluxForOffset(offset);
     this.fluxGradientValue = this.fluxGradient(offset);
     this.emf = -this.parameters.turns * this.fluxGradientValue * velocity;
-    this.circuitResistance = this.coilResistance() + InductionModel.METER_RESISTANCE;
+    this.circuitResistance = this.coilResistance() +
+      (this.parameters.closed ? InductionModel.LOAD_RESISTANCE : InductionModel.METER_RESISTANCE);
     this.current = this.emf / this.circuitResistance;
     this.maxFieldMilliTesla = Math.max(this.maxFieldMilliTesla || 0, Math.abs(this.field) * 1000);
   }

@@ -424,3 +424,13 @@
   font-weight: 700 !important;
   white-space: nowrap !important;
 }
+
+/* panels are always expanded, so no collapse affordance */
+details > summary { pointer-events: none; cursor: default !important; list-style: none; }
+details > summary::after, details > summary::marker, details > summary::-webkit-details-marker { display: none !important; content: none !important; }
+details > summary .toggle-icon, .situational-observations-accordion > summary > span:nth-child(2) { display: none !important; }
+
+/* both cards are always open: each keeps its full height and the column scrolls */
+#controlsCard, #variablesCard { flex: 0 0 auto !important; max-height: none !important; overflow: visible !important; }
+#controlsCard .card-body, #variablesCard .card-body { max-height: none !important; overflow: visible !important; }
+*:has(> #controlsCard) { overflow-y: auto !important; }

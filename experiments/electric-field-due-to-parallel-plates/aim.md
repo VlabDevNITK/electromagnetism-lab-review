@@ -1,0 +1,1 @@
+To study the electric field between and outside two charged parallel plates by observing the force on a gold foil, and to verify the relation E = V/d.

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Interactive study of the electric field of two parallel plates using a charged gold foil." />
+  <title>Electric Field due to Parallel Plates | SOLVE Virtual Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="images/nitk.webp" />
+
+  <!-- KaTeX for equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/navigation.css" />
+  <link rel="stylesheet" href="css/viewport.css" />
+  <link rel="stylesheet" href="css/controls.css" />
+  <link rel="stylesheet" href="css/reference.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+
+<body class="dashboard-active">
+  <header class="title-div-container">
+    <div class="title-div">
+      <div class="logo-div"><img class="logo" src="images/nitk.webp" alt="NITK logo" /></div>
+      <h1>Electric Field due to Parallel Plates</h1>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Left navigation rail -->
+    <nav class="sidebar" aria-label="Experiment sections">
+      <ul class="tool-menu">
+        <li class="tool-list"><button class="tool-link icon-diagram workspace-link" data-workspace="diagram" type="button" aria-label="Diagram"></button><span>Diagram</span></li>
+        <li class="tool-list"><button class="tool-link icon-formula workspace-link" data-workspace="formula" type="button" aria-label="Formula"></button><span>Formula</span></li>
+        <li class="tool-list"><button class="tool-link icon-simulation workspace-link" data-workspace="simulation" type="button" aria-label="Simulation"></button><span>Simulation</span></li>
+        <li class="tool-list"><button class="tool-link icon-observation workspace-link" data-workspace="observation" type="button" aria-label="Observation"></button><span>Observation</span></li>
+        <li class="tool-list"><button class="tool-link icon-calculation workspace-link" data-workspace="calculation" type="button" aria-label="Calculation"></button><span>Calculation</span></li>
+        <li class="tool-list"><button class="tool-link icon-results workspace-link" data-workspace="results" type="button" aria-label="Results"></button><span>Results</span></li>
+      </ul>
+    </nav>
+
+    <main class="main">
+      <!-- Dashboard cards (first screen), filled by js/dashboard.js -->
+      <div id="dashboardView"></div>
+
+      <section id="simulation" class="simulation-card">
+        <div class="task-heading">
+          <h2 id="workspaceTitle" class="task-title">Simulation</h2>
+          <div class="heading-actions">
+            <button id="helpButton" class="heading-button help-button" type="button" aria-label="Open simulation help">?</button>
+            <button id="fullscreenButton" class="heading-button" type="button" aria-label="View website fullscreen" title="Fullscreen">⛶</button>
+            <button id="dashboardCloseBtn" type="button" aria-label="Back to Dashboard" title="Back to Dashboard"><span>✕</span> Close</button>
+          </div>
+        </div>
+
+        <div id="simulationToolbar" class="simulation-toolbar">
+          <div class="status-chip">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="experimentStatus" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="lab-stage">
+          <div id="workspaceViewport" class="workspace-viewport">
+
+            <div id="simulationWindow" class="apparatus-wrap" data-panel="simulation">
+              <div id="threeViewport" class="three-viewport" role="img"
+                aria-label="Three-dimensional parallel plates, supply with voltmeter, and a gold foil on an insulating rod"></div>
+              <button id="viewportFullscreenButton" class="viewport-fullscreen-btn" type="button" aria-label="Toggle viewport full mode" title="Full viewport mode">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" /></svg>
+              </button>
+            </div>
+
+            <section class="reference-panel" data-panel="diagram" hidden>
+              <div class="diagram-figure"><img src="images/Parallel-Plate Diagram.png" alt="Two parallel plates of area A, a distance d apart, joined to a supply of voltage V. Field lines run from the plate with charge +Q to the plate with charge −Q." /></div>
+              <p class="diagram-caption">Fig. 1: Two parallel plates of area A and separation d connected to a supply of voltage V. The field in the gap is directed from the positive plate to the negative plate.</p>
+            </section>
+
+            <section class="reference-panel" data-panel="formula" hidden>
+              <div class="formula-selector-card">
+                <label for="formulaSelect">Select Formula:</label>
+                <select id="formulaSelect" class="formula-dropdown"></select>
+              </div>
+              <div class="formula-usage-box"><span class="box-label">Usage &amp; Application</span><p id="formulaUsage"></p></div>
+              <div class="formula-display-grid">
+                <div class="formula-latex-box"><span class="box-label">Formula</span><div id="formulaLatex" class="latex-render"></div></div>
+                <div class="formula-variables-box"><span class="box-label">Variables &amp; Constants</span><ul id="formulaVariables" class="variables-list"></ul></div>
+              </div>
+            </section>
+
+            <section class="reference-panel" data-panel="observation" hidden>
+              <div class="observation-box"><span class="box-label">Observation</span><p id="observationText"></p></div>
+              <div class="table-actions">
+                <button id="recordReading" class="control-button primary" type="button">Record Reading</button>
+                <button id="clearReadings" class="control-button" type="button">Clear Table</button>
+              </div>
+              <div class="table-scroll">
+                <table class="readings-table">
+                  <thead>
+                    <tr><th>No.</th><th>Plates</th><th>V<br>(kV)</th><th>d<br>(cm)</th><th>A<br>(cm²)</th><th>V / d<br>(kV/m)</th><th>E at foil<br>(kV/m)</th><th>q<br>(nC)</th><th>qE<br>(µN)</th><th>φ<br>(°)</th><th>θ<br>(°)</th><th>Foil position and behaviour</th></tr>
+                  </thead>
+                  <tbody id="observationRows"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="reference-panel" data-panel="calculation" hidden>
+              <div id="calcInputs" class="calc-input-grid"></div>
+              <div class="table-actions"><button id="calcLive" class="control-button primary" type="button">Use Live Values</button></div>
+              <div id="calcSteps" class="calc-steps"></div>
+            </section>
+
+            <section class="reference-panel" data-panel="results" hidden>
+              <div id="resultsGrid" class="readout-grid"></div>
+              <div class="observation-box">
+                <span class="box-label">Result</span>
+                <ul class="result-list">
+                  <li>Between the plates the field is nearly uniform, equal to V/d, and directed from the positive plate to the negative plate.</li>
+                  <li>At a fixed voltage the field depends on V and d. At a fixed plate charge Q the field falls when the area A is increased.</li>
+                  <li>A foil that touches a plate takes charge of the same sign. It is then repelled by that plate and attracted by the other one.</li>
+                  <li>Outside the plates and beyond their edges the field is weak and dies away with distance, so the deflection of the foil also dies away.</li>
+                  <li>Interchanging the leads reverses the field and the direction of the force on the same foil charge.</li>
+                  <li>The field does not depend on the metal of the plates.</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right panel -->
+          <aside id="controlPanel" class="experiment-sidepanel" aria-label="Experiment controls">
+            <details class="side-details" open>
+              <summary>Controls</summary>
+              <div class="card-body">
+                <div class="control-actions-grid">
+                  <button id="powerButton" class="control-button primary" type="button"></button>
+                  <button id="reverseButton" class="control-button" type="button">Reverse Wiring</button>
+                  <button id="dischargeButton" class="control-button" type="button">Discharge Foil</button>
+                  <button id="resetButton" class="control-button" type="button">Reset</button>
+                  <button id="recordButton" class="control-button wide" type="button">Record Reading</button>
+                </div>
+                <div id="rotationSlot"></div>
+                <div class="control-group">
+                  <span class="group-label">Foil handle</span>
+                  <div id="gizmoMode" class="mode-button-group" role="group" aria-label="Foil handle">
+                    <button class="mode-button is-active" data-mode="rotate" type="button">Rotate</button>
+                    <button class="mode-button" data-mode="move" type="button">Move</button>
+                    <button class="mode-button" data-mode="none" type="button">Hide</button>
+                  </div>
+                </div>
+                <div class="control-group">
+                  <span class="group-label">Show</span>
+                  <div class="display-controls">
+                    <label><input id="fieldToggle" type="checkbox" checked /> Electric field lines</label>
+                    <label><input id="chargeToggle" type="checkbox" checked /> Charges</label>
+                    <label><input id="forceToggle" type="checkbox" checked /> Forces on the foil</label>
+                    <p class="force-key"><span class="key-electric">Electric force qE</span><span class="key-weight">Weight mg</span></p>
+                    <label><input id="labelToggle" type="checkbox" /> Labels</label>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details class="side-details" open>
+              <summary>Readings at the Foil</summary>
+              <div class="card-body live-readings">
+                <p>Field E <strong id="hudField"></strong></p>
+                <p>Foil charge q <strong id="hudCharge"></strong></p>
+                <p>Force qE <strong id="hudForce"></strong></p>
+                <p>Deflection θ <strong id="hudAngle"></strong></p>
+              </div>
+            </details>
+
+            <details class="side-details" open>
+              <summary>Plate Variables</summary>
+              <div class="card-body">
+                <div class="control-group">
+                  <div id="supplyMode" class="mode-button-group" role="group" aria-label="Plate connection">
+                    <button class="mode-button is-active" data-mode="voltage" type="button">Fixed voltage</button>
+                    <button class="mode-button" data-mode="charge" type="button">Fixed charge</button>
+                  </div>
+                  <p id="supplyNote" class="control-note"></p>
+                </div>
+                <div class="control-group">
+                  <span class="group-label">Plate material</span>
+                  <div id="plateMaterial" class="mode-button-group wrap" role="group" aria-label="Plate material"></div>
+                  <p id="materialNote" class="control-note"></p>
+                </div>
+                <div id="plateVariables" class="card-body" style="padding:0"></div>
+              </div>
+            </details>
+
+            <details class="side-details" open>
+              <summary>Foil Variables</summary>
+              <div id="foilVariables" class="card-body"></div>
+            </details>
+          </aside>
+          <aside id="infoPanel" class="experiment-sidepanel" aria-label="Section information" hidden></aside>
+        </div>
+      </section>
+
+      <footer class="footer"><p>Copyright © SOLVE The Virtual Lab @ NITK Surathkal</p></footer>
+    </main>
+  </div>
+
+  <!-- Operating guide -->
+  <div id="helpOverlay" class="help-overlay faq-modal-overlay" hidden>
+    <div id="helpPopover" class="help-popover faq-modal-container" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <header class="faq-modal-header">
+        <div class="header-text">
+          <h2 id="helpTitle" class="faq-modal-title">Electric Field due to Parallel Plates — Procedure &amp; Operating Guide</h2>
+          <p class="faq-modal-subtitle">Select a topic from the left sidebar to view detailed operating procedures</p>
+        </div>
+        <button id="closeHelpButton" class="faq-close-btn" type="button" aria-label="Close guide">&times;</button>
+      </header>
+      <div class="faq-modal-body">
+        <nav class="faq-question-sidebar" aria-label="Guide topics"><ul id="faqQuestionList" class="faq-question-list"></ul></nav>
+        <main class="faq-procedure-viewport"><article id="faqProcedureContent" class="faq-procedure-card"></article></main>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,91 @@
+{
+  "version": 2,
+  "questions": [
+    {
+      "question": "The voltage across the plates is 3 kV and the separation is 10 cm. What is the field in the middle of the gap?",
+      "answers": {
+        "a": "0.3 kV/m",
+        "b": "3 kV/m",
+        "c": "30 kV/m",
+        "d": "300 kV/m"
+      },
+      "explanations": {
+        "a": "The separation must be in metres: 0.10 m.",
+        "b": "This is the voltage, not the field.",
+        "c": "In the middle of the gap the field is nearly uniform and is given by\n\tE = V/d = 3000 V / 0.10 m = 30 000 V/m,\nwhich is 30 kV/m.",
+        "d": "This is ten times too large."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "A neutral foil touches the positive plate. What happens next?",
+      "answers": {
+        "a": "It becomes negative and sticks to the plate",
+        "b": "It stays neutral and hangs straight",
+        "c": "It becomes positive and is attracted by the same plate",
+        "d": "It becomes positive and is repelled towards the negative plate"
+      },
+      "explanations": {
+        "a": "Contact gives the foil charge of the same sign as the plate.",
+        "b": "A conductor in contact with a charged plate shares its charge.",
+        "c": "Charges of the same sign repel.",
+        "d": "When the neutral foil touches the positive plate, it shares the plate’s charge and becomes positive. Like charges repel, so the foil is pushed away from the positive plate, towards the negative plate."
+      },
+      "correctAnswer": "d",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "The supply is disconnected and the plates stay charged. The plate area is then doubled. What happens to the field in the gap?",
+      "answers": {
+        "a": "It becomes about half",
+        "b": "It doubles",
+        "c": "It does not change",
+        "d": "It becomes zero"
+      },
+      "explanations": {
+        "a": "With the supply disconnected, the charge Q on the plates cannot change. The field is\n\tE = Q/(ε₀A),\nwhere A is the plate area. Doubling the area therefore reduces the field to about half.",
+        "b": "The same charge is spread over a larger area, so the field falls.",
+        "c": "This is true when V is fixed, not when Q is fixed.",
+        "d": "The plates are still charged."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "A positive foil hangs outside the plates, behind the positive plate, and is moved slowly away. What is observed?",
+      "answers": {
+        "a": "It is repelled, and the deflection becomes larger",
+        "b": "It is repelled, and the deflection becomes smaller",
+        "c": "It is attracted, and the deflection stays the same",
+        "d": "There is no force anywhere outside"
+      },
+      "explanations": {
+        "a": "The field outside becomes weaker with distance.",
+        "b": "Behind the positive plate the positive foil is repelled. The plates have a finite size, so the field outside them becomes weaker with distance, and the deflection becomes smaller as the foil is moved away.",
+        "c": "Like charges repel, and the field is not uniform outside.",
+        "d": "Finite plates have a weak field outside."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "A charged foil hangs in the middle of the gap. When is its deflection the smallest?",
+      "answers": {
+        "a": "When its face is towards the plates (φ = 0°)",
+        "b": "When it is turned by 45°",
+        "c": "When it is edge-on to the plates (φ = 90°)",
+        "d": "The deflection does not depend on the rotation"
+      },
+      "explanations": {
+        "a": "The whole force then acts across the face, so the deflection is the largest.",
+        "b": "Part of the force still acts across the face.",
+        "c": "Only the component of the electric force along the normal to the foil can bend it:\n\ttan θ = qE cos φ/(mg),\nwhere φ is the angle by which the foil is turned. At φ = 90° the foil is edge-on to the plates, so the deflection is smallest.",
+        "d": "Only the component of the force along the normal bends the foil: tan θ = qE cos φ/(mg)."
+      },
+      "correctAnswer": "c",
+      "difficulty": "advanced"
+    }
+  ],
+  "layout": "manual"
+}

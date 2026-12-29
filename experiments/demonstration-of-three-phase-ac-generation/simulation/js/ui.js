@@ -44,7 +44,7 @@
 
   /* ======================= DIAGRAM ======================= */
   $('panel-diagram').innerHTML =
-    '<figure class="diagram-stage"><img src="images/Star_connection.webp" alt="Star connection of a three-phase generator" />' +
+    '<figure class="diagram-stage"><img src="images/Star_connection.svg" alt="Star connection of a three-phase generator" />' +
     '<figcaption>Star (wye) connection: the three windings U, V and W share a common neutral point; each phase feeds its own lamp and returns through the common neutral.</figcaption></figure>';
 
   /* ======================= FORMULA ======================= */
@@ -56,7 +56,7 @@
     },
     {
       name: 'Instantaneous phase EMF', eq: 'e(t) = N A B \\omega \\sin(\\omega t)',
-      use: 'A field B rotating at angular speed ω past a fixed coil of area A produces a sinusoidal EMF. Only the relative motion matters, so a coil rotating in a fixed field gives the same result. Phases V and W lag U by 120° and 240°.',
+      use: 'A field B rotating at angular speed ω past a fixed coil of area A produces a sinusoidal EMF. Only the relative motion matters, so a coil rotating in a fixed field gives the same result. Phases V and W are offset from U by +120° and +240°.',
       vars: [['A', 'Coil area = width × height (m²)'], ['B', 'Flux density (T)'], ['\\omega', 'Angular speed = 2πn/60 (rad/s)']]
     },
     {
@@ -205,15 +205,26 @@
   $('panel-observation').innerHTML =
     '<div class="ref-panel"><section class="ref-card"><div class="obs-bar"><p><b>Procedure:</b> set the rotor speed, flux density, turns and lamp resistance on the Simulation tab, let the lamps settle for a second, then press <b>Log reading</b>. Change one variable at a time.</p>' +
     '<button type="button" class="control-button primary" id="logBtn">Log reading</button><button type="button" class="control-button" id="clearBtn">Clear table</button></div>' +
-    '<div class="obs-table-wrap"><table class="obs-table"><thead><tr><th>Trial</th><th>Speed (RPM)</th><th>B (T)</th><th>N</th><th>R<sub>bulb</sub> (Ω)</th><th>f (Hz)</th><th>E<sub>0</sub> (V)</th><th>V<sub>ph</sub> (V)</th><th>V<sub>L</sub> (V)</th><th>I (mA)</th><th>P<sub>lamp</sub> (W)</th></tr></thead><tbody id="obsBody"></tbody></table></div></section></div>';
+    '<div class="obs-table-wrap"><table class="obs-table"><thead><tr><th>Trial</th><th>Phases</th><th>Speed (RPM)</th><th>B (T)</th><th>N</th><th>R<sub>bulb</sub> (Ω)</th><th>f (Hz)</th><th>E<sub>0</sub> (V)</th><th>V<sub>ph</sub> (V)</th><th>V<sub>L</sub> (V)</th><th>I (mA)</th><th>P<sub>lamp</sub> (W)</th></tr></thead><tbody id="obsBody"></tbody></table></div></section>' +
+    '<section class="ref-card"><div class="obs-bar"><p><b>CRO Readings</b> (live, from the three channels)</p></div>' +
+    '<div class="obs-table-wrap"><table class="obs-table"><thead><tr><th>Quantity</th><th>Va (CH1)</th><th>Vb (CH2)</th><th>Vc (CH3)</th></tr></thead><tbody id="croBody"></tbody></table></div></section></div>';
+  function renderCroReadings() {
+    const amp = runtime.state.amp;
+    const row = (label, value) => '<tr><td>' + label + '</td>' + [1, 2, 3].map((ch) => '<td>' + (amp > 0 && ch <= P.phaseMode ? value : '—') + '</td>').join('') + '</tr>';
+    $('croBody').innerHTML = row('V<sub>max</sub> (peak)', amp ? amp.toFixed(2) + ' V' : '') +
+      row('V<sub>pp</sub> (peak-peak)', amp ? (2 * amp).toFixed(2) + ' V' : '') +
+      row('V<sub>rms</sub>', amp ? (amp / Math.SQRT2).toFixed(2) + ' V' : '') +
+      row('Frequency (f)', runtime.freq().toFixed(2) + ' Hz');
+  }
   function renderObs() {
     $('obsBody').innerHTML = rows.length
       ? rows.map((r, i) => '<tr><td>' + (i + 1) + '</td>' + r.map((c) => '<td>' + c + '</td>').join('') + '</tr>').join('')
-      : '<tr><td class="empty" colspan="11">No readings logged yet — press “Log reading”.</td></tr>';
+      : '<tr><td class="empty" colspan="12">No readings logged yet — press “Log reading”.</td></tr>';
   }
   $('logBtn').addEventListener('click', () => {
+    if (!P.running) { window.alert('Click Rotate on the Simulation tab first: a stationary magnet induces no EMF.'); return; }
     const d = derive();
-    rows.push([P.rpm.toFixed(0), P.B.toFixed(2), P.turns, d.Rb.toFixed(2), d.f.toFixed(2), d.E0.toFixed(2), d.Vph.toFixed(2), d.Vl.toFixed(2), (d.I * 1000).toFixed(1), d.Pl.toFixed(3)]);
+    rows.push([P.phaseMode, P.rpm.toFixed(0), P.B.toFixed(2), P.turns, d.Rb.toFixed(2), d.f.toFixed(2), d.E0.toFixed(2), d.Vph.toFixed(2), d.Vl.toFixed(2), (d.I * 1000).toFixed(1), d.Pl.toFixed(3)]);
     renderObs();
   });
   $('clearBtn').addEventListener('click', () => { rows.length = 0; renderObs(); });
@@ -227,14 +238,16 @@
     const tiles = [
       ['Frequency', fx(d.f, 2), 'Hz', '#089b93'], ['Angular speed', fx(d.w, 2), 'rad/s', '#089b93'],
       ['Peak EMF E₀', fx(d.E0, 2), 'V per phase', '#ea580c'], ['RMS EMF', fx(d.Erms, 2), 'V per phase', '#ea580c'],
-      ['Phase voltage', fx(d.Vph, 2), 'V (RMS) at lamp', '#0284c7'], ['Line voltage', fx(d.Vl, 2), 'V (RMS) = √3 · Vph', '#0284c7'],
+      ['Phase voltage', fx(d.Vph, 2), 'V (RMS) at lamp', '#0284c7'], ['Line voltage', fx(d.Vl, 2), 'V (RMS) = ' + (P.phaseMode === 3 ? '√3 · Vph' : P.phaseMode === 2 ? '√2 · Vph' : 'Vph'), '#0284c7'],
       ['Lamp current', fx(d.I * 1000, 1), 'mA (RMS)', '#9333ea'], ['Lamp resistance', fx(d.Rb, 2), 'Ω (live)', '#9333ea'],
       ['Power per lamp', fx(d.Pl, 3), 'W', '#16a34a'], ['Total power', fx(d.Ptot, 3), 'W', '#16a34a']
     ];
     $('resGrid').innerHTML = tiles.map((t) => '<div class="res-tile" style="--tile:' + t[3] + '"><span>' + t[0] + '</span><strong>' + t[1] + '</strong><em>' + t[2] + '</em></div>').join('');
-    $('resBanner').textContent = P.switchOn
-      ? 'Circuit closed — delivering ' + fx(d.Ptot, 2) + ' W to ' + Math.max(1, P.phaseMode) + ' lamp(s) at ' + fx(d.f, 1) + ' Hz.'
-      : 'Load switched off — the generator is running open-circuit.';
+    $('resBanner').textContent = !P.running
+      ? 'Rotor stopped, so no EMF is induced now. The values below apply when it turns at the set speed.'
+      : d.openCircuit
+        ? 'Lamps removed — the generator is running open-circuit at ' + fx(d.f, 1) + ' Hz.'
+        : 'Circuit closed — delivering ' + fx(d.Ptot, 2) + ' W to ' + Math.max(1, P.phaseMode) + ' lamp(s) at ' + fx(d.f, 1) + ' Hz.';
     const pct = Math.round(Math.max(0, Math.min(1, P.tempNorm)) * 100);
     $('heatPct').textContent = pct + ' %';
     $('heatFill').style.width = pct + '%';
@@ -388,7 +401,7 @@
     ],
     formula: [
       ['Where these are used', '<div>Faraday’s law gives the EMF of one coil. Rotating the coil gives a sine wave; three coils 120° apart give a three-phase set.</div>'],
-      ['Tip', '<div>Use the drop-down to switch between formulas. The <strong>Calculation</strong> tab applies them with your live settings.</div>']
+      ['Tip', '<div>Use the drop-down to switch between formulas. The <strong>Calculation</strong> tab applies them to the live settings or to your own values.</div>']
     ],
     calculation: [
       ['How to read this', '<div>Each step shows the formula with the numbers substituted, then the result. <strong>Live values</strong> follow the Simulation tab. Type in any box, or press <strong>Manual entry</strong>, to calculate with your own values.</div>'],
@@ -419,7 +432,7 @@
     renderSideInfo(name);
     if (name === 'formula') showFormula(Number($('formulaSelect').value || 0));
     if (name === 'calculation') setCalcMode(calcMode);
-    if (name === 'observation') renderObs();
+    if (name === 'observation') { renderObs(); renderCroReadings(); }
     if (name === 'results') renderResults();
   }
   function tick(now) {
@@ -428,6 +441,7 @@
       lastSlow = now;
       if (current === 'calculation' && calcMode === 'live') renderCalc();
       if (current === 'results') renderResults();
+      if (current === 'observation') renderCroReadings();
     }
   }
   window.ACPanels = { onShow, tick, derive, tex, drawGraphs };
@@ -450,7 +464,7 @@
   const host = document.getElementById('sideControls');
   if (!host) return;
 
-  const VOLTS = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50];
+  const VOLTS = [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500];
   const TIMES = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5];
   const nearest = (table, v) => table.reduce((b, x, i) => (Math.abs(x - v) < Math.abs(table[b] - v) ? i : b), 0);
   const fmt = (v, d) => (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(d));
@@ -559,7 +573,7 @@
     controls.className = 'simulation-toolbar-controls';
     controls.innerHTML =
       '<div class="simulation-toolbar-actions">' +
-        '<button type="button" class="control-button primary" id="toolbarPause">Pause</button>' +
+        '<button type="button" class="control-button primary" id="toolbarPause">Rotate</button>' +
         '<button type="button" class="control-button" id="toolbarReset">Reset</button>' +
         '<button type="button" class="control-button" id="toolbarAutoscale">Auto-scale CRO</button>' +
       '</div>';
@@ -568,7 +582,7 @@
     pause.addEventListener('click', () => { P.running = !P.running; setStatus(); refreshAll(); });
     controls.querySelector('#toolbarReset').addEventListener('click', () => { runtime.reset(); window.ACApp && window.ACApp.afterReset(); refreshAll(); });
     controls.querySelector('#toolbarAutoscale').addEventListener('click', () => { CRO().autoScaleScope(); refreshAll(); });
-    syncers.push(() => { pause.textContent = P.running ? 'Pause' : 'Resume'; });
+    syncers.push(() => { pause.textContent = P.running ? 'Stop' : 'Rotate'; });
     const phaseWrap = document.createElement('div');
     phaseWrap.className = 'toolbar-phase-config';
     phaseWrap.innerHTML = '<label class="group-label" for="toolbarPhaseMode">Phase configuration</label><select id="toolbarPhaseMode" class="toolbar-select"><option value="1">1-Phase</option><option value="2">2-Phase</option><option value="3">3-Phase</option></select>';
@@ -594,12 +608,14 @@
   function setStatus() {
     const dot = document.getElementById('statusDot'), txt = document.getElementById('experimentStatus');
     if (dot) dot.className = 'status-dot ' + (P.running ? 'running' : 'paused');
-    if (txt) txt.textContent = P.running ? 'Generator running' : 'Paused';
+    if (txt) txt.textContent = P.running ? 'Generator running' : 'Press Rotate to start';
   }
 
   /* ===================== 2. Generator physics ===================== */
   const gen = section('Generator controls');
+  section('Phase comparison').insertAdjacentHTML('beforeend', '<div id="phaseCompare"></div>');
   slider(gen, { label: 'Rotor speed', unit: 'RPM', min: 30, max: 1500, step: 10, dec: 0, get: () => P.rpm, set: (v) => { P.rpm = v; }, after: () => CRO().autoScaleScope() });
+  slider(gen, { label: 'Simulation speed', unit: '×', min: 0.05, max: 1, step: 0.05, dec: 2, get: () => P.timeScale, set: (v) => { P.timeScale = v; } });
   slider(gen, { label: 'Flux density B', unit: 'T', min: 0.1, max: 1.5, step: 0.05, dec: 2, get: () => P.B, set: (v) => { P.B = v; } });
   slider(gen, { label: 'Coil turns N', unit: 'turns', min: 1, max: 100, step: 1, dec: 0, get: () => P.turns, set: (v) => { P.turns = Math.round(v); } });
   slider(gen, { label: 'Bulb resistance (hot)', unit: '\u03A9', min: 6, max: 60, step: 1, dec: 0, get: () => P.R_hot, set: (v) => { P.R_hot = v; } });

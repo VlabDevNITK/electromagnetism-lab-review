@@ -391,6 +391,91 @@ export function buildConnectionWires(scene) {
   const blackWire = createRoutedWire(new THREE.Vector3(-0.61, 4.77, 0.0), new THREE.Vector3(0.235, 1.96, 0.7), 0x111111);
   scene.add(blackWire);
 }
+// Load resistor (10 ohm) box at the back of the base: power resistor, toggle switch and a
+// lamp that glows with the induced current, so an open or closed circuit can be seen.
+export function buildLoadCircuit(scene) {
+  const group = new THREE.Group();
+  group.position.set(-0.82, 0.38, -0.6);           // on the base, behind the coil
+  const mat = (color, metalness = 0.2, roughness = 0.45) => new THREE.MeshStandardMaterial({ color, metalness, roughness });
+  const add = (geometry, material, x, y, z, parent = group) => {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    parent.add(mesh);
+    return mesh;
+  };
+  const brass = mat(0xd4af37, 0.9, 0.25);
+  const steel = mat(0xcbd5e1, 0.9, 0.3);
+
+  // casing with a light top plate and rubber feet
+  add(new RoundedBoxGeometry(1.3, 0.46, 0.55, 4, 0.05), mat(0x1e3a5f, 0.35, 0.4), 0, 0.27, 0);
+  add(new RoundedBoxGeometry(1.24, 0.04, 0.5, 2, 0.015), mat(0xd7dee8, 0.6, 0.35), 0, 0.515, 0);
+  [-0.55, 0.55].forEach((x) => [-0.2, 0.2].forEach((z) => add(new THREE.CylinderGeometry(0.05, 0.06, 0.04, 16), mat(0x111111), x, 0.02, z)));
+
+  // wire-wound power resistor in a finned aluminium body
+  add(new THREE.BoxGeometry(0.46, 0.13, 0.17), mat(0xb8a36a, 0.7, 0.35), -0.18, 0.61, 0.02);
+  for (let i = 0; i < 9; i += 1) add(new THREE.BoxGeometry(0.018, 0.17, 0.23), mat(0xc9b476, 0.8, 0.3), -0.38 + i * 0.05, 0.62, 0.02);
+  [-0.45, 0.09].forEach((x) => add(new THREE.CylinderGeometry(0.035, 0.035, 0.06, 12), steel, x, 0.6, 0.02).rotation.z = Math.PI / 2);
+
+  // indicator lamp
+  add(new THREE.CylinderGeometry(0.075, 0.085, 0.06, 24), steel, 0.24, 0.565, 0.04);
+  const lampMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, emissive: 0xffb300, emissiveIntensity: 0, roughness: 0.25, transparent: true, opacity: 0.92 });
+  add(new THREE.SphereGeometry(0.068, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), lampMat, 0.24, 0.595, 0.04);
+
+  // toggle switch: lever leans right when closed, left when open
+  add(new THREE.CylinderGeometry(0.07, 0.07, 0.035, 6), steel, 0.47, 0.55, 0.04);
+  const lever = new THREE.Group();
+  lever.position.set(0.47, 0.56, 0.04);
+  add(new THREE.CylinderGeometry(0.022, 0.03, 0.22, 16), steel, 0, 0.11, 0, lever);
+  add(new THREE.SphereGeometry(0.048, 20, 14), mat(0xdc2626, 0.3, 0.35), 0, 0.23, 0, lever);
+  group.add(lever);
+
+  // binding posts for the two coil leads
+  [[-0.56, 0xdc2626], [-0.42, 0x111111]].forEach(([x, color]) => {
+    add(new THREE.CylinderGeometry(0.022, 0.022, 0.1, 12), brass, x, 0.585, -0.15);
+    add(new THREE.CylinderGeometry(0.038, 0.032, 0.05, 16), mat(color), x, 0.65, -0.15);
+  });
+
+  // front panel
+  const panel = document.createElement('canvas');
+  panel.width = 768; panel.height = 224;
+  const ctx = panel.getContext('2d');
+  const texture = new THREE.CanvasTexture(panel);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  const drawPanel = (closed) => {
+    ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, 768, 224);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 84px sans-serif';
+    ctx.fillText('LOAD 10 Ω', 384, 72);
+    ctx.fillStyle = closed ? '#15803d' : '#b91c1c'; ctx.font = 'bold 60px sans-serif';
+    ctx.fillText(closed ? '● CIRCUIT CLOSED' : '○ CIRCUIT OPEN', 384, 164);
+    texture.needsUpdate = true;
+  };
+  add(new THREE.PlaneGeometry(1.05, 0.31), new THREE.MeshBasicMaterial({ map: texture }), 0, 0.27, 0.279);
+
+  // an invisible, generous hit box makes the switch easy to click
+  const hit = add(new THREE.BoxGeometry(1.35, 0.85, 0.6), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }), 0, 0.4, 0);
+  hit.castShadow = false;
+  hit.userData = { action: 'LOAD' };
+  scene.add(group);
+
+  const lead = (points, color) => scene.add(new THREE.Mesh(
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p))), 64, 0.014, 8, false), mat(color)));
+  lead([[-0.235, 1.96, 0.7], [-0.6, 1.95, 0.25], [-1.25, 1.55, -0.45], [-1.38, 1.05, -0.75]], 0xdc2626);
+  lead([[0.235, 1.96, 0.7], [0.45, 2.15, 0.1], [0.1, 1.95, -0.5], [-0.8, 1.45, -0.8], [-1.24, 1.05, -0.75]], 0x111111);
+
+  let shown = null;
+  return {
+    lever,
+    hit,
+    setClosed: (closed) => {
+      lever.rotation.z = closed ? -0.5 : 0.5;
+      if (closed !== shown) { shown = closed; drawPanel(closed); }
+    },
+    setCurrent: (amps) => { lampMat.emissiveIntensity = Math.min(2.5, Math.abs(amps) * 14); }
+  };
+}
+
 // Digital voltmeter
 
 // Helper function to create text decal flat on top of button surface (for top buttons)

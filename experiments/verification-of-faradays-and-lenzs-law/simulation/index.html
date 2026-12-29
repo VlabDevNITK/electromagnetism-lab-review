@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="px-prov-f00" content="0f16" />
   <meta name="description"
-    content="Interactive verification of Faraday's and Lenz's laws of electromagnetic induction." />
-  <title>Faraday's and Lenz's Law | SOLVE Virtual Lab</title>
+    content="Electromagnetic Damping of an Oscillating Magnet: verification of Faraday's and Lenz's laws." />
+  <title>Electromagnetic Damping of an Oscillating Magnet | SOLVE Virtual Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -42,7 +42,7 @@
   <header class="title-div-container">
     <div class="title-div">
       <div class="logo-div"><img src="images/nitk.webp" alt="NITK logo" class="logo" /></div>
-      <h1>Verification of Faraday's &amp; Lenz's Law</h1>
+      <h1>Electromagnetic Damping of an Oscillating Magnet</h1>
     </div>
   </header>
 
@@ -139,13 +139,14 @@
                     <div class="display-controls" aria-label="Simulation overlays">
                       <label><input id="magneticFieldToggle" type="checkbox" checked /> Magnetic fields</label>
                       <label><input id="inducedCurrentToggle" type="checkbox" checked /> Induced current</label>
+                      <label><input id="coilClosedToggle" type="checkbox" checked /> Coil circuit closed (10 Ω load)</label>
                     </div>
                   </div>
                 </div>
               </details>
 
               <!-- CARD 2: VARIABLES -->
-              <details id="variablesCard" class="side-details">
+              <details id="variablesCard" class="side-details" open>
                 <summary><span>Variables</span></summary>
                 <div class="card-body">
                   <div class="variables-sections">
@@ -259,7 +260,7 @@
               <area shape="rect" coords="1180,440,1445,700" href="#diagram" alt="Voltmeter" title="V — Voltmeter" />
               <area shape="rect" coords="530,755,770,940" href="#diagram" alt="Milliammeter" title="mA — Milliammeter" />
             </map></div>
-          <p class="diagram-caption">Fig. 1: Circuit diagram for the determination of voltage induced in the coil due to the magnet passing through it.</p>
+          <p class="diagram-caption">Fig. 1: Experimental setup used to measure the induced emf in a coil due to an oscillating magnet.</p>
         </section>
 
         <section id="calculation" class="main__task-div reference-card">
@@ -387,7 +388,7 @@
       <!-- Modal Header -->
       <header class="faq-modal-header">
         <div class="header-text">
-          <h2 id="helpTitle" class="faq-modal-title">Faraday’s & Lenz’s Law Virtual Lab — Procedure & Operating Guide</h2>
+          <h2 id="helpTitle" class="faq-modal-title">Electromagnetic Damping of an Oscillating Magnet — Procedure & Operating Guide</h2>
           <p class="faq-modal-subtitle">Select a topic from the left sidebar to view detailed operating procedures</p>
         </div>
         <button id="closeHelpButton" class="control-button faq-close-btn" aria-label="Close guide">&times;</button>
@@ -399,28 +400,34 @@
         <!-- Left Sidebar: Question Selection List -->
         <nav class="faq-question-sidebar" aria-label="Guide Questions">
           <ul id="faqQuestionList" class="faq-question-list">
-            <li class="faq-q-item is-active" data-question="voltmeter">
-              <span class="q-number">1</span>
+            <li class="faq-q-item is-active" data-question="procedure">
+              <span class="q-number">1</span><span class="q-title">Procedure</span>
+            </li>
+            <li class="faq-q-item" data-question="load">
+              <span class="q-number">2</span><span class="q-title">Why a Load is Used</span>
+            </li>
+            <li class="faq-q-item" data-question="voltmeter">
+              <span class="q-number">3</span>
               <span class="q-title">How to Use Voltmeter</span>
             </li>
             <li class="faq-q-item" data-question="simulation">
-              <span class="q-number">2</span>
+              <span class="q-number">4</span>
               <span class="q-title">How Simulation section works</span>
             </li>
             <li class="faq-q-item" data-question="graph">
-              <span class="q-number">3</span>
+              <span class="q-number">5</span>
               <span class="q-title">How Graph section works</span>
             </li>
             <li class="faq-q-item" data-question="observation">
-              <span class="q-number">4</span>
+              <span class="q-number">6</span>
               <span class="q-title">How Observation data is collected</span>
             </li>
             <li class="faq-q-item" data-question="results">
-              <span class="q-number">5</span>
+              <span class="q-number">7</span>
               <span class="q-title">How Results are calculated</span>
             </li>
             <li class="faq-q-item" data-question="calculation">
-              <span class="q-number">6</span>
+              <span class="q-number">8</span>
               <span class="q-title">How Calculation section works</span>
             </li>
           </ul>

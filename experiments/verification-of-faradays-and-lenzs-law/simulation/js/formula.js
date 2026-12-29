@@ -18,7 +18,7 @@ const formulaData = {
   },
   lenz: {
     usage: "Formulates energy conservation in induction. The negative sign indicates that the induced current always flows in a direction that opposes the magnetic flux change that created it.",
-    latex: "\\mathcal{E}_{opposing} = -\\frac{\\Delta \\Phi}{\\Delta t}",
+    latex: "\\mathcal{E}_{opposing} = -N\\frac{\\Delta \\Phi}{\\Delta t}",
     variables: [
       { symbol: "\\mathcal{E}_{opposing}", desc: "Opposing EMF (Volts, V)" },
       { symbol: "\\Delta \\Phi", desc: "Change in Magnetic Flux (Webers, Wb)" },
