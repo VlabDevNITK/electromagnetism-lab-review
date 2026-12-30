@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "If the magnet is slightly tilted instead of being properly aligned, the neutral points will:",
+      "answers": {
+        "a": "Remain unchanged",
+        "b": "Shift position",
+        "c": "Disappear",
+        "d": "Double"
+      },
+      "explanations": {
+        "a": "Orientation directly affects field interaction, so they won’t remain unchanged.",
+        "b": "Orientation affects how fields interact hence the neutral points shift.",
+        "c": "Neutral points still exist; they just move.",
+        "d": "Tilting doesn’t create extra neutral points."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "When a bar magnet is placed along the North–South direction with its north pole pointing toward geographic South, the neutral points are located:",
+      "answers": {
+        "a": "Along the equatorial line",
+        "b": "Randomly around the magnet",
+        "c": "Along the axial line",
+        "d": "Only at the poles"
+      },
+      "explanations": {
+        "a": "That happens when the magnet is reversed.",
+        "b": "Neutral points are not random; they follow field geometry.",
+        "c": "When the magnet’s north pole points geographic south, neutral points lie along the axial line, because that’s where the magnet’s field opposes Earth’s horizontal field.",
+        "d": "Poles have strongest the field, not zero field."
+      },
+      "correctAnswer": "c",
+      "difficulty": "advanced"
+    },
+    {
+      "question": "What happens to the neutral points if the bar magnet is reversed so that its north pole points toward geographic North?",
+      "answers": {
+        "a": "Neutral points disappear",
+        "b": "Neutral points shift to equatorial line",
+        "c": "Neutral points remain unchanged",
+        "d": "Compass stops working"
+      },
+      "explanations": {
+        "a": "Neutral points still exist.",
+        "b": "Reversing the magnet changes the direction of its field. Now cancellation occurs along the equatorial line, not the axial line.",
+        "c": "Their position depends on orientation, so they change.",
+        "d": "Compass still works normally."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What is the relation between magnetic moment (M). pole strength (P). and length (2L)?",
+      "answers": {
+        "a": "M = P+2L",
+        "b": "M=P× 2L",
+        "c": "M = P 2L",
+        "d": "M = PL"
+      },
+      "explanations": {
+        "a": "Addition has no physical meaning here.",
+        "b": "Magnetic moment is defined as: M = P × (2L) It depends on how strong the poles are and how far apart they are.",
+        "c": "Incomplete/unclear expression (missing multiplication clarity).",
+        "d": "Uses only L instead of full separation (2L)."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What does a larger value of calculated magnetic moment indicate?",
+      "answers": {
+        "a": "Weak magnet",
+        "b": "Strong magnet",
+        "c": "No magnetism",
+        "d": "Measurement error"
+      },
+      "explanations": {
+        "a": "Weak magnets have smaller moment.",
+        "b": "Higher magnetic moment = stronger magnetic effect.",
+        "c": "Non-zero moment means magnetism exists.",
+        "d": "A large value doesn’t automatically imply error."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    }
+  ]
+}

@@ -1,1 +1,4 @@
-### Link your references in here
+### 1. R. Feynman, R. Leighton, and M. Sands. The Feynman Lectures on Physics, Vol. II: The NewMillennium Edition: Mainly Electromagnetism and Matter. The Feynman Lectures on Physics.Basic Books, 2011.
+### 2. D. J. Griffiths. Introduction to Electrodynamics. Cambridge University Press, 5 edition, 2023.
+### 3. J. R. Reitz. Forces on moving magnets due to eddy currents. Journal of Applied Physics,41(5):2067–2071, 04 1970.
+### 4. H. Young, R. Freedman, A. Ford, F. Sears, M. Zemansky, and Pearson. University Physics withModern Physics, Global Edition. Always learning. Pearson Education, Limited, 2015.

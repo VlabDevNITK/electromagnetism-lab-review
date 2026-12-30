@@ -1,0 +1,1 @@
+Measure the charge to mass ratio of an electron (e/m) by studying the electron trajectories in a uniform magnetic field.

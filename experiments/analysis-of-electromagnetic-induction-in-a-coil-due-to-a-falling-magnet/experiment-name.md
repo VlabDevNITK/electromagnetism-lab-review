@@ -1,0 +1,1 @@
+## Analysis of Electromagnetic Induction in a Coil due to a Falling Magnet

@@ -1,1 +1,1 @@
-## Demonstration of Eddy currents
+## Demonstration of Eddy Currents

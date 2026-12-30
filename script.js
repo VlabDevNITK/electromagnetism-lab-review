@@ -63,11 +63,11 @@ function renderExperimentList() {
     button.dataset.experimentId = experiment.id;
     button.textContent = experiment.title;
     button.addEventListener("click", () => selectExperiment(experiment.id, true));
-    const rating = document.createElement("span");
-    rating.className = "experiment-rating";
-    rating.setAttribute("aria-label", "Not rated");
-    rating.textContent = "☆ ☆ ☆ ☆ ☆";
-    item.append(button, rating);
+    // const rating = document.createElement("span");
+    // rating.className = "experiment-rating";
+    // rating.setAttribute("aria-label", "Not rated");
+    // rating.textContent = "☆ ☆ ☆ ☆ ☆";
+    item.append(button);
     container.appendChild(item);
   });
 }

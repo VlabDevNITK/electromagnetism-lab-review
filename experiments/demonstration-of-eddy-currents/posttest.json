@@ -10,10 +10,10 @@
         "d": "Fall with same speed"
       },
       "explanations": {
-        "a": "Requires stronger eddy currents (not happening) ",
-        "b": "The slit breaks the closed path of eddy currents, reducing their strength → less opposition → magnet falls faster.",
-        "c": "Impossible",
-        "d": "Speed definitely changes"
+        "a": "Slower motion would require stronger eddy currents.",
+        "b": "The slit breaks the closed path required for eddy currents to flow, reducing their strength. As a result, the opposing magnetic force decreases and the magnet falls faster.",
+        "c": "The magnet continues to fall under gravity.",
+        "d": "The speed changes because the eddy currents are reduced."
       },
       "correctAnswer": "b",
       "difficulty": "intermediate"
@@ -27,10 +27,10 @@
         "d": "Become zero immediately"
       },
       "explanations": {
-        "a": "Opposite effect ",
-        "b": "From I = ε/R, higher resistance → lower current  → weaker eddy currents.",
-        "c": "Depends on resistance, so not constant",
-        "d": "Not instantly zero"
+        "a": "Increasing the resistance reduces the current rather than increasing it.",
+        "b": "From Ohm’s Law, I = ε/R, where ε is the induced emf and R is the resistance. A higher resistance results in a smaller induced current and hence weaker eddy currents.",
+        "c": "The eddy current depends on the resistance.",
+        "d": "The current does not become zero immediately unless the resistance is effectively infinite."
       },
       "correctAnswer": "b",
       "difficulty": "intermediate"
@@ -44,10 +44,10 @@
         "d": "Become zero"
       },
       "explanations": {
-        "a": "Opposite",
-        "b": "Depends on magnet strength",
-        "c": "Stronger magnet → greater flux change → larger induced emf → stronger eddy currents → more opposition.",
-        "d": "Not possible"
+        "a": "The retardation increases rather than decreases.",
+        "b": "The retardation depends on the strength of the magnet.",
+        "c": "A stronger magnet produces a larger change in magnetic flux, resulting in a greater induced emf and stronger eddy currents. These produce a larger opposing force, increasing the retardation of the falling magnet.",
+        "d": "The retardation cannot become zero with a stronger magnet."
       },
       "correctAnswer": "c",
       "difficulty": "advanced"
@@ -61,10 +61,10 @@
         "d": "Sound energy"
       },
       "explanations": {
-        "a": "Energy is not conserved as motion here",
-        "b": "No light emission",
-        "c": "Eddy currents cause Joule heating in the conductor.",
-        "d": "Sound is negligible"
+        "a": "The mechanical energy is being dissipated rather than retained.",
+        "b": "No significant light is produced.",
+        "c": "The eddy currents generated in the conductor produce Joule heating, converting the mechanical energy of the falling magnet into heat.",
+        "d": "Only a negligible amount of energy is converted into sound."
       },
       "correctAnswer": "c",
       "difficulty": "beginner"
@@ -78,10 +78,10 @@
         "d": "Stop completely"
       },
       "explanations": {
-        "a": "Opposite effect",
-        "b": "Thicker conductor → more area for eddy currents → stronger opposing force → slower motion.",
-        "c": " Thickness affects current",
-        "d": "It will not completely stop"
+        "a": "The stronger eddy currents produce more opposition, not less.",
+        "b": "A thicker conducting tube provides a larger cross-sectional area for eddy currents to flow. This results in stronger eddy currents and a greater opposing magnetic force, causing the magnet to fall more slowly.",
+        "c": "The thickness of the conductor affects the strength of the eddy currents.",
+        "d": "The magnet slows down but does not come to a complete stop."
       },
       "correctAnswer": "b",
       "difficulty": "advanced"

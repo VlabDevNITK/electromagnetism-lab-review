@@ -1,0 +1,1 @@
+To draw the magnetic field lines around a bar magnet, locate its neutral points, and hence determine its magnetic moment and pole strength

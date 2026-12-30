@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "When the magnet enters the coil, the galvanometer shows:",
+      "answers": {
+        "a": "No deflection",
+        "b": "Deflection in one direction",
+        "c": "Continuous deflection in both directions",
+        "d": "Infinite deflection"
+      },
+      "explanations": {
+        "a": "The magnetic flux is changing, so an emf is induced.",
+        "b": "As the magnet enters the coil, the magnetic flux through the coil increases, inducing an emf in one direction.",
+        "c": "During entry, the deflection is only in one direction.",
+        "d": "The induced deflection is finite, not infinite."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "When the magnet leaves the coil, the galvanometer shows:",
+      "answers": {
+        "a": "Same direction deflection",
+        "b": "Opposite direction deflection",
+        "c": "No deflection",
+        "d": "Constant deflection"
+      },
+      "explanations": {
+        "a": "The direction of the induced emf must reverse.",
+        "b": "As the magnet leaves the coil, the magnetic flux through the coil decreases, causing the induced emf to reverse direction.",
+        "c": "The magnetic flux is still changing, so an emf is induced.",
+        "d": "The deflection is not constant; it changes with time."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": " When the magnet is at the center of the coil, the deflection is:",
+      "answers": {
+        "a": "Maximum",
+        "b": "Minimum",
+        "c": "Constant",
+        "d": "Infinite"
+      },
+      "explanations": {
+        "a": "Maximum deflection occurs when the rate of change of flux is greatest.",
+        "b": "At the centre of the coil, the rate of change of magnetic flux is momentarily zero, so the induced emf is minimum.",
+        "c": "The deflection varies with time.",
+        "d": "An infinite deflection is impossible."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "If the magnet is dropped from a greater height, the deflection will:",
+      "answers": {
+        "a": "Decrease",
+        "b": "Increase",
+        "c": "Remain same",
+        "d": "Become zero"
+      },
+      "explanations": {
+        "a": "The deflection increases rather than decreases.",
+        "b": "Dropping the magnet from a greater height increases its speed as it passes through the coil. This produces a faster change in magnetic flux and hence a larger induced emf.",
+        "c": "The induced emf depends on the speed of the magnet.",
+        "d": "The induced emf does not become zero."
+      },
+      "correctAnswer": "b",
+      "difficulty": "advanced"
+    },
+    {
+      "question": "What happens if the magnet is reversed ?",
+      "answers": {
+        "a": "No deflection",
+        "b": "Same deflection ",
+        "c": "Direction of deflection reverses",
+        "d": "Magnet stops "
+      },
+      "explanations": {
+        "a": "The magnetic flux still changes, so an emf is induced.",
+        "b": "The direction of the induced emf cannot remain the same.",
+        "c": "Reversing the poles of the magnet reverses the direction of the magnetic field through the coil. Consequently, the direction of the induced emf also reverses.",
+        "d": "Reversing the magnet does not affect its motion."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    }
+  ]
+}

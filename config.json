@@ -15,21 +15,28 @@
       "enabled": true
     },
     {
-      "id": "thomsons-em-experiment-determination-of-specific-charge-of-electron",
-      "title": "Thomson's e/m Experiment – Determination of the Specific Charge of the Electron",
-      "path": "./experiments/thomsons-em-experiment-determination-of-specific-charge-of-electron",
+      "id": "mapping-of-field-lines-of-a-bar-magnet",
+      "title": "Mapping of Field Lines of a Bar Magnet",
+      "path": "./experiments/mapping-of-field-lines-of-a-bar-magnet",
+      "hasApparatus": true,
       "enabled": true
     },
     {
-      "id": "analysis-of-induced-emf-in-a-coil-due-to-a-falling-magnet",
+      "id": "thomsons-em-experiment-determination-of-the-specific-charge-of-the-electron",
+      "title": "Thomson's e/m Experiment – Determination of the Specific Charge of the Electron",
+      "path": "./experiments/thomsons-em-experiment-determination-of-the-specific-charge-of-the-electron",
+      "enabled": true
+    },
+    {
+      "id": "analysis-of-electromagnetic-induction-in-a-coil-due-to-a-falling-magnet",
       "title": "Analysis of Electromagnetic Induction in a Coil due to a Falling Magnet",
-      "path": "./experiments/analysis-of-induced-emf-in-a-coil-due-to-a-falling-magnet",
+      "path": "./experiments/analysis-of-electromagnetic-induction-in-a-coil-due-to-a-falling-magnet",
       "enabled": true
     },
      {
-      "id": "verification-of-faradays-and-lenzs-law",
+      "id": "electromagnetic-damping-of-an-Oscillating-Magnet",
       "title": "Electromagnetic Damping of an Oscillating Magnet",
-      "path": "./experiments/verification-of-faradays-and-lenzs-law",
+      "path": "./experiments/electromagnetic-damping-of-an-Oscillating-Magnet",
       "hasApparatus": true,
       "enabled": true
     },
@@ -40,15 +47,15 @@
       "enabled": true
     },
      {
-      "id": "parallel-plate-capacitor",
+      "id": "capacitance-of-a-parallel-plate-capacitor",
       "title": "Capacitance of a Parallel Plate Capacitor",
-      "path": "./experiments/parallel-plate-capacitor",
+      "path": "./experiments/capacitance-of-a-parallel-plate-capacitor",
       "enabled": true
     },
     {
-      "id": "mirror-galvanometer-determination-of-figure-of-merit",
+      "id": "mirror-galvanometer",
       "title": "Mirror Galvanometer",
-      "path": "./experiments/mirror-galvanometer-determination-of-figure-of-merit",
+      "path": "./experiments/mirror-galvanometer",
       "enabled": true
     },
    {

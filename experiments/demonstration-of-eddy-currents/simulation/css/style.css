@@ -39,7 +39,7 @@ strong,li,p{
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:0.7rem 1rem;
+  padding:1.2rem 1rem;
   background:linear-gradient(
     to bottom,
     var(--clr-title-background2),
@@ -519,4 +519,28 @@ input[type="range"]::-moz-range-thumb{
     width:4rem;
     height:4rem;
   }
+}
+/* ===== Large screens / projector: fill the height up to the footer ===== */
+@media (min-width:1201px){
+  .main{ align-items:stretch; }
+
+  /* left side: simulation grows */
+  .simulation,
+  .task-section--simulation,
+  .simulation-scroll{ display:flex; flex-direction:column; }
+  .task-section--simulation,
+  .simulation-scroll{ flex:1 0 auto; }
+  .section-canvas{ flex:1 0 620px; }
+
+  /* right side: result table grows */
+  .table{ flex:1 0 auto; }
+  #areaReadingScroll{ flex:1 1 0; min-height:0; max-height:none; }
+}
+
+/* Very wide screens: keep the capacitance meter in the top-right corner */
+@media (min-width:1921px){
+  #digitalMeterDisplay{ left:auto; right:22px; }
+}
+.area-variables .slider-row input[type="range"]::-webkit-slider-runnable-track{
+    height:4px;
 }

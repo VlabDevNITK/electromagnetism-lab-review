@@ -1,0 +1,1 @@
+To determine the figure of merit of the given mirror galvanometer.

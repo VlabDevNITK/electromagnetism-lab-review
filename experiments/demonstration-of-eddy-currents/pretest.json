@@ -10,10 +10,10 @@
         "d": "Currents due to battery"
       },
       "explanations": {
-        "a": "Eddy currents are not limited to wires.",
-        "b": "Eddy currents are closed-loop currents induced inside conductors due to changing magnetic flux.",
-        "c": "Static charges do not flow.",
-        "d": "They are not caused by a battery."
+        "a": "Eddy currents are not limited to wires; they are induced throughout conducting materials.",
+        "b": "Eddy currents are closed-loop currents induced within the bulk of a conductor due to a changing magnetic flux.",
+        "c": "Static electric charges do not constitute a current.",
+        "d": " Eddy currents are induced electromagnetically, not produced by a battery."
       },
       "correctAnswer": "b",
       "difficulty": "beginner"
@@ -27,10 +27,10 @@
         "d": "Mechanical pressure"
       },
       "explanations": {
-        "a": "No change → no induced current",
-        "b": "A change in magnetic flux induces emf, leading to eddy currents.",
-        "c": "Temperature is not the cause",
-        "d": "Pressure does not induce current"
+        "a": " A constant magnetic field does not induce eddy currents.",
+        "b": "A change in magnetic flux induces an emf, which gives rise to eddy currents in a conductor.",
+        "c": "Temperature is not the cause of eddy currents.",
+        "d": "Mechanical pressure does not induce an electric current."
       },
       "correctAnswer": "b",
       "difficulty": "beginner"
@@ -44,10 +44,10 @@
         "d": "Hooke's Law"
       },
       "explanations": {
-        "a": "Relates V, I, R",
-        "b": "Motion laws",
-        "c": "Eddy currents arise due to electromagnetic induction.",
-        "d": "Elasticity"
+        "a": "Ohm’s Law relates voltage, current, and resistance.",
+        "b": "Newton’s Laws describe the motion of objects.",
+        "c": "Eddy currents are produced by electromagnetic induction, as described by Faraday’s Law.",
+        "d": "Hooke’s Law describes the elastic behaviour of materials."
       },
       "correctAnswer": "c",
       "difficulty": "intermediate"
@@ -55,16 +55,16 @@
     {
       "question": "According to Lenz's Law, eddy currents:",
       "answers": {
-        "a": "Increase motion of magnet",
+        "a": "Increase the motion of the magnet",
         "b": "Oppose the cause producing them",
         "c": "Have no direction",
         "d": "Flow randomly"
       },
       "explanations": {
-        "a": "They resist motion, not increase it",
-        "b": "Induced currents always oppose the change in magnetic flux.",
-        "c": "They have definite direction",
-        "d": "Not random"
+        "a": "Eddy currents oppose the motion rather than increase it.",
+        "b": "According to Lenz’s Law, the induced eddy currents produce a magnetic field that opposes the change in magnetic flux that created them.",
+        "c": "Eddy currents flow in a definite direction.",
+        "d": "Their direction is determined by the change in magnetic flux, not randomly."
       },
       "correctAnswer": "b",
       "difficulty": "intermediate"
@@ -75,13 +75,13 @@
         "a": "Due to gravity",
         "b": "Due to air resistance",
         "c": "Due to eddy current opposition",
-        "d": "Due to friction with walls"
+        "d": "Due to friction with the walls"
       },
       "explanations": {
-        "a": "Gravity acts in both cases.",
-        "b": "Air resistance is very small",
-        "c": "Eddy currents create a magnetic field opposing motion, slowing the magnet.",
-        "d": "Magnet does not touch the walls"
+        "a": "Gravity acts in both conducting and non-conducting tubes.",
+        "b": "Air resistance is negligible compared to the effect of eddy currents",
+        "c": "The changing magnetic flux produced by the falling magnet induces eddy currents in the conducting tube. These currents create a magnetic field that opposes the magnet’s motion, slowing its fall.",
+        "d": "The magnet does not touch the walls of the tube."
       },
       "correctAnswer": "c",
       "difficulty": "advanced"
@@ -95,10 +95,10 @@
         "d": "Freely under gravity"
       },
       "explanations": {
-        "a": "No slowing effect ",
-        "b": " No retardation",
-        "c": "Incorrect",
-        "d": "No eddy currents → no opposing force → free fall. "
+        "a": "There is no mechanism to slow the magnet significantly.",
+        "b": "No retarding magnetic force is produced.",
+        "c": "The magnet falls normally under gravity.",
+        "d": "Since a non-conducting tube cannot support eddy currents, there is no opposing magnetic force. The magnet, therefore, falls freely under gravity."
       },
       "correctAnswer": "d",
       "difficulty": "beginner"
@@ -112,10 +112,10 @@
         "d": "Rubber"
       },
       "explanations": {
-        "a": "Poor conductors → negligible currents",
-        "b": "Poor conductors → negligible currents",
-        "c": "Copper is a good conductor → larger induced currents.",
-        "d": "Poor conductors → negligible currents"
+        "a": "Plastic is a poor electrical conductor.",
+        "b": "Wood is a poor electrical conductor.",
+        "c": "Copper is an excellent electrical conductor, so it supports large induced eddy currents when subjected to a changing magnetic flux.",
+        "d": " Rubber is an electrical insulator and produces negligible eddy currents."
       },
       "correctAnswer": "c",
       "difficulty": "intermediate"

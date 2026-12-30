@@ -1,0 +1,90 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "What does a compass needle indicate when placed near a bar magnet?",
+      "answers": {
+        "a": "Only the Earth’s magnetic field",
+        "b": "Only the magnet’s field",
+        "c": "The resultant of Earth’s field and magnet’s field",
+        "d": "Random direction"
+      },
+      "explanations": {
+        "a": "Earth’s field alone cannot be observed when another magnet is nearby.",
+        "b": "As Earth’s magnetic field is always present, the Magnet’s field alone cannot be observed.",
+        "c": "Since Earth’s magnetic field is always present, the needle aligns along the resultant direction of both fields.",
+        "d": "The direction is not random."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Why does the compass needle fail to show a fixed orientation at the neutral point?",
+      "answers": {
+        "a": "The compass needle loses its magnetism",
+        "b": "There is no magnetic field at the neutral point",
+        "c": "The compass needle points randomly",
+        "d": "The Earth’s field and magnet’s field cancel each other"
+      },
+      "explanations": {
+        "a": "The compass needle does not lose its magnetism.",
+        "b": "Magnetic fields are present, but they cancel each other.",
+        "c": "The needle does not point randomly, it cannot show one fixed direction as the net magnetic field is zero.",
+        "d": "At neutral points, the earth’s magnetic field and magnet’s field cancel each other. So the compass needle does not experience any net magnetic force and fails to show a fixed direction"
+      },
+      "correctAnswer": "d",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "The direction of magnetic field lines is taken as:",
+      "answers": {
+        "a": "North to South outside the magnet",
+        "b": "South to North outside the magnet",
+        "c": "East to West",
+        "d": "Random"
+      },
+      "explanations": {
+        "a": "By convention, the direction of magnetic field lines outside a magnet is from the North pole to the South pole.",
+        "b": "This is the direction inside the magnet.",
+        "c": "The direction of magnetic field lines never align in the east to west direction.",
+        "d": "The direction of magnetic field lines are not random."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What does magnetic moment depend on?",
+      "answers": {
+        "a": "Only pole strength",
+        "b": "Only length",
+        "c": "Pole strength and separation between poles",
+        "d": "Temperature"
+      },
+      "explanations": {
+        "a": "Length matters.",
+        "b": "Pole Strength matters.",
+        "c": "Magnetic moment M = P ×2L , so it depends on both pole strength and separation.",
+        "d": "Temperature is not involved here."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What is the SI unit of magnetic moment?",
+      "answers": {
+        "a": "Tesla",
+        "b": "Ampere-metre²",
+        "c": "Weber",
+        "d": "Newton"
+      },
+      "explanations": {
+        "a": "Tesla is the unit of magnetic field.",
+        "b": "Magnetic moment = current × area, so the unit becomes Ampere × metre² (A·m²).",
+        "c": "Weber is the unit of magnetic flux.",
+        "d": "Newton is the unit of force."
+      },
+      "correctAnswer": "b",
+      "difficulty": "advanced"
+    }
+  ]
+}

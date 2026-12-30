@@ -1,0 +1,1 @@
+To study the induced emf produced in a coil when a magnet is dropped through it, and to verify Faraday’s law of electromagnetic induction and Lenz’s law.

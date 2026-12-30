@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Mapping of Field Lines of a Bar Magnet</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/fieldlines.css">
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+        <style>.modal-box{ max-height:90vh; overflow-y:auto; }</style>
+    </head>
+
+    <body>
+        <div class="popup" id="popup"></div>
+        <div class="container">
+            <div class="title">
+                <img src="./images/logo_nitk.png" alt="logo" class="logo"/>
+                <h1>Mapping of Field Lines of a Bar Magnet</h1>
+            </div>
+            
+            <div class="main">
+                <div class="simulation-main">
+                    <div class="simulation">
+                        <h3 class="section-title">
+                            <span>Simulation</span>
+                            <button class="menu-icon" id="menuBtn">
+                                <div class="menu-line"></div>
+                                <div class="menu-line"></div>
+                                <div class="menu-line"></div>
+                            </button>
+                        </h3>
+                        <div class="task-section--simulation">
+                            <div class="section-canvas">
+                                <canvas id="simscreen"></canvas>
+                                <label class="fl-check"><input type="checkbox" id="showLines"> Show Magnetic Field Lines</label>
+<label class="fl-check fl-neutral"><input type="checkbox" id="showNeutral"> Show Neutral Points</label>
+                                <div id="status">Step 1: click Place Compass.</div>
+                                <div id="step"></div>
+                                <div class="canvas-overlay">
+                                    Drag to rotate • Scroll to zoom 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="var-controls">
+                        <div class="variables">
+<h3 class="section-title">Variables</h3>
+<div class="task-section--variables">
+<div class="fl-row"><label for="orientSelect">North pole towards:</label><select id="orientSelect" class="fl-box"><option value="1">North</option><option value="-1">South</option></select></div>
+<div class="fl-row"><label for="lenNumber">Magnet length 2L (cm) :</label><input type="number" id="lenNumber" class="fl-box" min="4" max="12" step="1" value="8"></div>
+<input type="range" id="lenSlider" class="fl-slider" min="4" max="12" step="1" value="8">
+<div class="fl-row"><label for="momNumber">Magnetic moment M (A m²) :</label><input type="number" id="momNumber" class="fl-box" min="0.2" max="2" step="0.1" value="0.8"></div>
+<input type="range" id="momSlider" class="fl-slider" min="0.2" max="2" step="0.1" value="0.8">
+</div></div>
+<div class="controls">
+<h3 class="section-title">Controls</h3>
+<div class="desktop-controls">
+<button class="ctrl-btn" id="compassBtn">Place Compass</button>
+<button class="ctrl-btn" id="magnetBtn">Place Magnet</button>
+<button class="ctrl-btn" id="markBtn">Mark Direction</button>
+<button class="ctrl-btn" id="traceBtn">Trace Field Line</button>
+<button class="ctrl-btn" id="neutralMarkBtn">Find Neutral Points</button>
+<button class="ctrl-btn" id="recordBtn">Calculate M &amp; P</button>
+<button class="ctrl-btn" id="resetBtn">Reset</button>
+</div></div></div></div>
+<div class="table">
+<h3 class="section-title">Results</h3>
+<div class="results-section"><table class="fl-table"><tr><th>North pole towards</th><th>North</th><th>South</th></tr><tr><th>2L (cm)</th><td id="len1">–</td><td id="len-1">–</td></tr><tr><th>M set (A m²)</th><td id="mom1">–</td><td id="mom-1">–</td></tr><tr><th>Neutral points</th><td id="pos1">–</td><td id="pos-1">–</td></tr><tr><th>d (cm)</th><td id="d1">–</td><td id="d-1">–</td></tr><tr><th>M calculated (A m²)</th><td id="calc1">–</td><td id="calc-1">–</td></tr><tr><th>P (A m)</th><td id="p1">–</td><td id="p-1">–</td></tr></table><p id="observation">Waiting for experiment...</p></div></div></div>
+<footer class="footer">
+                <p class="footer-copy">
+                    © Copyright @ SOLVE - NITK
+                </p>
+            </footer>
+        </div>
+
+        <div id="procedureModal" class="modal-backdrop">
+            <div class="modal-box">
+                <button class="modal-close" id="closeModal">
+                    &times;
+                </button>
+                <h3>Experiment Procedure</h3>
+                <ol>
+<li>Click <b>Place Compass</b>. The geographic North and South directions are displayed and aligned.</li>
+<li>Click <b>Place Magnet</b>. It is placed at the centre, with its north pole facing geographic North.</li>
+<li>The compass is placed near the north pole of the magnet.</li>
+<li>Click the north end of the needle (or <b>Mark Direction</b>). A short line segment shows the local field direction.</li>
+<li>Move the compass so its south end is at the end of the previous segment, and mark again. Repeat to trace the complete field line on both sides of the magnet. After a few marks of your own, <b>Trace Field Line</b> unlocks.</li>
+<li>Repeat from different starting positions to get several field lines.</li>
+<li>Click <b>Find Neutral Points</b>. Move the compass along the horizontal axis through the centre of the magnet (along the magnet’s axis when its north pole faces South), and mark both neutral points.</li>
+<li>Note the distance between the neutral points (2d) and the length of the magnet (2L).</li>
+<li>Click <b>Calculate M &amp; P</b>.</li>
+<li>Choose <b>South</b> for the north pole, repeat, and compare the locations of the neutral points.</li>
+            </ol>
+            </div>
+        </div>
+        
+        <script src="js/script.js" defer></script>
+    </body>
+</html>

@@ -1,0 +1,1 @@
+## Mapping of Field Lines of a Bar Magnet
