@@ -9,7 +9,7 @@
   "experiments": [
     {
       "id": "analysis-of-induced-emf-in-a-coil-due-to-a-falling-magnet",
-      "title": "Analysis of Induced EMF Developed in a Coil as a Magnet Drops Through It",
+      "title": "Analysis of Electromagnetic Induction in a Coil due to a Falling Magnet",
       "path": "./experiments/analysis-of-induced-emf-in-a-coil-due-to-a-falling-magnet",
       "enabled": true
     },
@@ -27,26 +27,14 @@
       "enabled": true
     },
     {
-      "id": "determination-of-ballistic-constant-using-hibberts-magnetic-standard",
-      "title": "Determination of Ballistic Constant with Hibbert's Magnetic Standard",
-      "path": "./experiments/determination-of-ballistic-constant-using-hibberts-magnetic-standard",
-      "enabled": true
-    },
-    {
       "id": "mirror-galvanometer-determination-of-figure-of-merit",
-      "title": "Mirror Galvanometer – Determination of the Figure of Merit",
+      "title": "Mirror Galvanometer",
       "path": "./experiments/mirror-galvanometer-determination-of-figure-of-merit",
       "enabled": true
     },
     {
-      "id": "mutual-inductance-and-coefficient-of-coupling-using-andersons-bridge",
-      "title": "Mutual Inductance and Coefficient of Coupling Using Anderson's Bridge",
-      "path": "./experiments/mutual-inductance-and-coefficient-of-coupling-using-andersons-bridge",
-      "enabled": true
-    },
-    {
       "id": "parallel-plate-capacitor",
-      "title": "Parallel Plate Capacitor – Verification of the Relationship Between Capacitance and Plate Area and Determination of Dielectric Constant",
+      "title": "Capacitance of a Parallel Plate Capacitor",
       "path": "./experiments/parallel-plate-capacitor",
       "enabled": true
     },
@@ -65,7 +53,7 @@
     },
     {
       "id": "electric-field-due-to-parallel-plates",
-      "title": "Electric Field due to Parallel Plates",
+      "title": "Electric field due to charged parallel plates",
       "path": "./experiments/electric-field-due-to-parallel-plates",
       "hasApparatus": true,
       "enabled": true
