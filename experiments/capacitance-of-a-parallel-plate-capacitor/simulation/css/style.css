@@ -1228,6 +1228,10 @@ input[type="range"]::-moz-range-thumb{
     width:32px;
 }
 
+#gaugeMeasurementModal .ms-slider::-webkit-slider-runnable-track{
+    height:4px;
+}
+
 .area-variables .slider-row{
     width:90px;          
     margin-left:auto;

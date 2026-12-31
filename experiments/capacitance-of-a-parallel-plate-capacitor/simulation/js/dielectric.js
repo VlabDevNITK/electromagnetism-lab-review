@@ -7,8 +7,8 @@
     const PLATE_GAP_M = PLATE_GAP_MM * 1e-3;
     const BASE_AIR_CAPACITANCE = EPSILON_0 * PLATE_AREA_M2 / PLATE_GAP_M * 1e12;
     const MAX_TRIALS = 5;
-    const MIN_DIELECTRIC_THICKNESS_MM = 1.00;
-    const DEFAULT_DIELECTRIC_THICKNESS_MM = MIN_DIELECTRIC_THICKNESS_MM;
+    const MIN_DIELECTRIC_THICKNESS_MM = 0.01;
+    const DEFAULT_DIELECTRIC_THICKNESS_MM = PLATE_GAP_MM;
     let measuredThicknessMM = DEFAULT_DIELECTRIC_THICKNESS_MM;
     let scene, camera, renderer, controls, container, canvas, raycaster, pointer;
     let apparatusGroup, dielectricMesh, screwGaugeGroup, meterGroup, tooltip;
@@ -63,6 +63,7 @@
         createTooltip();
         createGaugeModal();
         initThreeScene();
+        buildExtras();
         bindDomEvents();
         setInitialState();
         animate();
@@ -128,7 +129,7 @@
         addLabel(base, "Mounting Base");
         apparatusGroup.add(base);
         const standMaterial = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.25, metalness: 0.1 });
-        const standGeometry = new THREE.CylinderGeometry(0.14, 0.16, 1.0, 20);
+        const standGeometry = spool(1.0, 0.2, 0.11);
         const standPositions = [[-3.2, -1.35], [-3.2, 1.35], [0.2, -1.35], [0.2, 1.35]];
         standPositions.forEach(([x, z], index) => {
             const stand = new THREE.Mesh(standGeometry, standMaterial);
@@ -150,25 +151,110 @@
         upperPlate.receiveShadow = true;
         addLabel(upperPlate, "Movable Capacitor Plate");
         apparatusGroup.add(upperPlate);
-        const knobGeometry = new THREE.CylinderGeometry(0.2, 0.24, 0.45, 20);
+        parts.upper = upperPlate;
+        const knobGeometry = spool(0.42, 0.22, 0.11);
         const knobMaterial = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.3 });
         [-2.7, -0.3].forEach(x => {
             const knob = new THREE.Mesh(knobGeometry, knobMaterial);
-            knob.position.set(x, 1.95, 0);
+            knob.position.set(x, 1.91, -0.9);
             addLabel(knob, "Insulating Plate Handle");
             apparatusGroup.add(knob);
         });
         const terminalGeometry = new THREE.CylinderGeometry(0.08, 0.08, 0.3, 16);
         const fixedTerminal = new THREE.Mesh(terminalGeometry, new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.4 }));
-        fixedTerminal.position.set(-3.2, 1.45, -1.3);
+        fixedTerminal.position.set(-3.62, 1.3, -1.3);   // side edge, not on top
+        fixedTerminal.rotation.z = Math.PI / 2;
         addLabel(fixedTerminal, "Negative Capacitor Terminal");
         apparatusGroup.add(fixedTerminal);
         const upperTerminal = new THREE.Mesh(terminalGeometry, new THREE.MeshStandardMaterial({ color: 0xef4444, metalness: 0.4, roughness: 0.3 }));
         upperTerminal.position.set(-3.2, 1.85, 1.3);
         addLabel(upperTerminal, "Positive Capacitor Terminal");
         apparatusGroup.add(upperTerminal);
+        parts.terminal = upperTerminal;
         scene.add(apparatusGroup);
     }
+const parts = {};
+    let holder, holderWire, gapMark, showDistance = false;
+
+    function spool(h, flange, neck) {
+        const half = h / 2, lip = h * 0.18;
+        return new THREE.LatheGeometry([[0, -half], [flange, -half], [flange, -half + lip], [neck, -half + lip],
+            [neck, half - lip], [flange, half - lip], [flange, half], [0, half]].map(p => new THREE.Vector2(p[0], p[1])), 28);
+    }
+    function mesh(parent, geometry, color, x, y, z, label) {
+        const m = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color, roughness: 0.4 }));
+        m.position.set(x, y, z);
+        if (label) addLabel(m, label);
+        parent.add(m);
+        return m;
+    }
+    function textSprite(text, width) {
+        const c = document.createElement("canvas"); c.width = 512; c.height = 96;
+        const g = c.getContext("2d");
+        g.fillStyle = "#fff"; g.fillRect(0, 0, 512, 96);
+        g.fillStyle = "#111"; g.font = "bold 40px Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText(text, 256, 50);
+        const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+        sprite.scale.set(width, width * 96 / 512, 1);
+        return sprite;
+    }
+    function setPlateMode(mode) {
+        const vertical = mode === "vertical";
+        holder.visible = holderWire.visible = vertical;
+        parts.red.visible = parts.terminal.visible = !vertical;
+    }
+    function panel(css, html) {
+        const box = document.createElement("div");
+        box.style.cssText = "position:absolute;z-index:20;background:#087f78;color:#fff;padding:8px 12px;border-radius:6px;font-size:13px;display:flex;gap:14px;" + css;
+        box.innerHTML = html;
+        $("simulationCanvasContainer").appendChild(box);
+        return box;
+    }
+    // ===== HORIZONTAL PLATE OPTION (START) =====
+    // To remove the horizontal option later: set HORIZONTAL_OPTION to false.
+    // (To delete the code too, remove this block and its call "buildModeSelector();".)
+    const HORIZONTAL_OPTION = false;
+    function buildModeSelector() {
+        if (!HORIZONTAL_OPTION) return;
+        panel("left:10px;bottom:10px;",
+            '<label><input type="radio" name="plateMode" value="vertical" checked> Vertical plate</label>' +
+            '<label><input type="radio" name="plateMode" value="horizontal"> Horizontal plate</label>')
+            .addEventListener("change", e => setPlateMode(e.target.value));
+    }
+    // ===== HORIZONTAL PLATE OPTION (END) =====
+    function buildExtras() {
+        // side holder clamping the movable plate, with its own wire (vertical option)
+        holder = new THREE.Group();
+        [0.09, -0.09].forEach(y => mesh(holder, new THREE.BoxGeometry(0.9, 0.09, 0.16), 0xa8b0b8, 2.15, y, 0, "Plate Holder"));
+        mesh(holder, new THREE.BoxGeometry(0.2, 0.62, 0.3), 0xa8b0b8, 2.65, 0, 0, "Plate Holder");
+        mesh(holder, new THREE.CylinderGeometry(0.15, 0.15, 0.24, 24), 0x111111, 2.87, 0, 0, "Plate Holder").rotation.z = Math.PI / 2;
+        parts.upper.add(holder);
+        const path = new THREE.CatmullRomCurve3([[1.48, 1.65, 0], [2.1, 1.9, 0.6], [2.8, 1.75, 2.2], [3.8, 0.7, 2.3], [3.9, 0.675, 1.45]]
+            .map(p => new THREE.Vector3(...p)));
+        holderWire = mesh(scene, new THREE.TubeGeometry(path, 80, 0.04, 8, false), 0xd92d20, 0, 0, 0, "Positive Connecting Wire");
+        // power supply for the meter only (not connected to the plates)
+        // mesh(scene, new THREE.BoxGeometry(1.5, 1.1, 1.3), 0x1e3a5f, 6.9, 0.68, 0.4, "Power Supply (for the meter)");
+        // const cord = new THREE.CatmullRomCurve3([[6.9, 0.35, 1.05], [6.5, 0.2, 1.8], [5.9, 0.3, 1.1], [5.65, 0.5, 0.5]]
+        //     .map(p => new THREE.Vector3(...p)));
+        // mesh(scene, new THREE.TubeGeometry(cord, 40, 0.05, 8, false), 0x111111, 0, 0, 0, "Power Supply Cable");
+        // const name = textSprite("POWER SUPPLY", 1.6); name.position.set(6.9, 1.55, 0.4); scene.add(name);
+        // constant separation d, hidden until asked for
+        gapMark = new THREE.Group();
+        mesh(gapMark, new THREE.CylinderGeometry(0.02, 0.02, 0.25, 8), 0xdc2626, -3.75, 1.475, 1.6);
+        [[1.56, 0], [1.39, Math.PI]].forEach(([y, turn]) => { mesh(gapMark, new THREE.ConeGeometry(0.07, 0.09, 12), 0xdc2626, -3.75, y, 1.6).rotation.z = turn; });
+        const text = textSprite("d = " + PLATE_GAP_MM.toFixed(2) + " mm (constant)", 2.4);
+        text.position.set(-5.05, 1.475, 1.6); gapMark.add(text);
+        gapMark.visible = false; scene.add(gapMark);
+
+        buildModeSelector();
+        const toggle = panel("right:22px;top:10px;cursor:pointer;", '<label ><input type="radio"> Show distance d</label>');
+        const meter = $("digitalMeterDisplay");
+        if (meter) toggle.style.top = (meter.offsetTop + meter.offsetHeight + 8) + "px";
+        const radio = toggle.querySelector("input");
+        radio.addEventListener("click", () => { showDistance = !showDistance; radio.checked = gapMark.visible = showDistance; });
+        setPlateMode("vertical");   // default
+    }
+
     function buildDielectricSheet() {
         const geometry = new THREE.BoxGeometry(3.95, 0.14, 3.15);
         const material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.3, transmission: 0, transparent: true, opacity: 0.65, side: THREE.DoubleSide, depthWrite: false });
@@ -309,7 +395,7 @@
         const redMaterial = new THREE.MeshStandardMaterial({ color: 0xd92d20, roughness: 0.4 });
         const blackMaterial = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.5 });
         const blackPoints = [
-            new THREE.Vector3(-3.2, 1.45, -1.3),
+            new THREE.Vector3(-3.77, 1.3, -1.3),
             new THREE.Vector3(-3.5, 0.8, -1.9),
             new THREE.Vector3(-3.0, 0.42, 2.7),
             new THREE.Vector3(0.5, 0.42, 3.0),
@@ -333,6 +419,7 @@
         const redWire = new THREE.Mesh(new THREE.TubeGeometry(redCurve, 80, 0.04, 8, false), redMaterial);
         addLabel(redWire, "Positive Connecting Wire");
         scene.add(redWire);
+        parts.red = redWire;
     }
     function createTooltip() {
         tooltip = $("componentTooltip");
@@ -410,7 +497,7 @@
                 #gaugeMeasurementModal .ms-drag-hint strong { color: #4f8ef7; }
                 #gaugeMeasurementModal .ms-range-badge { position: absolute; top: 12px; left: 14px; font-size: 0.72rem; color: #397f7b; background: rgba(245, 200, 66, 0.08); border: 1px solid rgba(245, 200, 66, 0.25); border-radius: 6px; padding: 3px 8px; font-weight: 600; }
                 #gaugeMeasurementModal .ms-step-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 8px 12px; background: #e5f5f3; border: 1px solid #b8dfdc; border-radius: 10px; }
-                #gaugeMeasurementModal .ms-slider { flex: 1; min-width: 180px; height: 6px; border-radius: 3px; background: #1f2535; outline: none; cursor: pointer; accent-color: #089b93; }
+                #gaugeMeasurementModal .ms-slider { width: 60%; max-width: 100%; margin: 0 auto 6px; min-width: 180px; height: 6px; border-radius: 3px; background: #1f2535; outline: none; cursor: pointer; accent-color: #089b93; }
                 #gaugeMeasurementModal .ms-btn-sm { padding: 5px 11px; font-size: 0.78rem; font-weight: 600; border-radius: 6px; border: 1px solid #9bcac6; background: #d9efed; color: #174746; cursor: pointer; transition: all 0.15s; }
                 #gaugeMeasurementModal .ms-btn-sm:hover { background: #28324a; border-color: #089b93; color: #ffffff; }
                 #gaugeMeasurementModal .ms-info-row { display: grid; grid-template-columns: 160px auto 1fr; gap: 12px; align-items: stretch; }
@@ -462,7 +549,7 @@
                 #gaugeMeasurementModal .ms-drag-hint { bottom: 10px; left: 18px; color: #557573; font-size: .74rem; }
                 #gaugeMeasurementModal .ms-drag-hint strong { color: #087f79; }
                 #gaugeMeasurementModal .ms-range-badge { top: 12px; left: 16px; color: #236b67; background: #e7f7f4; border-color: #c6e7e2; border-radius: 999px; padding: 5px 11px; }
-                #gaugeMeasurementModal .ms-step-controls { justify-content: space-between; gap: 9px; padding: 10px 14px; background: #f0f8f7; border-color: #d1e8e5; border-radius: 12px; }
+                #gaugeMeasurementModal .ms-step-controls { justify-content: center; gap: 9px; padding: 10px 14px; background: #f0f8f7; border-color: #d1e8e5; border-radius: 12px; }
                 #gaugeMeasurementModal .ms-slider { accent-color: #0b9f96; background: #c4d9d7; }
                 #gaugeMeasurementModal .ms-btn-sm { min-height: 34px; padding: 6px 12px; background: #fff; border-color: #c4dfdc; color: #245b58; border-radius: 8px; }
                 #gaugeMeasurementModal .ms-btn-sm:hover { background: #e1f4f1; border-color: #0b9f96; color: #075e59; }
@@ -512,7 +599,7 @@
                 <header class="ms-header">
                     <div>
                         <h2 class="ms-header-title" id="msDialogTitle">Micrometer Screw Gauge Simulator</h2>
-                        <div class="ms-sub">Outside Micrometer &bull; Range: <strong>1.00 &ndash; 15.00 mm</strong> &bull; LC: <strong>0.01 mm</strong> &bull; Sample: <strong id="gaugeMaterialName">Plastic</strong></div>
+                        <div class="ms-sub">Outside Micrometer &bull; Range: <strong>0.01 &ndash; 1.00 mm</strong> &bull; LC: <strong>0.01 mm</strong> &bull; Sample: <strong id="gaugeMaterialName">Plastic</strong></div>
                     </div>
                     <button id="closeGaugeModal" class="ms-close" type="button" aria-label="Close">&times;</button>
                 </header>
@@ -575,10 +662,10 @@
                                 <circle cx="623" cy="115" r="3.5" fill="#64748b"/>
                             </g>
                         </svg>
-                        <div class="ms-drag-hint">&larr; Drag <strong>thimble</strong> to adjust &rarr; &nbsp;|&nbsp; Max: 15.00 mm</div>
+                        <div class="ms-drag-hint">&larr; Drag <strong>thimble</strong> to adjust &rarr; &nbsp;|&nbsp; Allowed: 0.01–1.00 mm (d = 1.00 mm)</div>
                     </div>
                     <div class="ms-step-controls">
-                        <input type="range" id="msInteractiveSlider" class="ms-slider" min="1.00" max="15.00" step="0.01" value="1.00">
+                        <input type="range" id="msInteractiveSlider" class="ms-slider" min="0.01" max="1.00" step="0.01" value="1.00">
                         <button type="button" class="ms-btn-sm" id="msStepDown10">-0.10 mm</button>
                         <button type="button" class="ms-btn-sm" id="msStepDown1">-0.01 mm</button>
                         <button type="button" class="ms-btn-sm" id="msStepUp1">+0.01 mm</button>
@@ -621,7 +708,7 @@
                 </div>
                 <footer class="ms-footer">
                     <span class="ms-footer-label">Recorded Thickness:</span>
-                    <input type="number" id="gaugeMeasuredThickness" class="ms-footer-input" min="1.00" max="15.00" step="0.01" value="1.00">
+                    <input type="number" id="gaugeMeasuredThickness" class="ms-footer-input" min="0.01" max="1.00" step="0.01" value="1.00">
                     <span style="font-size:0.85rem;font-weight:600;color:#6b7a99;">mm</span>
                     <span class="ms-spacer"></span>
                     <button type="button" id="confirmGaugeMeasurement" class="ms-btn ms-btn-record">&check; Record Thickness</button>
@@ -650,8 +737,8 @@
         getEl("msResetZero").addEventListener("click", () => setGaugeThickness(MIN_DIELECTRIC_THICKNESS_MM));
         getEl("gaugeMeasuredThickness").addEventListener("change", () => {
             const val = parseFloat(getEl("gaugeMeasuredThickness").value);
-            if (!isNaN(val) && val >= MIN_DIELECTRIC_THICKNESS_MM && val <= 15.00) { setGaugeThickness(val); }
-            else { showPopup("Dielectric sheet thickness must be at least 1.00 mm and not more than 15.00 mm."); setGaugeThickness(Math.max(MIN_DIELECTRIC_THICKNESS_MM, Math.min(15.00, isNaN(val) ? MIN_DIELECTRIC_THICKNESS_MM : val))); }
+            if (!isNaN(val) && val >= MIN_DIELECTRIC_THICKNESS_MM && val <= PLATE_GAP_MM) { setGaugeThickness(val); }
+            else { showPopup("Dielectric sheet thickness must be between 0.01 mm and " + PLATE_GAP_MM.toFixed(2) + " mm."); setGaugeThickness(Math.max(MIN_DIELECTRIC_THICKNESS_MM, Math.min(PLATE_GAP_MM, isNaN(val) ? DEFAULT_DIELECTRIC_THICKNESS_MM : val))); }
         });
         getEl("confirmGaugeMeasurement").addEventListener("click", recordGaugeThickness);
         const thimbleAssembly = modal.querySelector("#msThimbleAssembly");
@@ -698,7 +785,7 @@
     function setGaugeThickness(val) {
         let clamped = Math.round(val * 100) / 100;
         if (clamped < MIN_DIELECTRIC_THICKNESS_MM) clamped = MIN_DIELECTRIC_THICKNESS_MM;
-        if (clamped > 15.00) clamped = 15.00;
+        if (clamped > PLATE_GAP_MM) clamped = PLATE_GAP_MM;
         gaugeTotalThicknessMM = clamped;
         const modal = $("gaugeMeasurementModal");
         if (!modal) return;
@@ -769,7 +856,7 @@
         const modal = $("gaugeMeasurementModal");
         if (!modal) return;
         const maxSheetW = 45;
-        const sheetWidth = (Math.min(thicknessMM, 15.0) / 15.0) * maxSheetW;
+        const sheetWidth = (Math.min(thicknessMM, PLATE_GAP_MM) / PLATE_GAP_MM) * maxSheetW;
         const sheetRect = modal.querySelector("#msSheetRect");
         const sheetLabel = modal.querySelector("#msSheetLabel");
         if (sheetRect) {
@@ -803,7 +890,7 @@
             spindleTip.setAttribute("x1", spindleLeftX.toFixed(1));
             spindleTip.setAttribute("x2", spindleLeftX.toFixed(1));
         }
-        const thimbleXOffset = Math.min(thicknessMM, 15.0) * 7.0;
+        const thimbleXOffset = (Math.min(thicknessMM, PLATE_GAP_MM) / PLATE_GAP_MM) * 7.0;
         const thimbleAssembly = modal.querySelector("#msThimbleAssembly");
         if (thimbleAssembly) {
             thimbleAssembly.setAttribute("transform", `translate(${(-119 + thimbleXOffset).toFixed(1)}, 0)`);
@@ -855,12 +942,22 @@
         const modal = $("gaugeMeasurementModal");
         const input = modal.querySelector("#gaugeMeasuredThickness");
         const reading = parseFloat(input.value);
-        if (isNaN(reading) || reading < MIN_DIELECTRIC_THICKNESS_MM || reading > 15.00) {
-            showPopup("Enter a valid thickness between 1.00 mm and 15.00 mm.");
+        if (isNaN(reading) || reading < MIN_DIELECTRIC_THICKNESS_MM || reading > PLATE_GAP_MM) {
+            showPopup("Enter a thickness from 0.01 mm to 1.00 mm. It cannot exceed the fixed plate gap.");
             if (input) input.focus();
             return;
         }
-        measuredThicknessMM = Math.round(reading * 100) / 100;
+        const roundedReading = Math.round(reading * 100) / 100;
+        const duplicateThickness = recordedTrials.some(item =>
+            item.material === currentMaterial &&
+            Math.abs(Number(item.t) - roundedReading) < 0.005
+        );
+        if (duplicateThickness) {
+            showPopup(currentMaterial + " with thickness " + roundedReading.toFixed(2) + " mm is already recorded. Please change the thickness and record a different value.");
+            if (input) input.focus();
+            return;
+        }
+        measuredThicknessMM = roundedReading;
         thicknessMeasured = true;
         if (thicknessBox) { thicknessBox.value = measuredThicknessMM.toFixed(2); }
         if (micrometerReadingText) { micrometerReadingText.textContent = measuredThicknessMM.toFixed(2) + " mm"; }
@@ -1014,7 +1111,7 @@
             measureThicknessBtn.disabled = false;
             insertBtn.disabled = true;
             calculateBtn.disabled = true;
-            showPopup("Experiment started. Air capacitance C = " + airCapacitance.toFixed(2) + " pF.");
+            showPopup("Plate separation d is kept constant at 1.00 mm. Measure the sheet thickness t; it must satisfy 0.01 mm ≤ t ≤ d. For t < d, the air gap is included in the capacitance calculation.");
         });
         measureThicknessBtn.addEventListener("click", () => {
             if (!experimentStarted) {
@@ -1064,7 +1161,10 @@
                 showPopup("Select a material before recording a reading.");
                 return;
             }
-            const computedK = dielectricCapacitance / airCapacitance;
+            const ratio = dielectricCapacitance / airCapacitance;
+            const t = measuredThicknessMM * 1e-3;
+            const d = PLATE_GAP_M;
+            const computedK = t >= d - 1e-9 ? ratio : t / ((d / ratio) - d + t);
             if (kBox) { kBox.value = computedK.toFixed(2); }
             recordedTrials.push({
                 trial: recordedTrials.length + 1,
@@ -1090,7 +1190,7 @@
                 if (kBox) kBox.value = "0.00";
                 if (digitalMeterText) { digitalMeterText.textContent = airCapacitance.toFixed(2) + " pF"; }
                 updateMeterTexture(airCapacitance);
-                showPopup("Trial " + recordedTrials.length + " recorded (" + currentMaterial + ", t = " + measuredThicknessMM.toFixed(2) + " mm). Select any material for Trial " + (recordedTrials.length + 1) + ".");
+                showPopup("Trial " + recordedTrials.length + " recorded (" + currentMaterial + ", t = " + measuredThicknessMM.toFixed(2) + " mm). Select a material and use a new thickness for Trial " + (recordedTrials.length + 1) + ".");
             } else {
                 materialSelect.disabled = true;
                 measureThicknessBtn.disabled = true;
@@ -1112,9 +1212,9 @@
             const trialNumber = index + 1;
             const item = recordedTrials.find(reading => reading.trial === trialNumber);
             if (item) {
-                row.innerHTML = `<td><strong>${item.trial}</strong></td><td>${item.area}</td><td>${item.c}</td><td>${item.cPrime}</td><td>${item.t}</td><td><strong>${item.k}</strong></td>`;
+                row.innerHTML = `<td><strong>${item.trial}</strong></td><td>${item.material}</td><td>${item.area}</td><td>${item.c}</td><td>${item.cPrime}</td><td>${item.t}</td><td><strong>${item.k}</strong></td>`;
             } else {
-                row.innerHTML = `<td>${trialNumber}</td><td></td><td></td><td></td><td></td><td></td>`;
+                row.innerHTML = `<td>${trialNumber}</td><td></td><td></td><td></td><td></td><td></td><td></td>`;
             }
         });
         if (recordedTrials.length === 0) {
@@ -1157,7 +1257,10 @@
                 animProgress = 1;
                 isInserting = false;
                 dielectricInserted = true;
-                dielectricCapacitance = airCapacitance * currentK;
+                const t = Math.min(measuredThicknessMM, PLATE_GAP_MM) * 1e-3;
+                const d = PLATE_GAP_M;
+                const effectiveGap = (d - t) + (t / currentK);
+                dielectricCapacitance = BASE_AIR_CAPACITANCE * (d / effectiveGap);
                 if (cPrimeBox) { cPrimeBox.value = dielectricCapacitance.toFixed(2); }
                 if (digitalMeterText) { digitalMeterText.textContent = dielectricCapacitance.toFixed(2) + " pF"; }
                 updateMeterTexture(dielectricCapacitance);

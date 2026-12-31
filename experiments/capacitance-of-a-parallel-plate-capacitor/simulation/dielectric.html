@@ -121,6 +121,7 @@
                                     <thead>
                                         <tr>
                                             <th>Trial No.</th>
+                                            <th>Material</th>
                                             <th>Area A<br>(cm²)</th>
                                             <th>C<br>(pF) </th>
                                             <th> C′<br> (pF) </th>
@@ -136,9 +137,11 @@
                                             <td></td>
                                             <td></td>
                                             <td></td>
+                                            <td></td>
                                         </tr>
                                         <tr>
                                             <td>2</td>
+                                            <td></td>
                                             <td></td>
                                             <td></td>
                                             <td></td>
@@ -152,6 +155,7 @@
                                             <td></td>
                                             <td></td>
                                             <td></td>
+                                            <td></td>
                                         </tr>
                                         <tr>
                                             <td>4</td>
@@ -160,9 +164,11 @@
                                             <td></td>
                                             <td></td>
                                             <td></td>
+                                            <td></td>
                                         </tr>
                                         <tr>
                                             <td>5</td>
+                                            <td></td>
                                             <td></td>
                                             <td></td>
                                             <td></td>
@@ -246,7 +252,7 @@
                     initExperiment();
                 }
                 const popup = document.getElementById("popup");
-                popup.textContent = "Click on Start Experiment after selecting the dielectric materialqq.";
+                popup.textContent = "Plate separation d is fixed at 1.00 mm. Measure the dielectric thickness t; it must not exceed d (1.00 mm).";
                 popup.classList.add("show");
                 popup._timer = setTimeout(function () {
                     popup.classList.remove("show");

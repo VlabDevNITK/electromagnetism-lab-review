@@ -76,6 +76,7 @@
         initThreeScene();
         bindDomEvents();
         updateSimulationArea(currentArea);
+        setPlateMode("vertical");   // default
         updateTableUI();
         animate();
     };
@@ -181,7 +182,7 @@
         apparatus.add(base);
         const standHeight = FIXED_PLATE_BOTTOM - BASE_TOP_Y;
         const standCenterY = (BASE_TOP_Y + FIXED_PLATE_BOTTOM) / 2;
-        const standGeometry = new THREE.CylinderGeometry(0.14,0.16,standHeight,24);
+        const standGeometry = spoolGeometry(standHeight, 0.2, 0.11);
         const standPositions = [
             [-3.6, -1.2],
             [-3.6, 1.2],
@@ -249,7 +250,7 @@
             0
         );
         fixedPlate.castShadow = true;
-        fixedPlate.receiveShadow = true;
+        fixedPlate.receiveShadow = false;
         tagInteractive(fixedPlate, "Fixed Capacitor Plate");
         apparatus.add(fixedPlate);
         const fixedTerminal = new THREE.Mesh(
@@ -265,7 +266,8 @@
                 roughness: 0.3
             })
         );
-        fixedTerminal.position.set( FIXED_X + 1.6, FIXED_Y + 0.15, 1);
+        fixedTerminal.position.set(FIXED_X + PLATE_LENGTH / 2 + 0.12, FIXED_Y, 1);
+        fixedTerminal.rotation.z = Math.PI / 2;
         tagInteractive(fixedTerminal, "Fixed Plate Binding Post");
         apparatus.add(fixedTerminal);
         movablePlate = new THREE.Group();
@@ -281,12 +283,7 @@
         movablePlateMesh.receiveShadow = true;
         tagInteractive(movablePlateMesh,"Movable Capacitor Plate - Drag to Adjust Area");
         movablePlate.add(movablePlateMesh);
-        const knobGeometry = new THREE.CylinderGeometry(
-            0.18,
-            0.22,
-            0.42,
-            20
-        );
+        const knobGeometry = spoolGeometry(0.42, 0.21, 0.11);
         const knobMaterial = new THREE.MeshStandardMaterial({
             color: 0xf59e0b,
             roughness: 0.3,
@@ -294,7 +291,7 @@
         });
         [-1, 1].forEach(function (x) {
             const knob = new THREE.Mesh(knobGeometry,knobMaterial);
-            knob.position.set(x, 0.26, 0);
+            knob.position.set(x * 1.35, 0.26, -0.9);
             tagInteractive(knob, "Insulated Adjustment Knob");
             movablePlate.add(knob);
         });
@@ -333,10 +330,15 @@
         movablePlate.position.set( areaToMovableX(currentArea), MOVABLE_Y, 0);
         apparatus.add(movablePlate);
         scene.add(apparatus);
+        buildHolder();
+        holder.visible = false;
+        buildModeSelector();
+        buildDistanceToggle();
+        // buildPowerSupply();
     }
     function buildCapacitanceMeter() {
         const meterGroup = new THREE.Group();
-        meterGroup.position.set(4.8, 0.125, 0);
+        meterGroup.position.set(6.0, 0.125, 0);
         const body = new THREE.Mesh(
             new THREE.BoxGeometry(2.4, 2, 2.6),
             new THREE.MeshStandardMaterial({
@@ -494,7 +496,165 @@
         tagInteractive(blackWireMesh,"Negative Connecting Lead");
         scene.add(blackWireMesh);
     }
+    let plateMode = "vertical";
+    let holder;
+    function spoolGeometry(h, flange, neck) {
+        const half = h / 2, lip = h * 0.18;
+        const profile = [[0, -half], [flange, -half], [flange, -half + lip], [neck, -half + lip],
+            [neck, half - lip], [flange, half - lip], [flange, half], [0, half]];
+        return new THREE.LatheGeometry(profile.map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 28);
+    }
+    // side holder of the movable plate (vertical option)
+    function buildHolder() {
+        holder = new THREE.Group();
+        const grey = new THREE.MeshStandardMaterial({color: 0xa8b0b8, metalness: 0.5, roughness: 0.4});
+        const black = new THREE.MeshStandardMaterial({color: 0x111111, roughness: 0.5});
+        function part(geometry, material, x, y, z) {
+            const mesh = new THREE.Mesh(geometry, material);
+            mesh.position.set(x, y, z);
+            tagInteractive(mesh, "Movable Plate Holder");
+            holder.add(mesh);
+            return mesh;
+        }
+        const end = PLATE_LENGTH / 2;
+        // rods overlap the plate edge (plate is 0.1 thick) so they clamp it with no gap
+        [0.09, -0.09].forEach(function (y) { part(new THREE.BoxGeometry(0.9, 0.09, 0.16), grey, end + 0.15, y, 0); });
+        part(new THREE.BoxGeometry(0.2, 0.62, 0.3), grey, end + 0.65, 0, 0);
+        part(new THREE.CylinderGeometry(0.15, 0.15, 0.24, 24), black, end + 0.87, 0, 0).rotation.z = Math.PI / 2;
+        movablePlate.add(holder);
+    }
+    function setPlateMode(mode) {
+        plateMode = mode;
+        const vertical = mode === "vertical";
+        movablePlate.position.y = vertical ? 2.55 : MOVABLE_Y;
+        holder.visible = vertical;
+        scene.traverse(function (object) {
+            const label = object.userData.label || "";
+            if (label.indexOf("Sliding") === 0) object.visible = !vertical;
+            if (label === "Movable Plate Binding Post") object.visible = !vertical;
+        });
+        updateWireCurves();
+        showGap();
+    }
+    // ===== HORIZONTAL PLATE OPTION (START) =====
+    // To remove the horizontal option later: set HORIZONTAL_OPTION to false.
+    // (To delete the code too, remove this block and its call "buildModeSelector();".
+    //  The vertical plate is already the default, so it keeps working.)
+    const HORIZONTAL_OPTION = false;
+    function buildModeSelector() {
+        if (!HORIZONTAL_OPTION) return;
+        const box = document.createElement("div");
+        box.style.cssText = "position:absolute;left:10px;bottom:10px;z-index:20;background:#087f78;color:#fff;padding:8px 12px;border-radius:6px;font-size:13px;display:flex;gap:14px;";
+        box.innerHTML = '<label><input type="radio" name="plateMode" value="vertical" checked> Vertical plate</label>' +
+            '<label><input type="radio" name="plateMode" value="horizontal"> Horizontal plate</label>';
+        box.addEventListener("change", function (event) { setPlateMode(event.target.value); });
+        document.getElementById("simulationCanvasContainer").appendChild(box);
+    }
+    // ===== HORIZONTAL PLATE OPTION (END) =====
+    // radio button, top right: click to see the distance d, click again to hide it
+    function buildDistanceToggle() {
+        const host = document.getElementById("simulationCanvasContainer");
+        const box = document.createElement("label");
+        box.style.cssText = "position:absolute;right:1px;top:49px;z-index:20;background: rgb(8, 127, 120);color: rgb(255, 255, 255);padding:8px 12px;border-radius:6px;font-size:13px;cursor:pointer;";
+        box.innerHTML = '<input type="radio" id="showDistance"> Show distance d';
+        host.appendChild(box);
+        const radio = box.querySelector("input");
+        radio.addEventListener("click", function () {
+            showDistance = !showDistance;
+            radio.checked = showDistance;
+            showGap();
+        });
+    }
+    let showDistance = false;
+    // working of the PDF formula C = ε0 A / d
+    function showCalculation() {
+        let line = document.getElementById("areaCalculation");
+        const observation = document.getElementById("areaObservation");
+        if (!observation) return;
+        if (!line) {
+            line = document.createElement("div");
+            line.id = "areaCalculation";
+            line.style.cssText = observation.style.cssText;
+            observation.parentNode.insertBefore(line, observation);
+        }
+        line.innerHTML = "<strong>C = ε<sub>0</sub>A / d</strong><br>= (8.854 × 10<sup>−12</sup> × " + currentArea +
+            " × 10<sup>−4</sup>) / (" + PLATE_GAP_MM.toFixed(2) + " × 10<sup>−3</sup>)<br>= <strong>" + currentCapacitance.toFixed(2) + " pF</strong>";
+    }
+    // exact overlap patch on the fixed plate, straight below the movable plate
+    let overlapPatch;
+    function showOverlap() {
+        if (!fixedPlate) return;
+        if (!overlapPatch) {
+            overlapPatch = new THREE.Mesh(new THREE.PlaneGeometry(1, PLATE_WIDTH),
+                new THREE.MeshBasicMaterial({color: 0x000000, transparent: true, opacity: 0.45, depthWrite: false}));
+            overlapPatch.rotation.x = -Math.PI / 2;
+            fixedPlate.add(overlapPatch);
+        }
+        const width = PLATE_LENGTH * currentArea / 100;
+        overlapPatch.scale.x = width;
+        overlapPatch.position.set((PLATE_LENGTH - width) / 2, 0.056, 0);
+    }
+    // double arrow and label for the plate separation d (manual figure 7.1)
+    function textPlane(text, width, height) {
+        const c = document.createElement("canvas"); c.width = 512; c.height = Math.round(512 * height / width);
+        const g = c.getContext("2d");
+        g.fillStyle = "#ffffff"; g.fillRect(0, 0, c.width, c.height);
+        g.fillStyle = "#111111"; g.font = "bold 42px Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText(text, c.width / 2, c.height / 2);
+        return new THREE.Mesh(new THREE.PlaneGeometry(width, height),
+            new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(c), side: THREE.DoubleSide}));
+    }
+    // power supply that powers the capacitance meter (not connected to the plates)
+    // function buildPowerSupply() {
+    //     const supply = new THREE.Group();
+    //     const body = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.1, 1.4), new THREE.MeshStandardMaterial({color: 0x334155, roughness: 0.4}));
+    //     body.position.set(8.2, 0.68, 0.4);
+    //     const name = textPlane("POWER SUPPLY", 1.45, 0.3);
+    //     name.position.set(8.2, 0.98, 1.11);
+    //     const led = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 12), new THREE.MeshBasicMaterial({color: 0x22c55e}));
+    //     led.position.set(7.8, 0.55, 1.12);
+    //     const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.12, 24), new THREE.MeshStandardMaterial({color: 0x111111}));
+    //     knob.position.set(8.55, 0.55, 1.16); knob.rotation.x = Math.PI / 2;
+    //     const cord = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([
+    //         new THREE.Vector3(8.2, 0.35, 1.1), new THREE.Vector3(7.9, 0.2, 1.9),
+    //         new THREE.Vector3(7.4, 0.3, 1.2), new THREE.Vector3(7.18, 0.5, 0.5)]), 40, 0.05, 8),
+    //         new THREE.MeshStandardMaterial({color: 0x111111}));
+    //     [body, name, led, knob, cord].forEach(function (mesh) { tagInteractive(mesh, "Power Supply (for the meter)"); supply.add(mesh); });
+    //     scene.add(supply);
+    // }
+    // the separation d between the plates, marked at the side
+    let gapMark;
+    function showGap() {
+        if (!movablePlate) return;
+        if (gapMark) scene.remove(gapMark);
+        gapMark = new THREE.Group();
+        const low = FIXED_Y + 0.05, high = movablePlate.position.y - 0.05;
+        const black = new THREE.MeshBasicMaterial({color: 0x111111});
+        const line = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, high - low, 8), black);
+        line.position.set(FIXED_X - 1.25, (low + high) / 2, 1.45);
+        gapMark.add(line);
+        [[high - 0.05, 0], [low + 0.05, Math.PI]].forEach(function (end) {
+            const tip = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.1, 12), black);
+            tip.position.set(FIXED_X - 1.25, end[0], 1.45); tip.rotation.z = end[1];
+            gapMark.add(tip);
+        });
+        const note = textPlane("d = " + PLATE_GAP_MM.toFixed(2) + " mm (constant)", 2.2, 0.32);
+        note.position.set(FIXED_X, (low + high) / 2, 1.45);
+        gapMark.add(note);
+        gapMark.visible = showDistance;
+        scene.add(gapMark);
+    }
     function getRedWireCurve() {
+        if (plateMode === "vertical") {
+            const p = movablePlate.position, startX = p.x + PLATE_LENGTH / 2 + 0.98;
+            return new THREE.CatmullRomCurve3([
+                new THREE.Vector3(startX, p.y, 0),
+                new THREE.Vector3(startX + 0.3, p.y - 0.15, 0.6),
+                new THREE.Vector3(startX + 0.4, 1.3, 1.9),
+                new THREE.Vector3(5.45, 0.62, 1.82),
+                new THREE.Vector3(5.45, 0.675, 1.52)
+            ]);
+        }
         const plateX = movablePlate ? movablePlate.position.x : areaToMovableX(currentArea);
         const points = [
             new THREE.Vector3(
@@ -512,28 +672,20 @@
                 1.15,
                 2.0
             ),
-            new THREE.Vector3(3.65, 0.85, 2.1),
-            new THREE.Vector3(4.25, 0.62, 1.82),
-            new THREE.Vector3(4.25, 0.675, 1.52)
+            new THREE.Vector3(4.6, 0.85, 2.1),
+            new THREE.Vector3(5.45, 0.62, 1.82),
+            new THREE.Vector3(5.45, 0.675, 1.52)
         ];
         return new THREE.CatmullRomCurve3(points);
     }
     function getBlackWireCurve() {
         const points = [
-            new THREE.Vector3(
-                FIXED_X + 1.6,
-                FIXED_Y + 0.15,
-                1
-            ),
-            new THREE.Vector3(
-                FIXED_X + 1.85,
-                0.95,
-                1.35
-            ),
+            new THREE.Vector3(FIXED_X + PLATE_LENGTH / 2 + 0.27, FIXED_Y, 1),
+            new THREE.Vector3(FIXED_X + PLATE_LENGTH / 2 + 0.55, 0.95, 1.35),
             new THREE.Vector3(1.5, 0.42, 1.75),
             new THREE.Vector3(3.8, 0.42, 1.75),
-            new THREE.Vector3(5.05, 0.55, 1.75),
-            new THREE.Vector3(5.35, 0.675, 1.52)
+            new THREE.Vector3(6.25, 0.55, 1.75),
+            new THREE.Vector3(6.55, 0.675, 1.52)
         ];
         return new THREE.CatmullRomCurve3(points);
     }
@@ -594,6 +746,9 @@
         }
         updateMeterTexture(currentCapacitance);
         updateWireCurves();
+        showCalculation();
+        showOverlap();
+        showGap();
     }
     function setupPointerDragInteraction() {
         canvas.addEventListener("pointerdown",onPointerDown);
@@ -635,7 +790,7 @@
             return;
         }
         if (!componentTooltip) return;
-        const hits = raycaster.intersectObjects( interactiveObjects, true);
+        const hits = raycaster.intersectObjects(interactiveObjects, true).filter(function (hit) { return hit.object.visible; });
         if (hits.length > 0) {
             let object = hits[0].object;
             while (object && !object.userData.label && object.parent) {
