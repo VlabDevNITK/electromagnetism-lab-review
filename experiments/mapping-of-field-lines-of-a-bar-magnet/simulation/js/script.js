@@ -2,6 +2,7 @@
 // 1 unit = 1 cm. Geographic North = -z, East = +x.
 const $ = id => document.getElementById(id);
 const canvas = $("simscreen");
+document.head.insertAdjacentHTML("beforeend", "<style>#status,.canvas-overlay{display:none !important}</style>");
 const BH = 0.38e-4, K = BH * 1e7;          // K = 4π·Bh/μ0 = 380
 const HALF = 28, H = 0.15, NEEDLE = 1.3;    // board half-size, working height, half needle
 
@@ -43,11 +44,18 @@ function cross(parent, x, z, color){
     [1, -1].forEach(k => add(parent, boxGeo(2.2, 0.1, 0.35), basic(color), x, 0.25, z).rotation.y = k * Math.PI / 4);
 }
 
+$("status").style.visibility = "hidden";   // black box; the teal #step popup stays
+document.querySelector(".canvas-overlay").style.display = "none";
+
 // ---- state ----
-let dir = 1, L = 4, M = 0.8, magnetOn = false, compassOn = false, finding = false, byHand = 0;
+let dir = 1, L = 4, M = 0.8, magnetOn = false, compassOn = false, finding = false, byHand = 0, done = false;
 const OWN = 4;
+const GAP = 2.5;                // cm: how far from the last point still connects to the same line
 let path = null, tracing = null, marks = [], flowing = [], stepTimer;
+const shown = new Set();           // cleared on Reset and when the magnet is turned
 function guide(text){
+    if(shown.has(text)) return;
+    shown.add(text);
     clearTimeout(stepTimer); $("step").innerHTML = text; $("step").style.display = "block";
     stepTimer = setTimeout(() => $("step").style.display = "none", 4500);
 }
@@ -165,7 +173,6 @@ function buildNeutrals(){
     [1, -1].forEach(s => {
         const x = dir === 1 ? s * d * 100 : 0, z = dir === 1 ? 0 : s * d * 100;
         cross(neutrals, x, z, 0x7b1fa2);
-        label(neutrals, "Neutral point", x, 3, z, 1.8, "#7b1fa2");
     });
 }
 
@@ -174,14 +181,37 @@ function buildNeutrals(){
 const NEED = 2;                 // lines required on EACH side (change to 3 if wanted)
 let current = null;
 function sides(){
-    let west = 0, east = 0;
+    const found = {west:[], east:[]};
     new Set(traced.children.map(m => m.userData.line)).forEach(l => {
-        if(!l || !(l.n >= 6 || (l.ended && l.n >= 3))) return;    // too short to count
-        if(l.x / l.n < -1) west++; else if(l.x / l.n > 1) east++;
+        if(!l || l.n < 3 || Math.abs(l.x / l.n) <= 0.5) return;
+        const list = found[l.x < 0 ? "west" : "east"];
+        // only repeating the same starting point counts once
+        if(!list.some(q => Math.hypot(q.x - l.start.x, q.z - l.start.z) < 0.8)) list.push(l.start);
     });
+    const west = found.west.length, east = found.east.length;
     return {west, east, enough:west >= NEED && east >= NEED};
 }
-const progress = () => { const c = sides(); return `Field lines: West ${Math.min(c.west, NEED)}/${NEED}, East ${Math.min(c.east, NEED)}/${NEED}.`; };
+const progress = () => sides().enough ? "" : "On either side of the magnet, draw at least 2 magnetic field lines.";
+function complete(l){
+    if(l.ended) return;
+    l.ended = true;
+    [[l.start, -1], [l.last, 1]].forEach(([p, way]) => {
+        let {x, z} = p;
+        const pts = [new THREE.Vector3(x, 0.1, z)];
+        for(let i = 0; i < 700 && !inMagnet(x, z, 0) && Math.max(Math.abs(x), Math.abs(z)) < HALF - 1; i++){
+            const f = field(x, z, false);
+            x += way * 0.25 * f.x; z += way * 0.25 * f.z;
+            pts.push(new THREE.Vector3(x, 0.1, z));
+        }
+        if(pts.length < 2) return;
+        const first = traced.children.length;
+        tube(traced, pts, 0.12, 0x222222);
+        for(let i = 10; i < pts.length; i += 10) add(traced, new THREE.SphereGeometry(0.25, 10, 10), basic(0x222222), pts[i].x, 0.12, pts[i].z);
+        traced.children.slice(first).forEach(m => m.userData.line = l);
+    });
+    const cos = pz => (l.start.z - pz) / Math.hypot(l.start.x, l.start.z - pz);
+    l.id = Math.abs(cos(-dir * L) - cos(dir * L));
+}
 function segment(a, b){
     const first = traced.children.length;
     tube(traced, [new THREE.Vector3(a.x, 0.1, a.z), new THREE.Vector3(b.x, 0.1, b.z)], 0.12, 0x222222);
@@ -193,20 +223,51 @@ const end = sign => {
     const p = compass.position, f = field(p.x, p.z);
     return {x:p.x + sign * NEEDLE * f.x, z:p.z + sign * NEEDLE * f.z};
 };
+// join a compass placed on or near the line being traced: dots follow the field from the last mark
+const JOIN = 2.5;               // how far (cm) the compass may be from the line and still join it
+function bridge(){
+    const c = compass.position;
+    let {x, z} = path, best = Math.hypot(c.x - x, c.z - z), at = 0;
+    const pts = [path];
+    for(let i = 1; i < 800; i++){
+        const f = field(x, z, false);
+        x += 0.25 * f.x; z += 0.25 * f.z;
+        if(inMagnet(x, z, 0) || Math.max(Math.abs(x), Math.abs(z)) > HALF - 1) break;
+        pts.push({x, z});
+        const gap = Math.hypot(c.x - x, c.z - z);
+        if(gap < best){ best = gap; at = i; }
+    }
+    if(best > JOIN) return;                       // far from this line: it starts a new one
+    const stop = at - Math.round(NEEDLE / 0.25);  // the needle's south end goes here
+    let prev = path;
+    for(let i = 1; i <= stop; i++){
+        const step = Math.hypot(pts[i].x - prev.x, pts[i].z - prev.z);
+        if(step >= 2 * NEEDLE || (i === stop && step > 0.6)){ segment(prev, pts[i]); prev = pts[i]; }
+    }
+    path = prev;
+    let cx = path.x, cz = path.z;
+    for(let i = 0; i < 12; i++){ const f = field(cx, cz); cx = path.x + NEEDLE * f.x; cz = path.z + NEEDLE * f.z; }
+    c.set(cx, 0, cz);
+}
 function mark(manual){
     if(!compassOn || !magnetOn || finding) return;
     if(isWeak()) return say("The needle has no fixed direction here: a neutral point.");
+    if(manual && path && current && !current.ended) bridge();
     const s = end(-1), n = end(1);
-    const joined = path && Math.hypot(s.x - path.x, s.z - path.z) < 0.5;
-    if(!joined || !current) current = {n:0, x:0};
+    if(path && Math.hypot(n.x - path.x, n.z - path.z) < 0.3) return;   // same point marked again
+    const joined = path && Math.hypot(s.x - path.x, s.z - path.z) < GAP;
+    if(!joined && current && current.n >= 3) complete(current);
+    if(!joined || !current) current = {n:0, x:0, start:s, fromPole:Math.hypot(s.x, s.z + dir * L) < 6};
     segment(joined ? path : s, n);
-    started = true; hideTip();
+    current.last = n;
+    started = true; done = false; hideTip();
     path = n; pencil.position.set(n.x, 0, n.z); pencil.visible = true;
     if(manual) ++byHand;
+    if(current.n >= 3 && (Math.hypot(n.x, n.z - dir * L) < 3)) complete(current);
     sync();
     if(manual) say(byHand < OWN ? `Marked. Drag the blue end onto this point and mark again (${OWN - byHand} more to unlock Trace Field Line).` : `Marked. Continue by hand, or click Trace Field Line. ${progress()}`);
 }
-function stopTrace(text){ clearInterval(tracing); tracing = null; if(text){ if(current) current.ended = true; say(`${text} ${progress()}`); } sync(); }
+function stopTrace(text){ clearInterval(tracing); tracing = null; if(text){ if(current && current.n >= 3) complete(current); say(`${text} ${progress()}`); } sync(); }
 function step(){
     let {x, z} = path;
     for(let i = 0; i < 12; i++){ const f = field(x, z); x = path.x + NEEDLE * f.x; z = path.z + NEEDLE * f.z; }
@@ -219,23 +280,27 @@ function step(){
 
 // ---- neutral points and calculation (manual equations 2.4, 2.7, 2.8) ----
 const markGroup = new THREE.Group(); scene.add(markGroup);
+function notify(text){ guide(text); }          // one popup only: the teal box in the centre
 function markNeutral(){
     if(!compassOn) return say("Place the compass first.");
     const d = neutralDistance();
-    if(d === null) return say("No neutral point for these values. Change M or 2L.");
+    if(d === null) return notify("No neutral point for these values.");
     const p = compass.position;
-    const hit = [1, -1].find(s => Math.hypot(p.x - (dir === 1 ? s * d * 100 : 0), p.z - (dir === 1 ? 0 : s * d * 100)) < 0.9);
-    if(!hit) return say(neutralHint());
-    if(marks.some(m => m.side === hit)) return say("This one is marked. Find the one on the other side.");
+    const hit = [1, -1].find(s => Math.hypot(p.x - (dir === 1 ? s * d * 100 : 0), p.z - (dir === 1 ? 0 : s * d * 100)) < 1.5);
+    if(!hit) return notify(neutralHint());
+    if(marks.some(m => m.side === hit)) return notify("This one is marked. Find the one on the other side.");
     marks.push({side:hit, x:p.x, z:p.z});
+    notify(`Neutral point ${marks.length} of 2 marked.`);
     sync();
     cross(markGroup, p.x, p.z, 0x1565c0);
+    p.x += 3; p.z += 3;                    // move the compass aside so the X is seen
     guide(marks.length === 1 ? "First neutral point marked. Now find the second on the opposite side." : "Both marked. Click <b>Calculate M &amp; P</b>.");
 }
 function record(){
     if(marks.length < 2) return say("Mark both neutral points first.");
     const twoD = Math.hypot(marks[0].x - marks[1].x, marks[0].z - marks[1].z);
     const d = twoD / 200, l = L / 100;       // metres
+    done = true; sync();
     const calc = dir === 1 ? 380 * Math.pow(d * d + l * l, 1.5) : 380 * Math.pow(d * d - l * l, 2) / (2 * d);
     const P = calc / (2 * l);
     const set = (k, v) => $(k + dir).textContent = v;
@@ -249,6 +314,7 @@ function record(){
         `${formula}<br>= ${values}<br>= <b>${calc.toFixed(3)} A m²</b><br><br>P = M / 2L<br>= ${calc.toFixed(3)} / ${(2 * l).toFixed(2)}<br>= <b>${P.toFixed(2)} A m</b>` +
         (both ? "<br><br>North towards North: neutral points on the equatorial line. North towards South: on the axial line." : "");
     guide(both ? "Experiment complete. Compare the two columns." : "Now select the <b>opposite orientation</b> and repeat.");
+    sync();
 }
 
 // ---- hints ----
@@ -299,7 +365,26 @@ function drawFigure(){
 }
 
 // ---- step-by-step control ----
+function nextStep(){
+    if(!compassOn) return "Click Place Compass.";
+    if(!magnetOn) return "Click Place Magnet.";
+    if(done) return $("d1").textContent !== "–" && $("d-1").textContent !== "–"
+        ? "Experiment complete. Compare the two columns in Results."
+        : "Choose the other direction under North pole towards, then trace again.";
+    if(finding){
+        if(marks.length === 2) return "Click Calculate M & P.";
+        return `Drag the compass along the ${dir === 1 ? "East–West line" : "magnet's axis"} until the needle spins, then click Mark Neutral Point (${marks.length} of 2 marked).`;
+    }
+    if(tracing) return "Tracing the field line…";
+    if(sides().enough) return "Field lines done. Click Find Neutral Points, or draw more lines.";
+    if(!path) return "Click Mark Direction. On either side of the magnet, draw at least 2 magnetic field lines.";
+    if(byHand < OWN) return "Drag the compass so its blue end sits on the last dot, then click Mark Direction.";
+    return "Finish this line, then start another from a new spot. On either side of the magnet, draw at least 2 magnetic field lines.";
+}
+let lastStep = "";
 function sync(){
+    const text = nextStep();
+    if(text !== lastStep){ lastStep = text; notify(text); }
     drawFigure();
     buildGuides();
     const off = (id, v) => $(id).disabled = v;
@@ -309,11 +394,19 @@ function sync(){
     off("traceBtn", !path || byHand < OWN || finding || !!tracing);
     off("neutralMarkBtn", !magnetOn || !!tracing || marks.length === 2 || !(finding || sides().enough));
     off("recordBtn", marks.length < 2);
+    // 2L and M: chosen once, before the first mark, then kept the same for both orientations
+    ["lenSlider", "lenNumber", "momSlider", "momNumber"].forEach(id => off(id, started || !!tracing));
+    // orientation: unlocks after Calculate M & P
+    off("orientSelect", !done || !!tracing);
     off("showNeutral", !magnetOn || !(finding || sides().enough));
+    const c = sides();
+    $("neutralMarkBtn").title = finding || c.enough ? "" : "On either side of the magnet, draw at least 2 magnetic field lines.";
     $("neutralMarkBtn").textContent = finding ? "Mark Neutral Point" : "Find Neutral Points";
 }
 function startFinding(){
-    stopTrace(); started = true; hideTip(); finding = true; pencil.visible = false; path = null;
+    stopTrace();
+    new Set(traced.children.map(m => m.userData.line)).forEach(l => { if(l && l.n >= 3) complete(l); });
+    started = true; done = false; hideTip(); finding = true; pencil.visible = false; path = null;
 }
 function showDefaultNeutrals(){
     const on = $("showNeutral").checked, d = neutralDistance();
@@ -339,7 +432,7 @@ function refresh(){
     M = Number($("momSlider").value);
     clearTraces();
     const old = saved[dir];               // bring back this orientation's lines if the magnet is unchanged
-    if(magnetOn && old && old.key === `${L},${M}`){ old.meshes.forEach(m => traced.add(m)); }
+    if(magnetOn && old && old.key === `${L},${M}`){ old.meshes.forEach(m => traced.add(m)); done = true; sync(); }
     if(compassOn && inMagnet(compass.position.x, compass.position.z, 1.7)) compass.position.set(4, 0, -dir * (L + 0.5));
     buildMagnet(); buildLines(); buildNeutrals(); sync();
 }
@@ -349,6 +442,7 @@ function refresh(){
     box.addEventListener("change", () => { slider.value = box.value || slider.value; box.value = slider.value; refresh(); });
 });
 $("orientSelect").addEventListener("change", () => {
+    shown.clear();
     refresh();
     if(magnetOn){ compass.position.set(4, 0, -dir * (L + 0.5)); say("Magnet turned. Trace the field lines yourself: click Mark Direction."); }
 });
@@ -360,13 +454,13 @@ $("magnetBtn").onclick = () => {
     magnetOn = true;
     compass.position.set(4, 0, -Number($("orientSelect").value) * (Number($("lenSlider").value) / 2 + 0.5));
     refresh(); say("Step 3: click Mark Direction.");
-    guide("The compass is beside the north pole. It now follows the <b>magnet's field</b>.");
+    guide("The compass is beside the north pole. Click <b>Mark Direction</b>. On either side of the magnet, draw at least 2 magnetic field lines.");
 };
 $("compassBtn").onclick = () => {
     compassOn = compass.visible = true;
     compass.position.set(8, 0, 0); sync();
     say("Step 2: click Place Magnet.");
-    guide("The red end points to geographic <b>North</b>.");
+    guide("The red end points to geographic <b>North</b>. Click <b>Place Magnet</b>.");
 };
 $("markBtn").onclick = () => { stopTrace(); mark(true); };
 $("traceBtn").onclick = () => {
@@ -382,13 +476,14 @@ $("neutralMarkBtn").onclick = () => {
     guide("<b>Earth's field is now added.</b> Neutral points are where it cancels the magnet's field.");
 };
 $("resetBtn").onclick = () => {
+    shown.clear(); lastStep = "";
     magnetOn = compassOn = compass.visible = false;
     $("orientSelect").value = "1"; $("showLines").checked = false;
     $("lenSlider").value = $("lenNumber").value = 8;
     $("momSlider").value = $("momNumber").value = 0.8;
     $("observation").textContent = "Waiting for experiment...";
     document.querySelectorAll(".fl-table td").forEach(td => td.textContent = "–");
-    started = false; controls.reset(); refresh(); Object.keys(saved).forEach(k => delete saved[k]);   // Reset forgets saved lines
+    started = done = false; controls.reset(); refresh(); Object.keys(saved).forEach(k => delete saved[k]);   // Reset forgets saved lines
     traced.clear(); delete saved[1]; delete saved[-1]; sync(); say("Step 1: click Place Compass.");
 };
 
@@ -440,7 +535,7 @@ canvas.addEventListener("pointermove", e => {
     let x = p.x + start.dx, z = p.z + start.dz;
     if(path){                                   // help the south end meet the last mark
         const f = field(x, z);
-        if(Math.hypot(x - NEEDLE * f.x - path.x, z - NEEDLE * f.z - path.z) < 0.8){
+        if(Math.hypot(x - NEEDLE * f.x - path.x, z - NEEDLE * f.z - path.z) < GAP){
             for(let i = 0; i < 12; i++){ const g = field(x, z); x = path.x + NEEDLE * g.x; z = path.z + NEEDLE * g.z; }
         }
     }
